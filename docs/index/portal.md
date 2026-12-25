@@ -34,7 +34,7 @@
 | [survey/points.js](../../src/sections/portal/survey/points.js) | 74 | Обмер ниши: точки замера, поля ввода, пример | `KEYS`, `LEVEL`, `FLOOR`, `SIDES`, `DEMO`, `split`, `mark`, `fits`, `saved`, `makeForm`, `fillForm` |
 | [survey/result.js](../../src/sections/portal/survey/result.js) | 41 | Обмер ниши: вывод результата и текст для копирования | `showResult`, `surveyText` |
 | [tabs/buy-list.js](../../src/sections/portal/tabs/buy-list.js) | 66 | Раздел "Закупка": строки с количеством и ценой по умолчанию | `buyList` |
-| [tabs/buy.js](../../src/sections/portal/tabs/buy.js) | 115 | Раздел "Закупка" | `price`, `buy`, `money`, `initBuy` |
+| [tabs/buy.js](../../src/sections/portal/tabs/buy.js) | 116 | Раздел "Закупка" | `price`, `buy`, `money`, `initBuy` |
 | [tabs/cut.js](../../src/sections/portal/tabs/cut.js) | 71 | Раздел "Раскрой" | `drawSheet`, `initCut` |
 | [tabs/film-control.js](../../src/sections/portal/tabs/film-control.js) | 81 | Управление показом анимации: ползунок, щелчок по кадру, клавиши | `initFilmControl` |
 | [tabs/film.js](../../src/sections/portal/tabs/film.js) | 115 | Раздел "Анимация" | `steps`, `initFilm` |

@@ -82,7 +82,8 @@ export function initBuy() {
     e.target.setAttribute('aria-invalid', !ok);
     if (!ok) return;
     clearTimeout(prT[id]);
-    pend[id] = e.target.value.trim() === '' ? null : v;
+    // пустое поле у позиции с ценой по умолчанию хранится как 0, иначе она вернулась бы в сумму
+    pend[id] = e.target.value.trim() === '' ? (state.BUY.find(x => x.id === id).from ? 0 : null) : v;
     prT[id] = setTimeout(() => {
       const p = pend[id];
       delete pend[id];

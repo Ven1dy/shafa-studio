@@ -13,7 +13,7 @@
 | [album/page-blocks.css](../../src/css/album/page-blocks.css) | 118 | Блоки страниц альбома: таблицы, шаги, обложка, содержание |
 | [album/page.css](../../src/css/album/page.css) | 96 | Страница альбома |
 | [album/ribbon.css](../../src/css/album/ribbon.css) | 44 | Лента-закладка |
-| [album/scene.css](../../src/css/album/scene.css) | 91 | Книга в объеме |
+| [album/scene.css](../../src/css/album/scene.css) | 95 | Книга в объеме |
 | [album/stamps.css](../../src/css/album/stamps.css) | 132 | Ссылки и штампы на страницах |
 | [album/tabs.css](../../src/css/album/tabs.css) | 100 | Закладки разделов |
 | [album/tips.css](../../src/css/album/tips.css) | 72 | Подсказки и сообщения альбома |
@@ -26,7 +26,7 @@
 | [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
 | [film/film.css](../../src/css/film/film.css) | 107 | Анимация и фильм |
 | [main.css](../../src/css/main.css) | 53 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
-| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 33 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
+| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 39 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
 | [media/book-phone-dock.css](../../src/css/media/book-phone-dock.css) | 86 | Телефон: панель альбома и содержание |
 | [media/book-phone.css](../../src/css/media/book-phone.css) | 60 | Телефон: книга и инструменты |
 | [media/book-print.css](../../src/css/media/book-print.css) | 10 | Печать книги |

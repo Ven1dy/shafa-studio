@@ -12,7 +12,7 @@
 | [book/drag.js](../../src/sections/album/book/drag.js) | 44 | Движение указателя над книгой: угол страницы, поворот модели | `liftCorner`, `turnModel` |
 | [book/flip.js](../../src/sections/album/book/flip.js) | 100 | Перелистывание | `begin`, `pose`, `end`, `finish` |
 | [book/fly.js](../../src/sections/album/book/fly.js) | 85 | Перелистывание: движение до конца или обратно, переход к развороту | `fly`, `go`, `to`, `turn` |
-| [book/layout.js](../../src/sections/album/book/layout.js) | 100 | Размер книги, неподвижные страницы, закладки | `layout`, `place` |
+| [book/layout.js](../../src/sections/album/book/layout.js) | 101 | Размер книги, неподвижные страницы, закладки | `layout`, `place` |
 | [book/leaf.js](../../src/sections/album/book/leaf.js) | 92 | Перелистываемый лист и его изгиб | `leaf`, `bend` |
 | [book/peek.js](../../src/sections/album/book/peek.js) | 132 | Приподнятый угол страницы | `lift`, `settle`, `unpeek`, `takePeek`, `initBookPeek` |
 | [book/pointer.js](../../src/sections/album/book/pointer.js) | 146 | Перелистывание мышью и пальцем | `dr`, `spot`, `initBookPointer` |
