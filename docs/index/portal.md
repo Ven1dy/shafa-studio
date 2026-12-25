@@ -67,9 +67,9 @@
 | [tabs/jobs-text.js](../../src/sections/portal/tabs/jobs-text.js) | 20 | Работы: текст запроса в цех с размерами отверстий | `shopText` |
 | [tabs/jobs-tools.js](../../src/sections/portal/tabs/jobs-tools.js) | 32 | Инструмент для работ своими силами: название и требование к нему | `TOOLS` |
 | [tabs/jobs-view.js](../../src/sections/portal/tabs/jobs-view.js) | 97 | Блок "Работы: цех или сам" в разделе "Закупка" | `showJobs`, `initJobs` |
-| [tabs/jobs.js](../../src/sections/portal/tabs/jobs.js) | 30 | Работы: выбор "цех или сам" из Store и суммы | `ownKey`, `setOwn`, `inShop`, `ownWorks`, `shopLines`, `jobSums` |
+| [tabs/jobs.js](../../src/sections/portal/tabs/jobs.js) | 39 | Работы: выбор "цех или сам" из Store и суммы | `ownKey`, `setOwn`, `pickOwn`, `inShop`, `ownWorks`, `shopLines`, `jobSums` |
 | [tabs/price-box.js](../../src/sections/portal/tabs/price-box.js) | 51 | Раздел "Закупка": блок "Цены из файла" - разметка, выбор и перетаскивание файла, строка состояния | `drawHead`, `initBox` |
-| [tabs/price-file.js](../../src/sections/portal/tabs/price-file.js) | 78 | Цены из загруженного файла прайса: хранение, источник цены для строки сметы, поиск по артикулу | `filePrice`, `fileSource`, `loaded`, `stamp`, `savePrices`, `dropPrices` |
+| [tabs/price-file.js](../../src/sections/portal/tabs/price-file.js) | 101 | Цены из загруженного файла прайса: хранение, источник цены для строки сметы, поиск по артикулу | `filePrice`, `fileSource`, `loaded`, `stamp`, `savePrices`, `dropPrices` |
 | [tabs/price-load.js](../../src/sections/portal/tabs/price-load.js) | 150 | Раздел "Закупка": загрузка прайса файлом, проверка совпадений, перенос цен в смету | `syncPrice`, `initPriceLoad` |
 | [tabs/price-view.js](../../src/sections/portal/tabs/price-view.js) | 84 | Загрузка прайса: разметка выбора колонок и таблицы сравнения цен | `columns`, `pairs` |
 | [tabs/price-work.js](../../src/sections/portal/tabs/price-work.js) | 90 | Загруженный прайс до переноса в смету: строки файла, подобранные пары, отметки пользователя | `readFile`, `ownPrice`, `match`, `choose`, `picks` |

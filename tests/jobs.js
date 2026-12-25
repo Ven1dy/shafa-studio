@@ -7,7 +7,7 @@ const { state } = await import('../src/sections/portal/state.js');
 const { JOBS } = await import('../src/sections/portal/tabs/jobs-kinds.js');
 const { TOOLS } = await import('../src/sections/portal/tabs/jobs-tools.js');
 const { jobLines, jobList, parseOwn, PRESETS } = await import('../src/sections/portal/tabs/jobs-calc.js');
-const { inShop, jobSums, setOwn, shopLines } = await import('../src/sections/portal/tabs/jobs.js');
+const { inShop, jobSums, ownKey, pickOwn, setOwn, shopLines } = await import('../src/sections/portal/tabs/jobs.js');
 const { priced } = await import('../src/sections/portal/tabs/decor-row.js');
 const { shopText } = await import('../src/sections/portal/tabs/jobs-text.js');
 
@@ -96,6 +96,16 @@ check({ ...T, notches: 0, drilled: 0, holes: [] }, 'без отверстий');
 
 assert.deepEqual([...parseOwn('conf,нет,wall,conf')], ['conf', 'wall'], 'неизвестный ключ пропускается');
 for (const bad of [undefined, null, true, 5, '']) assert.equal(parseOwn(bad).size, 0);
+
+// выбор работы, которой нет в текущем составе, сохраняется при смене выбора другой работы
+state.T = { ...T, notches: 0 };
+setOwn(['notch', 'conf']);
+assert.ok(!jobSums(price).list.some(j => j.id === 'notch'), 'вырезов в составе нет');
+pickOwn('wall', true);
+pickOwn('conf', false);
+assert.equal(ownKey(), 'notch,wall');
+pickOwn('notch', false);
+assert.equal(ownKey(), 'wall');
 
 state.T = T;
 setOwn(PRESETS.find(p => p.id === 'best').own);
