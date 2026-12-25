@@ -1,0 +1,39 @@
+/* Печать и меньше движения */
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+    display: block;
+    background: #fff;
+  }
+  body > *:not(#pages) {
+    display: none !important;
+  }
+  #pages {
+    position: static;
+    visibility: visible;
+  }
+  .pg {
+    break-after: page;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    height: 1122px;
+  }
+  .pg:last-child {
+    break-after: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

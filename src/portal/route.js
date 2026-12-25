@@ -1,0 +1,48 @@
+/* Переход между разделами */
+import { Album } from '../album/index.js';
+import { MK } from '../calc/constants.js';
+import { Film } from '../film/index.js';
+import { $ } from '../lib/dom.js';
+import { Link } from '../link/index.js';
+import { TABS } from './base.js';
+import { banner } from './guest.js';
+import { follow } from './link.js';
+import { progress } from './marks.js';
+
+export function route() {
+  const raw = location.hash.slice(1),
+    ln = Link.parse(raw);
+  if (ln) {
+    follow(ln);
+    return;
+  }
+  if ($('guest').classList.contains('bad')) banner();
+  const t = raw === 'labels' ? 'album' : TABS.includes(raw) ? raw : 'model';
+  for (const x of TABS) $('p-' + x).hidden = x !== t;
+  document.querySelectorAll('#nav a').forEach(a => {
+    const on = a.hash === '#' + t;
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  Film.show(t === 'film');
+  if (raw === 'labels') Album.doc('l');
+  else if (t === 'album') Album.show();
+  if (t === 'spec') progress();
+}
+
+export const go = t => {
+  if (location.hash === '#' + t) route();
+  else location.hash = t;
+  scrollTo(0, 0);
+};
+
+const PAINT = { F: '#ecddc8', B: '#707070', H: '#7a7a7a' };
+export const sw = k => `background:${k === 'D' ? `url(${TEX.D}) center/cover` : PAINT[k]}`;
+
+export function initRoute() {
+  document.head.insertAdjacentHTML('beforeend', `<style>${MK.map(k => `.m-${k}{${sw(k)}}`).join('')}</style>`);
+  addEventListener('hashchange', () => {
+    if ($('pc').open) $('pc').close();
+    route();
+  });
+}

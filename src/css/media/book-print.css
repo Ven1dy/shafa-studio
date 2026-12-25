@@ -1,0 +1,10 @@
+/* Печать книги */
+@media print {
+  .mkb,
+  .seal {
+    display: none !important;
+  }
+  .pg h4 a {
+    text-decoration: none;
+  }
+}

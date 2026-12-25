@@ -1,0 +1,47 @@
+/* Шрифты и цвета темы */
+@font-face {
+  font-family: 'Golos Text';
+  src: url(vendor/golos-cyr.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Golos Text';
+  src: url(vendor/golos-lat.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #232425);
+  --ink: light-dark(#222325, #f1ece4);
+  --mut: light-dark(#62605d, #b3aea6);
+  --wall: light-dark(#d8d4cc, #3a3b3d);
+  --line: light-dark(#dedbd5, #3f4143);
+  --soft: light-dark(#f2eee7, #303234);
+  --red: light-dark(#b8142a, #ff7f8c);
+  --bar: #2b2c2e;
+  --good: light-dark(#2f7a4d, #4c9a69);
+  --van: #ecddc8;
+  --on: light-dark(#4a3126, #ecddc8);
+  --onink: light-dark(#fff, #2b2c2e);
+  --F: #ecddc8;
+  --B: #8d8d8d;
+  --D: #5a4238;
+  --H: #a9a9a9;
+  --k-conf: #c4142b;
+  --k-mini: #1f5fa8;
+  --k-dow: #a85f00;
+  --k-hinge: #7a2fa0;
+  --k-run: #0d6f5f;
+  --k-scr: #6b5d54;
+  --k-an: #111;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

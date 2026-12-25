@@ -1,0 +1,23 @@
+{
+  "name": "shafa-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Проект встроенного гардероба: 3D-модель, раскрой, отверстия, анимация, альбом",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "format": "prettier --write src tools tests --log-level warn",
+    "test": "node tests/calc.js && node tests/files.js",
+    "check": "node tools/check.mjs && npm test",
+    "start": "python -m http.server 8000"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "esbuild": "0.28.2",
+    "eslint-scope": "9.1.3",
+    "prettier": "3.10.3"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

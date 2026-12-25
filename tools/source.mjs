@@ -1,0 +1,48 @@
+/* Чтение исходников: список файлов, заголовок, экспорты, импорты, области видимости */
+import fs from 'node:fs';
+import path from 'node:path';
+import * as acorn from 'acorn';
+import { analyze } from 'eslint-scope';
+
+/* Все файлы папки с данным расширением, пути через "/" */
+export function list(dir, ext) {
+  return fs
+    .readdirSync(dir, { withFileTypes: true, recursive: true })
+    .filter(e => e.isFile() && e.name.endsWith(ext))
+    .map(e => path.join(e.parentPath, e.name).replaceAll('\\', '/'))
+    .sort();
+}
+
+export const lines = text => text.split('\n').length - 1;
+
+/* Комментарий в первой строке файла: он попадает в индекс как назначение */
+export const header = text => (/^\/\* (.+?) \*\/\n/.exec(text) || [])[1] || '';
+
+const names = p =>
+  p.type === 'Identifier' ? [p.name] : p.type === 'ObjectPattern' ? p.properties.flatMap(q => names(q.value)) : [];
+
+/* { file, text, exports: [имя], imports: [{ from, name }], through: ссылки на внешние имена, vars: переменные модуля } */
+export function parse(file) {
+  const text = fs.readFileSync(file, 'utf8'),
+    ast = acorn.parse(text, { ecmaVersion: 'latest', sourceType: 'module', ranges: true, locations: true }),
+    scopes = analyze(ast, { ecmaVersion: 2022, sourceType: 'module' }),
+    out = {
+      file,
+      text,
+      exports: [],
+      imports: [],
+      through: scopes.globalScope.through,
+      vars: scopes.scopes[1].variables,
+    };
+  for (const n of ast.body) {
+    if (n.type === 'ExportNamedDeclaration' && n.declaration) {
+      const d = n.declaration;
+      out.exports.push(...(d.id ? [d.id.name] : d.declarations.flatMap(q => names(q.id))));
+    }
+    if (n.type === 'ImportDeclaration') {
+      const from = path.posix.join(path.posix.dirname(file), n.source.value);
+      n.specifiers.forEach(s => out.imports.push({ from, name: s.imported ? s.imported.name : s.type }));
+    }
+  }
+  return out;
+}

@@ -1,0 +1,55 @@
+/* Бирки: 3 x 8 на лист А4 */
+.pg.lab {
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(8, 140.3px);
+  align-content: start;
+  color: #111;
+}
+.lb {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 4px 9px;
+  align-items: center;
+  padding: 8px 13px 8px;
+  outline: 1px dashed #c9c9c9;
+  outline-offset: -0.5px;
+  overflow: hidden;
+}
+.lb .ln {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+.lb .lt b {
+  display: block;
+  font-size: 11px;
+  line-height: 1.18;
+  font-weight: 600;
+}
+.lb .lz {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lb .lq {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr) 72px;
+  gap: 8px;
+  align-items: center;
+}
+.lb .lf {
+  font-size: 10px;
+  line-height: 1.25;
+  display: grid;
+  gap: 1px;
+  color: #333;
+}
+.lb .qr {
+  width: 72px;
+  height: 72px;
+  display: block;
+}

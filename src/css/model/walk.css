@@ -1,0 +1,57 @@
+/* Прогулка */
+#walkbar {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 4px 5px;
+  box-shadow: 0 1px 6px #0003;
+}
+#walkbar .seg {
+  align-items: center;
+  background: none;
+  padding: 0;
+}
+#walkbar .seg span {
+  padding: 0 8px;
+  font-size: 14px;
+  color: var(--mut);
+}
+#walkbar button {
+  min-height: 40px;
+}
+#stage.walk #toFilm {
+  display: none;
+}
+#stage.walk canvas {
+  cursor: move;
+}
+#stick {
+  display: none;
+  position: absolute;
+  right: 24px;
+  bottom: 86px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #26282b80;
+  border: 1px solid #ffffff40;
+  touch-action: none;
+}
+#stick i {
+  position: absolute;
+  inset: 32px;
+  border-radius: 50%;
+  background: #fffd;
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  #stage.walk #stick {
+    display: block;
+  }
+}

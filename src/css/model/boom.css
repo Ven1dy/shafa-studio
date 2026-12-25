@@ -1,0 +1,127 @@
+/* Разборка: подписи групп, переход к фильму */
+#legend {
+  --k-conf: #ff3b4e;
+  --k-mini: #3d8ff0;
+  --k-dow: #f0a02c;
+  --k-scr: #b9a99c;
+  --k-hinge: #b768e6;
+  --k-run: #1fc4a4;
+  --k-an: #f4f1ea;
+}
+#lTags {
+  position: absolute;
+  left: 218px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 16px 0 14px;
+  border-radius: 22px;
+  background: #26282b;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #0005;
+}
+#lTags input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #ffb765;
+  cursor: pointer;
+}
+#lTags:hover {
+  background: #37393d;
+}
+#tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#tags button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #fff;
+  background: #26282bd9;
+  border: 1px solid #ffffff2e;
+  border-radius: 15px;
+  animation: pop 0.45s both;
+}
+#tags button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(#ffb765, #ffb76500);
+}
+#tags button:hover {
+  background: #ffb765;
+  color: #221a12;
+  border-color: #ffb765;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+#toFilm {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 12px;
+  border-radius: 22px;
+  background: #26282b;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  box-shadow: 0 4px 18px #0005;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+#toFilm svg {
+  width: 24px;
+  height: 24px;
+  fill: #ffb765;
+  transition: fill 0.2s;
+}
+#toFilm:hover {
+  background: #ffb765;
+  color: #221a12;
+}
+#toFilm:hover svg {
+  fill: #221a12;
+}
+#cutbar:not([hidden]) ~ #toFilm {
+  display: none;
+}
+main:not([hidden]) > .work,
+main:not([hidden]) > .side,
+main.page:not([hidden]) > .in {
+  animation: fade 0.35s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

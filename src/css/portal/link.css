@@ -1,0 +1,130 @@
+/* Чужой вариант, ссылка, карточка детали */
+#guest {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: var(--van);
+  color: #2a2018;
+}
+#guest button {
+  min-height: 40px;
+  border-color: #2a201855;
+}
+#guest.bad .row {
+  display: none;
+}
+#lk {
+  width: 460px;
+}
+#lk h2 {
+  margin-bottom: 8px;
+}
+#lkQ {
+  display: grid;
+  place-items: center;
+  margin: 14px 0;
+}
+#lkQ svg {
+  width: min(280px, 70vw);
+  height: auto;
+  border-radius: 10px;
+}
+#lk .row {
+  margin-top: 14px;
+}
+#pc {
+  width: min(620px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 20px 22px 22px;
+}
+.pch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.pch p {
+  margin: 0;
+}
+#pcN {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  background: var(--van);
+  color: #2a2018;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 64px;
+  text-align: center;
+}
+#pcT {
+  font-size: 22px;
+}
+#pcX {
+  padding: 0;
+  width: 44px;
+}
+#pcX svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  display: block;
+  margin: auto;
+}
+.pci {
+  aspect-ratio: 8/5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--wall);
+  margin-bottom: 14px;
+}
+.pci img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: pci 0.5s;
+}
+@keyframes pci {
+  from {
+    opacity: 0;
+  }
+}
+#pcS {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+#pcM figure {
+  margin: 0 0 10px;
+}
+#pcM svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#pcM figcaption {
+  font-size: 14px;
+  color: var(--mut);
+}
+.pcb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 6px 0 8px;
+}
+#pcK {
+  width: 100%;
+  min-height: 52px;
+}

@@ -1,0 +1,80 @@
+/* Шапка, вкладки, рабочая область и боковая панель */
+header {
+  flex: none;
+  background: var(--bar);
+  color: #f6efe5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 0 20px;
+}
+header h1 {
+  padding: 14px 0;
+}
+nav {
+  display: flex;
+  gap: 4px;
+}
+nav a {
+  flex: none;
+  color: #d6d2cb;
+  text-decoration: none;
+  padding: 9px 14px;
+  margin: 7px 0;
+  border-radius: 8px;
+}
+nav a:hover {
+  color: #fff;
+}
+nav a[aria-current] {
+  background: var(--van);
+  color: #2a2018;
+  font-weight: 500;
+}
+header :focus-visible {
+  outline-color: #fff;
+}
+
+.app {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+}
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+.side {
+  border-left: 1px solid var(--line);
+  padding: 18px 18px 28px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.side > * {
+  flex: none;
+}
+.side > h3:not(:first-child) {
+  margin-top: 14px;
+}
+.side p {
+  margin: 0;
+}
+.pad {
+  padding: 22px 24px 40px;
+}
+.in {
+  max-width: 1240px;
+  margin: auto;
+}

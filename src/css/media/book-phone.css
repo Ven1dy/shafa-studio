@@ -1,0 +1,60 @@
+/* Телефон: книга и инструменты */
+@media (max-width: 760px) {
+  .fold {
+    display: none !important;
+  }
+  #aTools {
+    position: static;
+    translate: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border-radius: 0;
+    border-width: 1px 0 0;
+    box-shadow: none;
+    padding: 6px 10px;
+  }
+  #aTools button {
+    width: auto;
+    min-height: 54px;
+  }
+  #tLens {
+    display: none !important;
+  }
+  #aPen {
+    position: static;
+    translate: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border-radius: 0;
+    border-width: 1px 0 0;
+    box-shadow: none;
+    padding: 6px 10px;
+    animation: none;
+  }
+  #aPen button {
+    width: auto;
+  }
+  #aBack,
+  #aMsg {
+    position: fixed;
+    bottom: 18px;
+  }
+  #aTip {
+    display: none;
+  }
+  #p-album {
+    overflow: visible;
+  }
+  #p-album > .work {
+    overflow: clip;
+  }
+  #book {
+    padding: 16px 0 26px;
+    overflow: hidden;
+  }
+  #book.zoom {
+    overflow: auto;
+    padding: 14px;
+    place-items: start;
+  }
+}

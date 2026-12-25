@@ -1,0 +1,53 @@
+/* Кнопка на краю боковой панели */
+.app {
+  position: relative;
+}
+.fold {
+  position: absolute;
+  z-index: 4;
+  right: 372px;
+  top: 50%;
+  translate: 50% -50%;
+  width: 24px;
+  min-height: 0;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.fold:hover {
+  background: var(--soft);
+}
+.fold::before {
+  content: '';
+  position: absolute;
+  inset: -6px -10px;
+}
+.fold svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fold span {
+  display: none;
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  rotate: 180deg;
+  font-size: 15px;
+  max-height: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

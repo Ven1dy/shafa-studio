@@ -1,0 +1,86 @@
+/* Телефон: панель альбома и содержание */
+@media (max-width: 760px) {
+  #aDock {
+    position: static;
+    translate: none;
+    max-width: none;
+    width: auto;
+    border-radius: 0;
+    border-width: 1px 0 0;
+    box-shadow: none;
+    padding: 10px 12px;
+  }
+  #aBar {
+    flex: 1 1 100%;
+    margin: 0 8px;
+  }
+  #aDock :is(#aFull, #aPrint) {
+    display: none;
+  }
+  #aDock .seg {
+    order: -3;
+  }
+  #aToc {
+    order: -2;
+  }
+  #aSnd {
+    order: -1;
+  }
+  #aDock {
+    gap: 4px 2px;
+  }
+  #aDock button {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+  #aNum {
+    width: 58px;
+  }
+  .anum {
+    gap: 5px;
+  }
+  #aDock .seg {
+    margin-right: 6px;
+  }
+  #aDock .seg button {
+    padding: 0 12px;
+  }
+  .mk {
+    display: none;
+  }
+  #wall {
+    position: fixed;
+    z-index: 6;
+    background: #151617;
+  }
+  .wh {
+    padding: 12px 16px;
+  }
+  .wh button {
+    margin-left: 0;
+  }
+  .wh span {
+    display: none;
+  }
+  .wh h2 {
+    width: 100%;
+    font-size: 20px;
+  }
+  #toc {
+    padding: 14px 16px 40px;
+    gap: 20px;
+  }
+  #toc section > div {
+    gap: 16px 12px;
+  }
+  #toc button {
+    width: calc((100vw - 56px) / 3);
+  }
+  #lnote {
+    padding: 10px 16px 0;
+  }
+  #aPeek {
+    position: fixed;
+    bottom: 130px;
+  }
+}

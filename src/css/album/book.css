@@ -1,0 +1,89 @@
+/* Панель альбома и книга */
+.abar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 20px;
+  background: #454648;
+  color: #fff;
+}
+.abar button {
+  border-color: #7d7f82;
+  min-height: 40px;
+}
+.abar button[aria-pressed='true'] {
+  background: var(--van);
+  color: #2a2018;
+}
+.abar .seg {
+  background: #5b5d60;
+}
+.abar .seg button {
+  border: 0;
+  min-height: 34px;
+}
+.abar input {
+  width: 86px;
+  min-height: 40px;
+  text-align: center;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-size: 16px;
+}
+.abar #aNext {
+  margin-right: auto;
+}
+#book {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: light-dark(#dcdcdb, #1a1b1c);
+  padding: 22px;
+  display: flex;
+  cursor: default;
+}
+#book:focus-visible {
+  outline-offset: -3px;
+}
+.spread {
+  margin: auto;
+  display: flex;
+  flex: none;
+  box-shadow:
+    0 0 0 1px #0002,
+    6px 6px 0 -2px #fff,
+    7px 7px 0 -2px #bbb,
+    12px 12px 0 -4px #fff,
+    13px 13px 0 -4px #bbb,
+    0 14px 34px #0005;
+}
+.slot {
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+.slot + .slot {
+  border-left: 1px solid #c9c9c9;
+}
+.slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.spread.two2 .slot:first-child::after {
+  background: linear-gradient(270deg, #0002, #0000 9%);
+}
+.spread.two2 .slot:last-child::after {
+  background: linear-gradient(90deg, #0002, #0000 9%);
+}
+#pages {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+}

@@ -1,0 +1,88 @@
+/* Сравнение декоров */
+.sets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  margin: -2px 0 10px;
+}
+.sets button {
+  display: grid;
+  grid-template-rows: 3fr 2fr 2fr;
+  padding: 0;
+  overflow: hidden;
+  min-height: 52px;
+  border: 1px solid #0003;
+}
+.sets i {
+  display: block;
+  background-size: cover !important;
+}
+.sets button[aria-pressed='true'] {
+  outline: 3px solid var(--on);
+  outline-offset: 2px;
+}
+.trio + p {
+  margin: 12px 0 8px;
+}
+#cmp {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  margin-left: -22px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#cmp::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 12px #0008;
+}
+#cmp button {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E")
+    center/24px no-repeat;
+  box-shadow: 0 2px 14px #0006;
+  cursor: ew-resize;
+}
+#cmp span {
+  position: absolute;
+  bottom: 86px;
+  background: #26282bd9;
+  color: #fff;
+  border-radius: 14px;
+  padding: 4px 13px;
+  font-size: 14px;
+  pointer-events: none;
+}
+#cmp span:first-child {
+  right: 34px;
+}
+#cmp span:nth-child(2) {
+  left: 34px;
+}
+#cmp.auto {
+  pointer-events: none;
+}
+#cmp.auto :is(button, span) {
+  display: none;
+}
+#cmp.auto::before {
+  width: 3px;
+  background: #ffcf8a;
+  box-shadow: 0 0 26px 7px #ffb76599;
+}

@@ -1,0 +1,97 @@
+/* Раздел "Закупка", диалоги, флажки */
+.by {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 92px 156px 116px;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.by small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+}
+.by a {
+  color: inherit;
+}
+.bq {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.by label {
+  font-size: 13px;
+  color: var(--mut);
+}
+.by input {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.by input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.bs {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.by.got .bn {
+  color: var(--mut);
+}
+.by.got .bn > span {
+  text-decoration: line-through;
+}
+dialog {
+  border: 0;
+  border-radius: 14px;
+  padding: 24px 28px;
+  background: var(--bg);
+  color: var(--ink);
+  max-width: min(560px, calc(100vw - 32px));
+  box-shadow: 0 16px 60px #0006;
+}
+dialog::backdrop {
+  background: #0007;
+}
+dialog dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 7px 20px;
+  margin: 14px 0 18px;
+  font-size: 15px;
+}
+dialog dt {
+  font-weight: 600;
+}
+dialog dd {
+  margin: 0;
+}
+
+.chk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.chk input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--on);
+}
+#ar h2 {
+  margin-bottom: 12px;
+}
+#ar p {
+  margin: 0 0 10px;
+}

@@ -1,0 +1,58 @@
+/* Адрес: сборка и разбор ссылки */
+
+/* ---------- адрес ---------- */
+const HOME = 'https://ven1dy.github.io/shafa-studio/';
+
+export const web = !window.claude && location.protocol === 'https:' && location.hostname.endsWith('.github.io');
+const base = web ? location.origin + location.pathname.replace(/index\.html$/, '') : HOME;
+const RU = 'абвгд';
+const LA = 'abcde';
+export const code = k => k.replace(/[а-д]/, c => LA[RU.indexOf(c)]);
+export const key = k => k.replace(/[a-e]/, c => RU[LA.indexOf(c)]);
+const same = (a, b) => String(a) === String(b);
+
+/* o: { part, tab, n, p: размеры, d: исходные размеры, tint }. Исходные размеры в адрес не пишутся: ссылка без них всегда означает исходный проект */
+export function url(o) {
+  const r = [],
+    { p, d } = o;
+  if (o.part) r.push(code(o.part));
+  else if (o.tab) r.push('v=' + o.tab);
+  if (o.n) r.push('n=' + o.n);
+  const std = p && same(p.S[0], d.S[0]) && same(p.S[1], d.S[1]);
+  if (p && !(std && p.niche === d.niche && p.H === d.H && p.P === d.P))
+    r.push(
+      'c=' +
+        [p.niche, p.H, p.P, ...(std ? [] : same(p.S[0], p.S[1]) ? [p.S[0].join('_')] : p.S.map(l => l.join('_')))].join(
+          '-',
+        ),
+    );
+  const t = Object.entries(o.tint || {}).map(([k, v]) => k + '.' + v);
+  if (t.length) r.push('t=' + t.join('-'));
+  return base + (r.length ? '#' + r.join('&') : '');
+}
+
+export function parse(hash) {
+  const h = hash.replace(/^#/, '');
+  if (!/^\d+[a-e]?(&|$)|^[vcnt]=/.test(h)) return null;
+  const o = { tint: {} };
+  for (const s of h.split('&')) {
+    let m;
+    if (/^\d+[a-e]?$/.test(s)) o.part = key(s);
+    else if ((m = /^v=([a-z]+)$/.exec(s))) o.tab = m[1];
+    else if ((m = /^n=(\d{1,4})$/.exec(s))) o.n = +m[1];
+    else if (/^c=/.test(s)) {
+      const q = s.slice(2).split('-'),
+        l = q.slice(3).map(x => (x === '' ? [] : x.split('_').map(Number)));
+      if (q.length < 3 || q.length > 5 || q.slice(0, 3).some(x => !(+x > 0)) || l.some(x => x.some(y => !(y > 0))))
+        o.bad = true;
+      else o.p = { niche: +q[0], H: +q[1], P: +q[2], S: l.length ? [l[0], l[1] || l[0].slice()] : null };
+    } else if (/^t=/.test(s))
+      s.slice(2)
+        .split('-')
+        .forEach(x => {
+          const m = /^([FBD])\.(oak|[0-9a-f]{6})$/.exec(x);
+          if (m) o.tint[m[1]] = m[2];
+        });
+  }
+  return o;
+}

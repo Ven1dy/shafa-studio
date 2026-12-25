@@ -1,0 +1,12 @@
+<!-- Файл собран командой npm run build, вручную не править -->
+
+# src/link
+
+| Файл | Строк | Назначение | Экспорт |
+|---|---|---|---|
+| [address.js](../../src/link/address.js) | 58 | Адрес: сборка и разбор ссылки | `web`, `code`, `key`, `url`, `parse` |
+| [index.js](../../src/link/index.js) | 23 | Ссылки и QR-коды | `Link`, `initLink` |
+| [offline.js](../../src/link/offline.js) | 31 | Работа без интернета: подключение sw.js | `saved`, `onSave`, `initOffline` |
+| [qr-steps.js](../../src/link/qr-steps.js) | 110 | QR-код: данные, служебные области, выбор маски | `qrBytes`, `qrVersion`, `qrFill`, `qrCost` |
+| [qr-tables.js](../../src/link/qr-tables.js) | 72 | QR-код: таблицы, коррекция ошибок, маски | `EC`, `raw`, `room`, `poly`, `rest`, `align`, `MASK` |
+| [qr.js](../../src/link/qr.js) | 97 | QR-код: матрица и SVG | `qr`, `svg` |
