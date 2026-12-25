@@ -3,7 +3,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: #151617;
+  background: var(--dark-bg);
   display: flex;
   flex-direction: column;
 }
@@ -25,20 +25,20 @@
   min-height: 46px;
   padding: 0 16px;
   border-radius: 10px;
-  border: 1px solid #ffffff40;
-  background: #ffffff12;
-  color: #fff;
+  border: 1px solid var(--white-25);
+  background: var(--white-7);
+  color: var(--white);
   font-size: 16px;
 }
 .wh span {
-  color: #cfc8bd;
+  color: var(--dark-mut);
 }
 .wh button {
   margin-left: auto;
 }
 #lnote {
   padding: 12px 28px 0;
-  color: #cfc8bd;
+  color: var(--dark-mut);
   max-width: none;
   margin: 0;
 }
@@ -97,23 +97,23 @@
   inset: 100% 0 -7px;
 }
 #toc .mini {
-  box-shadow: 0 5px 16px #0008;
+  box-shadow: 0 5px 16px var(--shade-53);
   margin-bottom: 8px;
 }
 #toc button:hover .mini,
 #toc .hit .mini {
   box-shadow:
-    0 0 0 3px #ffb765,
-    0 10px 30px #000a;
+    0 0 0 3px var(--accent),
+    0 10px 30px var(--shade-67);
 }
 #toc [aria-current] .mini {
   box-shadow:
-    0 0 0 3px #ecddc8,
-    0 8px 24px #0009;
+    0 0 0 3px var(--van),
+    0 8px 24px var(--shade-60);
 }
 #toc i {
   font-style: normal;
-  color: #ffb765;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 #toc small {

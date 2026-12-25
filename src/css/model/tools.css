@@ -15,7 +15,7 @@
   background: var(--bg);
   border-radius: 10px;
   padding: 3px;
-  box-shadow: 0 1px 6px #0003;
+  box-shadow: 0 1px 6px var(--shade-20);
 }
 #tools button {
   display: flex;
@@ -65,7 +65,7 @@
   background: var(--bg);
   border-radius: 10px;
   padding: 5px 14px 5px 5px;
-  box-shadow: 0 1px 6px #0003;
+  box-shadow: 0 1px 6px var(--shade-20);
 }
 #cutbar output {
   width: auto;
@@ -81,7 +81,7 @@
   background: var(--bg);
   border-radius: 10px;
   padding: 10px 14px;
-  box-shadow: 0 1px 6px #0003;
+  box-shadow: 0 1px 6px var(--shade-20);
   font-size: 14px;
   display: grid;
   gap: 3px;
@@ -97,7 +97,7 @@
   background: var(--bg);
   border-radius: 8px;
   padding: 6px 11px;
-  box-shadow: 0 1px 8px #0004;
+  box-shadow: 0 1px 8px var(--shade-27);
   font-size: 14px;
   line-height: 1.35;
   max-width: 270px;
@@ -128,8 +128,8 @@
   bottom: 74px;
   width: max-content;
   translate: -50% 0;
-  background: #2b2c2e;
-  color: #fff;
+  background: var(--bar);
+  color: var(--white);
   border-radius: 8px;
   padding: 9px 16px;
   font-size: 15px;

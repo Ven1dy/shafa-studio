@@ -32,62 +32,62 @@
 }
 .f {
   overflow: hidden;
-  background: #fff;
+  background: var(--white);
 }
 .f.b,
 .sh.b {
   transform: rotateY(180deg);
 }
 .sh {
-  background: linear-gradient(90deg, #000, #0000);
+  background: linear-gradient(90deg, var(--black), var(--shade-0));
   opacity: 0;
   will-change: opacity;
 }
 .sh.r {
-  background: linear-gradient(270deg, #000, #0000);
+  background: linear-gradient(270deg, var(--black), var(--shade-0));
 }
 .leaf.hard .f {
   box-shadow: 0 0 0 7px #2c1f19;
 }
 .ghost {
   background:
-    linear-gradient(#222325 0 0) 48px 72px/698px 1px no-repeat,
-    linear-gradient(#222325 0 0) 96px 47px/170px 9px no-repeat,
-    linear-gradient(#707070 0 0) 48px 92px/698px 30px no-repeat,
-    linear-gradient(#ecddc8 0 0) 48px 130px/410px 330px no-repeat,
-    linear-gradient(#707070 0 0) 466px 130px/280px 190px no-repeat,
+    linear-gradient(var(--paper-ink) 0 0) 48px 72px/698px 1px no-repeat,
+    linear-gradient(var(--paper-ink) 0 0) 96px 47px/170px 9px no-repeat,
+    linear-gradient(var(--paper-grey) 0 0) 48px 92px/698px 30px no-repeat,
+    linear-gradient(var(--van) 0 0) 48px 130px/410px 330px no-repeat,
+    linear-gradient(var(--paper-grey) 0 0) 466px 130px/280px 190px no-repeat,
     linear-gradient(#e8e5e0 0 0) 466px 328px/280px 132px no-repeat,
-    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 500px/698px 480px
-      no-repeat,
-    #fff;
+    repeating-linear-gradient(var(--paper-line) 0 1px, var(--white) 1px 9px, #b9b5ae 9px 13px, var(--white) 13px 24px)
+      48px 500px/698px 480px no-repeat,
+    var(--white);
 }
 .ghost.g1 {
   background:
-    linear-gradient(#222325 0 0) 48px 72px/698px 1px no-repeat,
-    linear-gradient(#222325 0 0) 96px 47px/170px 9px no-repeat,
-    linear-gradient(#707070 0 0) 48px 92px/698px 30px no-repeat,
+    linear-gradient(var(--paper-ink) 0 0) 48px 72px/698px 1px no-repeat,
+    linear-gradient(var(--paper-ink) 0 0) 96px 47px/170px 9px no-repeat,
+    linear-gradient(var(--paper-grey) 0 0) 48px 92px/698px 30px no-repeat,
     linear-gradient(#f1efeb 0 0) 48px 130px/172px 150px no-repeat,
-    linear-gradient(#ecddc8 0 0) 290px 150px/400px 70px no-repeat,
-    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 246px/698px 24px
-      no-repeat,
-    linear-gradient(#707070 0 0) 48px 412px/698px 30px no-repeat,
+    linear-gradient(var(--van) 0 0) 290px 150px/400px 70px no-repeat,
+    repeating-linear-gradient(var(--paper-line) 0 1px, var(--white) 1px 9px, #b9b5ae 9px 13px, var(--white) 13px 24px)
+      48px 246px/698px 24px no-repeat,
+    linear-gradient(var(--paper-grey) 0 0) 48px 412px/698px 30px no-repeat,
     linear-gradient(#f1efeb 0 0) 48px 450px/172px 150px no-repeat,
     linear-gradient(#8c7a70 0 0) 290px 470px/400px 70px no-repeat,
-    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 566px/698px 24px
-      no-repeat,
-    linear-gradient(#707070 0 0) 48px 732px/698px 30px no-repeat,
+    repeating-linear-gradient(var(--paper-line) 0 1px, var(--white) 1px 9px, #b9b5ae 9px 13px, var(--white) 13px 24px)
+      48px 566px/698px 24px no-repeat,
+    linear-gradient(var(--paper-grey) 0 0) 48px 732px/698px 30px no-repeat,
     linear-gradient(#f1efeb 0 0) 48px 770px/172px 150px no-repeat,
     linear-gradient(#8c7a70 0 0) 290px 790px/400px 70px no-repeat,
-    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 886px/698px 24px
-      no-repeat,
-    #fff;
+    repeating-linear-gradient(var(--paper-line) 0 1px, var(--white) 1px 9px, #b9b5ae 9px 13px, var(--white) 13px 24px)
+      48px 886px/698px 24px no-repeat,
+    var(--white);
 }
 .ghost.g2 {
   background:
-    linear-gradient(#222325 0 0) 48px 72px/698px 1px no-repeat,
-    linear-gradient(#222325 0 0) 96px 47px/170px 9px no-repeat,
-    linear-gradient(#707070 0 0) 48px 92px/698px 30px no-repeat,
-    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 130px/698px 816px
-      no-repeat,
-    #fff;
+    linear-gradient(var(--paper-ink) 0 0) 48px 72px/698px 1px no-repeat,
+    linear-gradient(var(--paper-ink) 0 0) 96px 47px/170px 9px no-repeat,
+    linear-gradient(var(--paper-grey) 0 0) 48px 92px/698px 30px no-repeat,
+    repeating-linear-gradient(var(--paper-line) 0 1px, var(--white) 1px 9px, #b9b5ae 9px 13px, var(--white) 13px 24px)
+      48px 130px/698px 816px no-repeat,
+    var(--white);
 }

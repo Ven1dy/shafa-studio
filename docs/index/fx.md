@@ -10,4 +10,4 @@
 | [points.js](../../src/base/fx/points.js) | 51 | Частицы: искры и опилки | `points` |
 | [pull.js](../../src/base/fx/pull.js) | 64 | Разборка на детали: направления и очередь | `pull`, `lag`, `part` |
 | [render.js](../../src/base/fx/render.js) | 25 | Кадр с отражением в полу | `render` |
-| [studio.js](../../src/base/fx/studio.js) | 75 | Студийный пол, кольцо и контровой свет | `studio` |
+| [studio.js](../../src/base/fx/studio.js) | 95 | Студийный пол, кольцо и контровой свет | `studio` |

@@ -7,10 +7,10 @@
   border-radius: 0;
   margin: 0;
   padding: 0;
-  background: #1b1c1d;
-  color: #f4efe7;
+  background: var(--dark-sheet);
+  color: var(--dark-ink);
   --line: #ffffff30;
-  --F: #ecddc8;
+  --F: var(--van);
   --B: #8d8d8d;
   --H: #a9a9a9;
 }
@@ -19,7 +19,7 @@
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 31vw, 470px);
 }
 #shop :focus-visible {
-  outline-color: #ffb765;
+  outline-color: var(--accent);
 }
 .shh {
   grid-column: 1/-1;
@@ -41,13 +41,13 @@
   background: #ffffff1c;
 }
 .shh progress::-webkit-progress-value {
-  background: #ffb765;
+  background: var(--accent);
   transition: width 0.3s;
 }
 #shV[aria-pressed='true'] {
-  background: #ffb765;
-  color: #221a12;
-  border-color: #ffb765;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 #shSvg {
   padding: 20px;

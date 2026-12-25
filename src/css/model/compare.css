@@ -11,7 +11,7 @@
   padding: 0;
   overflow: hidden;
   min-height: 52px;
-  border: 1px solid #0003;
+  border: 1px solid var(--shade-20);
 }
 .sets i {
   display: block;
@@ -40,8 +40,8 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #fff;
-  box-shadow: 0 0 12px #0008;
+  background: var(--white);
+  box-shadow: 0 0 12px var(--shade-53);
 }
 #cmp button {
   position: absolute;
@@ -53,17 +53,17 @@
   padding: 0;
   border-radius: 50%;
   border: 0;
-  background: #fff
+  background: var(--white)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E")
     center/24px no-repeat;
-  box-shadow: 0 2px 14px #0006;
+  box-shadow: 0 2px 14px var(--shade-40);
   cursor: ew-resize;
 }
 #cmp span {
   position: absolute;
   bottom: 86px;
-  background: #26282bd9;
-  color: #fff;
+  background: var(--hud-85);
+  color: var(--white);
   border-radius: 14px;
   padding: 4px 13px;
   font-size: 14px;

@@ -13,7 +13,7 @@
   background: var(--bg);
   border-radius: 12px;
   padding: 8px 8px 8px 16px;
-  box-shadow: 0 4px 18px #0004;
+  box-shadow: 0 4px 18px var(--shade-27);
   font-size: 15px;
 }
 #edT {

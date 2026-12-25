@@ -4,7 +4,6 @@ import { $ } from '../../../base/lib/dom.js';
 import { esc } from '../../../base/lib/format.js';
 import { chapKey } from '../marks.js';
 import { go } from '../links/route.js';
-import { initFilmControl } from './film-control.js';
 import { Store } from '../../../base/store/index.js';
 
 const rate = () =>
@@ -27,8 +26,8 @@ export function steps() {
   document.querySelectorAll('#fsteps [data-c]').forEach(q => q.setAttribute('aria-pressed', +q.dataset.c === j));
 }
 
-export function initFilm() {
-  /* ---------- анимация ---------- */
+/* Кнопки разделов и скоростей. Раздел "Фильм" есть, когда доступен WebGL (Film.ready) */
+function fillButtons() {
   const PH = [
     ['Фильм', 3],
     ['Резка', 0],
@@ -37,79 +36,102 @@ export function initFilm() {
   ].filter(p => p[1] < 3 || Film.ready);
   $('phases').innerHTML = PH.map(([p, i]) => `<button data-p="${i}">${p}</button>`).join('');
   $('speeds').innerHTML = [1, 2, 4, 8].map(s => `<button data-x="${s}">x${s}</button>`).join('');
-  $('phases').onclick = e => {
-    const p = e.target.dataset.p;
-    if (p) {
-      Film.chap(Film.chaps.findIndex(c => c.ph === +p));
-    }
-  };
-  $('speeds').onclick = e => {
-    const x = e.target.dataset.x;
-    if (x) {
-      Film.speed(+x);
-      rate();
-    }
-  };
-  $('fStart').onclick = () => Film.play(true);
-  $('toFilm').onclick = () => {
-    const i = Film.chaps.findIndex(c => c.ph === 3);
-    go('film');
-    if (i >= 0) Film.chap(i);
+}
+
+function phaseClick(e) {
+  const p = e.target.dataset.p;
+  if (p) {
+    Film.chap(Film.chaps.findIndex(c => c.ph === +p));
+  }
+}
+
+function speedClick(e) {
+  const x = e.target.dataset.x;
+  if (x) {
+    Film.speed(+x);
+    rate();
+  }
+}
+
+/* Ссылка "Смотреть фильм" в окне 3D: открыть раздел и запустить показ с первой главы фильма */
+function openFilm() {
+  const i = Film.chaps.findIndex(c => c.ph === 3);
+  go('film');
+  if (i >= 0) Film.chap(i);
+  Film.play(true);
+}
+
+function flatClick(e) {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on);
+  Film.flat(on);
+}
+
+/* Звуковая дорожка готовится не сразу: на это время кнопка помечена aria-busy, при ошибке возвращается в "выключено" */
+async function soundClick(e) {
+  const x = e.currentTarget,
+    on = x.getAttribute('aria-pressed') !== 'true';
+  x.setAttribute('aria-pressed', on);
+  x.setAttribute('aria-busy', on);
+  try {
+    await Film.sound(on);
+  } catch (y) {
+    x.setAttribute('aria-pressed', false);
+  }
+  x.removeAttribute('aria-busy');
+}
+
+function fullClick() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else
+    $('p-film')
+      .querySelector('.work')
+      .requestFullscreen()
+      .catch(() => {
+        $('fFull').hidden = true;
+      });
+}
+
+/* Щелчок по шагу: отметка "сделано" или переход к главе */
+function stepClick(e) {
+  const y = e.target.closest('[data-k]');
+  if (y) {
+    Store.set(y.dataset.k, !Store.has(y.dataset.k));
+    return;
+  }
+  const x = e.target.closest('[data-c]');
+  if (x) {
+    Film.chap(+x.dataset.c);
     Film.play(true);
-  };
-  $('fFlat').onclick = e => {
-    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
-    e.currentTarget.setAttribute('aria-pressed', on);
-    Film.flat(on);
-  };
-  $('fSnd').onclick = async e => {
-    const x = e.currentTarget,
-      on = x.getAttribute('aria-pressed') !== 'true';
-    x.setAttribute('aria-pressed', on);
-    x.setAttribute('aria-busy', on);
-    try {
-      await Film.sound(on);
-    } catch (y) {
-      x.setAttribute('aria-pressed', false);
-    }
-    x.removeAttribute('aria-busy');
-  };
-  if (!document.fullscreenEnabled) $('fFull').hidden = true;
-  $('fFull').onclick = () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else
-      $('p-film')
-        .querySelector('.work')
-        .requestFullscreen()
-        .catch(() => {
-          $('fFull').hidden = true;
-        });
-  };
-  initFilmControl();
-  $('fsteps').onclick = e => {
-    const y = e.target.closest('[data-k]');
-    if (y) {
-      Store.set(y.dataset.k, !Store.has(y.dataset.k));
-      return;
-    }
-    const x = e.target.closest('[data-c]');
-    if (x) {
-      Film.chap(+x.dataset.c);
-      Film.play(true);
-    }
-  };
-  Film.on(i => {
-    const c = Film.chaps[i];
-    document.querySelectorAll('#phases button').forEach(q => q.setAttribute('aria-pressed', +q.dataset.p === c.ph));
-    if (stepPh !== c.ph) {
-      stepPh = c.ph;
-      steps();
-      rate();
-    }
-    document.querySelectorAll('#fsteps [data-c]').forEach(q => {
-      const on = +q.dataset.c === i;
-      q.setAttribute('aria-pressed', on);
-      if (on && innerWidth > 760) q.scrollIntoView({ block: 'nearest' });
-    });
+  }
+}
+
+/* Смена главы i: отметить раздел и шаг, при смене раздела вывести его шаги заново */
+function showChapter(i) {
+  const c = Film.chaps[i];
+  document.querySelectorAll('#phases button').forEach(q => q.setAttribute('aria-pressed', +q.dataset.p === c.ph));
+  if (stepPh !== c.ph) {
+    stepPh = c.ph;
+    steps();
+    rate();
+  }
+  document.querySelectorAll('#fsteps [data-c]').forEach(q => {
+    const on = +q.dataset.c === i;
+    q.setAttribute('aria-pressed', on);
+    if (on && innerWidth > 760) q.scrollIntoView({ block: 'nearest' });
   });
+}
+
+export function initFilm() {
+  fillButtons();
+  $('phases').onclick = phaseClick;
+  $('speeds').onclick = speedClick;
+  $('fStart').onclick = () => Film.play(true);
+  $('toFilm').onclick = openFilm;
+  $('fFlat').onclick = flatClick;
+  $('fSnd').onclick = soundClick;
+  if (!document.fullscreenEnabled) $('fFull').hidden = true;
+  $('fFull').onclick = fullClick;
+  $('fsteps').onclick = stepClick;
+  Film.on(showChapter);
 }

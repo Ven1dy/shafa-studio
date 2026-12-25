@@ -1,16 +1,16 @@
 /* Страница альбома */
 .pg {
   color-scheme: light;
-  --ink: #222325;
-  --mut: #62605d;
-  --bg: #fff;
-  --line: #cfccc6;
+  --ink: var(--paper-ink);
+  --mut: var(--paper-mut);
+  --bg: var(--white);
+  --line: var(--paper-line);
   --wall: #eceae6;
-  --red: #b8142a;
+  --red: var(--red-fixed);
   width: 794px;
   height: 1123px;
-  background: #fff;
-  color: #222325;
+  background: var(--white);
+  color: var(--paper-ink);
   position: relative;
   padding: 92px 48px 56px;
   font-size: 13px;
@@ -29,14 +29,14 @@
   gap: 12px;
   font-size: 15px;
   font-weight: 600;
-  border-bottom: 1px solid #222325;
+  border-bottom: 1px solid var(--paper-ink);
   padding-bottom: 10px;
 }
 .pg > .ph::before {
   content: '';
   width: 34px;
   height: 20px;
-  background: linear-gradient(90deg, #ecddc8 0 33%, #707070 33% 66%, #4a3126 66%);
+  background: linear-gradient(90deg, var(--van) 0 33%, var(--paper-grey) 33% 66%, var(--brown) 66%);
   flex: none;
 }
 .pg > .pf {
@@ -56,8 +56,8 @@
   top: 150px;
   width: 20px;
   height: 120px;
-  background: #4a3126;
-  color: #fff;
+  background: var(--brown);
+  color: var(--white);
   font-size: 12px;
   display: grid;
   place-items: center;
@@ -80,7 +80,7 @@
 .pg th {
   font-size: 12px;
   background: #e6e4e0;
-  color: #222325;
+  color: var(--paper-ink);
   padding: 4px 6px;
 }
 .pg td {
@@ -90,7 +90,7 @@
   margin: 0 0 8px;
   font-size: 14px;
   font-weight: 600;
-  background: #707070;
-  color: #fff;
+  background: var(--paper-grey);
+  color: var(--white);
   padding: 5px 8px;
 }

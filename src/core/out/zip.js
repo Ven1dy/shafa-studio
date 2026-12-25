@@ -18,14 +18,88 @@ export const crc = d => {
   return (c ^ 0xffffffff) >>> 0;
 };
 
+/* Время и дата в формате MS-DOS: секунды с шагом 2, год от 1980 */
+const stamp = now => [
+  (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1),
+  ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate(),
+];
+
+/* Длина дополнительного поля, байт: после него данные файла начинаются с адреса, кратного align */
+function gap(at, nameLength, align) {
+  let ex = 0;
+  if (align) {
+    ex = (align - ((at + 30 + nameLength) % align)) % align;
+    // поле не короче своего заголовка из 4 байт
+    if (ex && ex < 4) ex += align;
+  }
+  return ex;
+}
+
+/* Заголовок файла: len 30 - перед данными, len 46 - запись оглавления.
+   entry: dt время и дата, sum контрольная сумма, size и nameSize длины данных и имени, ex длина поля, start адрес */
+function head(sig, len, entry) {
+  const v = new DataView(new ArrayBuffer(len));
+  let p = 0;
+  const w = (x, s) => {
+    s === 4 ? v.setUint32(p, x, true) : v.setUint16(p, x, true);
+    p += s;
+  };
+  w(sig, 4);
+  if (len === 46) w(20, 2);
+  w(20, 2);
+  w(0x800, 2);
+  w(0, 2);
+  w(entry.dt[0], 2);
+  w(entry.dt[1], 2);
+  w(entry.sum, 4);
+  w(entry.size, 4);
+  w(entry.size, 4);
+  w(entry.nameSize, 2);
+  w(len === 46 ? 0 : entry.ex, 2);
+  if (len === 46) {
+    w(0, 2);
+    w(0, 2);
+    w(0, 2);
+    w(0, 4);
+    w(entry.start, 4);
+  }
+  return new Uint8Array(v.buffer);
+}
+
+/* Дополнительное поле из нулей длиной ex байт */
+function filler(ex) {
+  const e = new Uint8Array(ex);
+  new DataView(e.buffer).setUint16(0, 0x1986, true);
+  new DataView(e.buffer).setUint16(2, ex - 4, true);
+  return e;
+}
+
+/* Конец архива: число файлов, длина и адрес оглавления */
+function tail(count, dirSize, dirStart) {
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true);
+  e.setUint16(8, count, true);
+  e.setUint16(10, count, true);
+  e.setUint32(12, dirSize, true);
+  e.setUint32(16, dirStart, true);
+  return new Uint8Array(e.buffer);
+}
+
+/* Части подряд в одном массиве длиной size байт */
+function join(parts, size) {
+  const all = new Uint8Array(size);
+  let p = 0;
+  for (const a of parts) {
+    all.set(a, p);
+    p += a.length;
+  }
+  return all;
+}
+
 export function zip(files, align) {
   const out = [],
     dir = [],
-    now = new Date(),
-    dt = [
-      (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1),
-      ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate(),
-    ];
+    dt = stamp(new Date());
   let at = 0;
   const put = a => {
     out.push(a);
@@ -34,69 +108,15 @@ export function zip(files, align) {
   for (const [name, body] of files) {
     const n = utf(name),
       d = typeof body === 'string' ? utf(body) : body,
-      sum = crc(d);
-    let ex = 0;
-    if (align) {
-      ex = (align - ((at + 30 + n.length) % align)) % align;
-      if (ex && ex < 4) ex += align;
-    }
-    const h = (sig, len, tail) => {
-        const v = new DataView(new ArrayBuffer(len));
-        let p = 0;
-        const w = (x, s) => {
-          s === 4 ? v.setUint32(p, x, true) : v.setUint16(p, x, true);
-          p += s;
-        };
-        w(sig, 4);
-        if (len === 46) w(20, 2);
-        w(20, 2);
-        w(0x800, 2);
-        w(0, 2);
-        w(dt[0], 2);
-        w(dt[1], 2);
-        w(sum, 4);
-        w(d.length, 4);
-        w(d.length, 4);
-        w(n.length, 2);
-        w(len === 46 ? 0 : ex, 2);
-        tail && tail(w);
-        return new Uint8Array(v.buffer);
-      },
-      start = at;
-    put(h(0x04034b50, 30));
+      entry = { dt, sum: crc(d), size: d.length, nameSize: n.length, ex: gap(at, n.length, align), start: at };
+    put(head(0x04034b50, 30, entry));
     put(n);
-    if (ex) {
-      const e = new Uint8Array(ex);
-      new DataView(e.buffer).setUint16(0, 0x1986, true);
-      new DataView(e.buffer).setUint16(2, ex - 4, true);
-      put(e);
-    }
+    if (entry.ex) put(filler(entry.ex));
     put(d);
-    dir.push(
-      h(0x02014b50, 46, w => {
-        w(0, 2);
-        w(0, 2);
-        w(0, 2);
-        w(0, 4);
-        w(start, 4);
-      }),
-      n,
-    );
+    dir.push(head(0x02014b50, 46, entry), n);
   }
   const at0 = at;
   dir.forEach(put);
-  const e = new DataView(new ArrayBuffer(22));
-  e.setUint32(0, 0x06054b50, true);
-  e.setUint16(8, files.length, true);
-  e.setUint16(10, files.length, true);
-  e.setUint32(12, at - at0, true);
-  e.setUint32(16, at0, true);
-  put(new Uint8Array(e.buffer));
-  const all = new Uint8Array(at);
-  let p = 0;
-  for (const a of out) {
-    all.set(a, p);
-    p += a.length;
-  }
-  return all;
+  put(tail(files.length, at - at0, at0));
+  return join(out, at);
 }
