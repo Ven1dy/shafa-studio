@@ -10,6 +10,15 @@ const MK = ['F', 'B', 'D', 'H'];
 const HINGE = { TB: 5, cup: 35, cupDepth: 13, sx: 9.5, sy: 22.5, plate: 21.5, py: 16, deep: 23, y: [196, 596, 1128, 1549, 1962] };
 const RUN = { cab: [37, 133, 197], rear: 346.3, rearDy: -14.5, box: [37, 165, 266.5] };
 const NOTCH = { w: 75, h: 80 };
+/* Полки модулей 1 и 3. bad: где низ полки стоять не может. Петля: 40 мм от центра до пласти полки; винт стяжки с модулем 2: 20 мм под отвертку */
+const SHELF = { fix: 1010, top: 2082, gap: 120, min: 2, max: 5,
+  bad: [...HINGE.y.filter(y => y > 1010).map(y => [y - 40 - T, y + 40, 'петля']), ...[1700, 1900, 2040].map(y => [y - 20 - T, y + 20, 'винт стяжки'])].sort((a, b) => a[0] - b[0]),
+  // ближайшее допустимое место для полки i в списке l; null, если между соседями его нет
+  fit(l, i, y) { const lo = (i ? l[i - 1] : this.fix) + T + this.gap, hi = (i < l.length - 1 ? l[i + 1] : this.top) - T - this.gap, ok = v => v >= lo && v <= hi && !this.bad.some(b => v > b[0] && v < b[1]);
+    y = Math.round(Math.max(lo, Math.min(hi, y))); if (hi < lo) return null; if (ok(y)) return y; const c = [lo, hi, ...this.bad.flatMap(b => [b[0], b[1]])].filter(ok).sort((a, b) => Math.abs(a - y) - Math.abs(b - y)); return c.length ? c[0] : null; },
+  // новая полка в проеме над полкой i (-1: над нижней)
+  add(l, i) { if (l.length >= this.max) return null; const a = i < 0 ? this.fix : l[i], z = i < l.length - 1 ? l[i + 1] : this.top, n = l.slice(); n.splice(i + 1, 0, 0); const y = this.fit(n, i + 1, (a + T + z) / 2 - T / 2); if (y === null) return null; n[i + 1] = y; return n; },
+  valid(l) { return Array.isArray(l) && l.length >= this.min && l.length <= this.max && l.every((y, i) => Number.isInteger(y) && this.fit(l, i, y) === y); } };
 
 /* Виды отверстий: d диаметр, t глубина (0 = насквозь) */
 const KIND = {
@@ -31,8 +40,8 @@ const KIND = {
 };
 
 function build(p) {
-  p = Object.assign({ niche: 1650, H: 2697, P: 694 }, p);
-  const W = p.niche - 2, m = M.build({ W, Wb: W, H: p.H, P: p.P }), parts = m.parts.map(q => Object.assign({}, q, { box: q.box.slice(), holes: [], cutouts: [] }));
+  p = Object.assign({ niche: 1650, H: 2697, P: 694, S: [M.SH0, M.SH0] }, p);
+  const W = p.niche - 2, m = M.build({ W, Wb: W, H: p.H, P: p.P, S: p.S }), parts = m.parts.map(q => Object.assign({}, q, { box: q.box.slice(), holes: [], cutouts: [] }));
   const by = c => parts.filter(q => q.code === c);
   const sideOf = q => q.box[0] + q.box[3] / 2 > W / 2 ? 1 : 0;
 
@@ -42,7 +51,7 @@ function build(p) {
   const add = (code, name, mat, ax, e, box, o) => { const dim = { x: box[3], y: box[4], d: box[5] }; const q = Object.assign({ code, name, mat, L: dim[ax[0]], Wd: dim[ax[1]], ax, e: e.split(','), box, layer: 'korpus', note: '', holes: [], cutouts: [], extra: true }, o); parts.push(q); return q; };
   for (const s of [0, 1]) {
     add('cz', 'Царга нижняя модуля', 'B', 'dy', 'A0,A0,,', [s ? W - 28 : 10, 6, 36, T, 100, 536], { note: 'добавлена: связывает низ стойки, на чертеже нет' });
-    add('h1', 'Задняя стенка модуля', 'H', 'yd', ',,,', [s ? W - 10 : 7, 1010, 19, 3, 1070, 552], { layer: 'back', note: 'скобами к торцам пяти полок' });
+    add('h1', 'Задняя стенка модуля', 'H', 'yd', ',,,', [s ? W - 10 : 7, 1010, 19, 3, 1070, 552], { layer: 'back', note: 'скобами к торцам полок' });
   }
   add('h2', 'Задняя стенка модуля 2', 'H', 'xy', ',,,', [2, 1626, 1120, W - 4, 472, 3], { layer: 'back', note: 'скобами к полке, крышке, боковинам и царгам' });
 
@@ -227,7 +236,7 @@ function nest(rows, key, tries) {
 
 /* Скобы: шаг 100 мм, минимум по одной у каждого края */
 const row = (l, step) => Math.floor((l - 40) / (step || 100)) + 1;
-function staples(b) { const w = b.W; return 2 * 5 * row(552) + 2 * row(w - 4) + 2 * row(472) + 2 * row(w - 36); }
+function staples(b) { const w = b.W; return b.parts.filter(q => q.code === 'sh').length * row(552) + 2 * row(w - 4) + 2 * row(472) + 2 * row(w - 36); }
 
 function totals(b, sheets) {
   const cnt = {}, j = {}; for (const q of b.parts) for (const h of q.holes) cnt[h.kind] = (cnt[h.kind] || 0) + 1; for (const q of b.joints) j[q.kind] = (j[q.kind] || 0) + 1;
@@ -256,6 +265,6 @@ function json(b) {
   return { units: 'mm', parts: all.map(q => { const c = code(q), k = n[c] = (n[c] || 0) + 1, dr = q.move && /^s\d/.test(q.move.id) ? `, ящик ${+q.move.id[2] + 1}` : '', mid = Math.abs(q.box[0] + q.box[3] / 2 - b.W / 2) < 1, tag = tot[c] === 1 ? '' : mid || ['panel', 'tumba'].includes(q.layer) ? ` ${k}` : ` ${side(q)}${dr || (tot[c] > 2 ? ` ${k}` : '')}`;
     return { id: `${c}-${k}`, name: (q.name || X[q.k]) + tag, material: !q.mat ? 'metal' : q.mat === 'H' ? 'hdf3' : 'ldsp18', boxes: boxes(q).map(bx), open: open(q.move) }; }) };
 }
-const api = { build, boxes, json, DEEP, nest, totals, staples, MAT, MK, KIND, HINGE, RUN, KERF, TRIM, EDGE: M.EDGE, r1 };
+const api = { build, boxes, json, DEEP, SHELF, SH0: M.SH0, nest, totals, staples, MAT, MK, KIND, HINGE, RUN, KERF, TRIM, EDGE: M.EDGE, r1 };
 if (typeof module !== 'undefined') module.exports = api; else root.WC = api;
 })(this);

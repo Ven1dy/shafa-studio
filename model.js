@@ -17,7 +17,8 @@ const EDGE = {
   D0: { t: 0.8, name: 'Дуб коричневый темный 23x0,8 (4510W)', s: '0,8 дуб' },
   '': { t: 0, name: '', s: '-' }
 };
-const DEF = { W: 1652, Wb: 1650, H: 2697, P: 694 };
+const SH0 = [1228, 1446, 1635, 1824]; // подвижные полки модулей 1 и 3, низ от пола; первая полка 1010 лежит на боковине ящиков
+const DEF = { W: 1652, Wb: 1650, H: 2697, P: 694, S: [SH0, SH0] };
 
 function build(p) {
   p = Object.assign({}, DEF, p);
@@ -51,12 +52,11 @@ function build(p) {
   add('kf3', 'Каркас фальшпанели: планка крайняя', 'B', 'xy', 'A0,A0,,', [W - 391, ys, T, 373, 100, T], { layer: 'falsh', note: 'стягивает фасады изнутри' });
 
   // --- модули 1 и 3
-  const shelfY = [1010, 1228, 1446, 1635, 1824];
   for (const s of [0, 1]) {
     add('st', 'Стойка модуля', 'B', 'yx', 'A2,A0,A0,A0', [mir(s, 0, 400), 6, 572, 400, 2094, T], { note: 'на опорах 6 мм; 2 мм - к проходу' });
     add('nak', 'Боковина ящиков (за глухим фасадом)', 'B', 'yx', 'A2,A0,A0,A0', [mir(s, 0, 400), 6, T, 400, 1004, T], { note: 'дает 36 мм с фасадом; 2 мм - к проходу' });
     add('mt', 'Крышка модуля', 'B', 'dx', 'A2,A0,A0,A0', [mir(s, 0, 400), 2082, T, 400, T, 554], { note: '2 мм - к проходу' });
-    for (const y of shelfY) add('sh', 'Полка модуля', 'B', 'dx', 'A2,A0,A0,A0', [mir(s, 10, 390), y, T, 390, T, 554], { layer: 'shelf', note: 'короче на 10 мм для проветривания; 2 мм - к проходу' });
+    for (const y of [1010, ...p.S[s]]) add('sh', 'Полка модуля', 'B', 'dx', 'A2,A0,A0,A0', [mir(s, 10, 390), y, T, 390, T, 554], { layer: 'shelf', note: 'короче на 10 мм для проветривания; 2 мм - к проходу' });
     for (let i = 0; i < 5; i++) {
       const y = 10 + 200 * i, mv = { t: 'drawer', id: 's' + s + i, dir: s ? -1 : 1, dist: 330, ax: 'x' }, o = { layer: 'drawers', move: mv };
       add('df', 'Фасад ящика', 'F', 'dy', PUR, [mir(s, 382, T), y, 38, T, 173, 532], Object.assign({ note: 'без ручек, захват в зазоре 27 мм' }, o));
@@ -124,6 +124,6 @@ function edges(rows) {
   for (const r of rows) r.e.forEach((k, i) => { if (k) a[k] = (a[k] || 0) + (i < 2 ? r.L : r.W) * r.qty / 1000; });
   return Object.keys(EDGE).filter(k => a[k]).map(k => ({ k, name: EDGE[k].name, m: Math.ceil(a[k] * 10) / 10, buy: Math.ceil(a[k] * 1.1) }));
 }
-const api = { T, MAT, EDGE, DEF, build, edges, r1 };
+const api = { T, MAT, EDGE, DEF, SH0, build, edges, r1 };
 if (typeof module !== 'undefined') module.exports = api; else root.WM = api;
 })(this);
