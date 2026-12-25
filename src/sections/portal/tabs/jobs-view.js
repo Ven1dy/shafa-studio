@@ -3,7 +3,7 @@ import { $ } from '../../../base/lib/dom.js';
 import { esc } from '../../../base/lib/format.js';
 import { LEVEL } from './jobs-kinds.js';
 import { PRESETS } from './jobs-calc.js';
-import { jobSums, setOwn } from './jobs.js';
+import { jobSums, pickOwn, setOwn } from './jobs.js';
 import { shopText } from './jobs-text.js';
 import { TOOLS } from './jobs-tools.js';
 import { Store } from '../../../base/store/index.js';
@@ -71,7 +71,7 @@ export function showJobs(price, money) {
 function press({ job, own, set, tool }) {
   if (tool) Store.set('tool-' + tool, !Store.has('tool-' + tool));
   if (set) setOwn(PRESETS.find(p => p.id === set).own);
-  if (job) setOwn(own === '1' ? [...new Set([...ownIds(), job])] : ownIds().filter(id => id !== job));
+  if (job) pickOwn(job, own === '1');
 }
 
 export function initJobs() {

@@ -12,6 +12,15 @@ export const ownKey = () => [...own()].join();
 
 export const setOwn = ids => Store.set(KEY, [...ids].join());
 
+/* Меняет выбор одной работы. Набор берется из Store, а не из списка на экране:
+   в списке нет работ с нулевым объемом, например петель при составе без дверей */
+export function pickOwn(id, on) {
+  const ids = own();
+  if (on) ids.add(id);
+  else ids.delete(id);
+  setOwn(ids);
+}
+
 /* Отдается ли вид отверстия (ключ WC.KIND) в цех */
 export const inShop = kind => holeInShop(kind, own());
 
