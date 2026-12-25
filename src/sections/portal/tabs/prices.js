@@ -9,29 +9,39 @@ const K = 'https://kronas.com.ua/',
   RAIL = 'ua/furnitura-270/mehanizmy-vydvizheniya-325/',
   JOB = 'ua/uslugi/';
 
-/* p - цена, url - страница, as - чем позиция Kronas отличается от проекта, also - другие цены в поиске */
-const at = (p, url, as, also) => ({ p, url: K + url, as, also });
+/* p - цена, url - страница, as - чем позиция Kronas отличается от проекта, also - другие цены в поиске,
+   art - артикул Kronas */
+const at = (p, url, note, also, art) => ({
+  p,
+  url: K + url,
+  as: [note, art && `артикул ${art}`].filter(Boolean).join(', '),
+  also,
+  art,
+});
 
 /* Ключ - id строки закупки или начало названия фурнитуры */
 const PRICE = {
-  'mat-F': at(1919, LDSP + 'kronospan/ldsp-kronospan-1301-pe-vanil-2800x2070x18', 'распродажа, артикул 137867'),
+  'mat-F': at(1919, LDSP + 'kronospan/ldsp-kronospan-1301-pe-vanil-2800x2070x18', 'распродажа', '', '137867'),
   'mat-B': at(
     2136,
     LDSP + 'ldsp-swisspan-by-sorbes-79/odnotonnye-1290/ldsp-swisspan-antratsit-pe-2750x1830x18',
-    'артикул 107073',
+    '',
     '1938 и 2260',
+    '107073',
   ),
   'mat-D': at(
     3861,
     LDSP + 'kronospan/ldsp-kronospan-k537-rw-dub-barokko-ristretto-2800x2070x18',
-    'артикул 137944',
+    '',
     '2433, у Viyar 4295,28',
+    '137944',
   ),
   'mat-H': at(
     1175,
     'ua/plitnye-materialy-i-uslugi-77/hdf-99/hdf-kronospan-1511/odnotonnye-1378/hdf-kronospan-0164-antratsit-2800x2070x3',
-    'Kronospan 0164 Антрацит, артикул 111710',
+    'Kronospan 0164 Антрацит',
     '1216,13 и 1314,72',
+    '111710',
   ),
   'edge-A2': at(23.68, 'ua/' + EDGE + 'odnotonnye-1391/244-antratsit-30739', 'аналог MAAG 244 антрацит 22x2, PVC'),
   'edge-A0': at(
@@ -74,6 +84,7 @@ const PRICE = {
   'job-cut-H': at(12.18, JOB + 'raspilovka', 'порезка ДВП'),
   'job-edge': at(47.06, JOB + 'kromkovanie', 'прямая, белый клей EVA. ПУР-клей: от этой же цены'),
   'job-hole': at(4.42, JOB + 'prisadka', 'за отверстие', '6,20'),
+  'job-hole-cup': at(10.73, JOB + 'prisadka', 'присадка под петлю', '17,29, у Viyar от 18,90'),
 };
 
 export const priceOf = (id, name) => PRICE[id] || PRICE[Object.keys(PRICE).find(k => name.startsWith(k))];
@@ -123,7 +134,6 @@ export const MORE = [
   row('Работы', 'Порезка столешниц', 68.38, 'м', JOB + 'raspilovka'),
   row('Работы', 'Кромкование плит 25-50 мм', 70.33, 'м', JOB + 'kromkovanie'),
   row('Работы', 'Кромкование криволинейное, материал заказчика', 132.63, 'м', JOB + 'uslugi-na-davalcheskom-syre'),
-  row('Работы', 'Присадка под петлю', 10.73, 'шт.', JOB + 'prisadka', 'в другом снимке 17,29'),
   row('Работы', 'Паз под ДВП', 57.25, 'м', MILL),
   row('Работы', 'Сложный паз или четверть', 68.26, 'м', MILL),
   row('Работы', 'Срез торца под 45 градусов', 53.13, 'м', JOB + 'dopolnitelnye-uslugi'),

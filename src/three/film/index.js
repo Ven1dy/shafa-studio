@@ -4,7 +4,7 @@ import { play, seek } from './play.js';
 import { render } from './player.js';
 import { snd, mute, sound, tune } from './sound.js';
 import { state } from './state.js';
-import { STEPS } from './steps.js';
+import { STEPS, setSteps } from './steps.js';
 import { inMv, build, rng, can, segAt } from './timeline.js';
 
 export const Film = {
@@ -19,6 +19,7 @@ export const Film = {
       k = f ? 0 : state.time - (mv ? state.det : 0);
     state.b = m;
     state.sheets = s;
+    setSteps(m);
     build();
     state.key = '';
     state.chWas = -1;

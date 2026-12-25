@@ -1,8 +1,22 @@
 /* Книга Excel: листы "Смета" и "Прайс Kronas" */
 import { Store } from '../../../base/store/index.js';
 import { price } from '../tabs/buy.js';
+import { jobSums } from '../tabs/jobs.js';
 import { MORE } from '../tabs/prices.js';
 import { state } from '../state.js';
+
+/* Работы, которые владелец делает сам: под итогом, в сумму не входят. at - номер первой строки листа */
+const ownRows = at =>
+  jobSums(price)
+    .list.filter(j => j.own)
+    .map((j, i) => [
+      'Делаю сам, в итог не входит',
+      j.name,
+      j.q,
+      j.u,
+      j.p || null,
+      { t: 'n', f: `C${at + i}*E${at + i}`, v: j.sum },
+    ]);
 
 /* ad(название, строки, ширина колонок) добавляет лист в книгу */
 export function buySheets(ad) {
@@ -26,7 +40,7 @@ export function buySheets(ad) {
         x.n,
         x.q,
         x.u,
-        price(x) || '',
+        price(x) || null,
         { t: 'n', f: `C${i + 2}*E${i + 2}`, v: x.q * price(x) },
         Store.has('buy-' + x.id) ? 'да' : '',
         ...(x.from ? [x.from.p, x.from.as, x.from.url] : []),
@@ -40,6 +54,7 @@ export function buySheets(ad) {
         { t: 'n', f: `SUM(F2:F${state.BUY.length + 1})`, v: state.BUY.reduce((a, x) => a + x.q * price(x), 0) },
         '',
       ],
+      ...ownRows(state.BUY.length + 3),
     ],
     [30, 62, 9, 8, 12, 14, 10, 16, 50, 60],
   );

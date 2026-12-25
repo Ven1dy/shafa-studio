@@ -4,6 +4,11 @@ import { utf } from './units.js';
 
 /* Движение дверей и ящиков */
 export function glbMotion(M, J, acc, gi) {
+  // без дверей и ящиков двигаться нечему, а пустая анимация нарушает формат
+  if (!M.G.length) {
+    delete J.animations;
+    return;
+  }
   const A = { name: 'Открыть и закрыть', channels: [], samplers: [] },
     tm = acc(new Float32Array(TT), 'SCALAR', 1, 0, 1);
   for (const g of M.G) {

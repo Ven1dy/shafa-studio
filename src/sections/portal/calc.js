@@ -4,22 +4,28 @@ import { MK } from '../../core/calc/constants.js';
 import { WC } from '../../core/calc/index.js';
 import { Film } from '../../three/film/index.js';
 import { $ } from '../../base/lib/dom.js';
-import { nf } from '../../base/lib/format.js';
+import { nf, pl } from '../../base/lib/format.js';
 import { Link } from '../../base/link/index.js';
 import { board } from './accept/board.js';
 import { syncFact } from './accept/card.js';
-import { nest } from './base.js';
+import { nest } from './keep.js';
+import { fittings } from './fittings/view.js';
 import { buy } from './tabs/buy.js';
 import { buyList } from './tabs/buy-list.js';
+import { cons } from './tabs/cons.js';
+import { decors } from './tabs/decor.js';
+import { useDecors } from './tabs/decor-look.js';
 import { drawSheet } from './tabs/cut.js';
 import { steps } from './tabs/film.js';
 import { drawParts, drawPart, groups, where, xy } from './tabs/holes.js';
 import { progress, kS, kV, kA } from './marks.js';
+import { mixOf } from './mix.js';
 import { card } from './model/card.js';
 import { groups2 } from './model/groups.js';
 import { picked, tools } from './model/tools.js';
 import { DEF } from './sizes.js';
-import { hardware, DEC, ASK } from './tabs/spec-data.js';
+import { hardware } from './tabs/hardware.js';
+import { DEC, ASK } from './tabs/spec-data.js';
 import { spec } from './tabs/spec.js';
 import { state } from './state.js';
 import { showSurvey } from './survey/dialog.js';
@@ -28,32 +34,47 @@ import { Scene } from '../../three/scene/index.js';
 /* ---------- вместимость ---------- */
 function room() {
   const bx = c => state.b.parts.filter(q => q.code === c),
-    sh = bx('sh').reduce((a, q) => a + q.box[5], 0) + bx('p2').reduce((a, q) => a + q.box[3], 0),
+    sh = [...bx('sh'), ...bx('sn')].reduce((a, q) => a + q.box[5], 0) + bx('p2').reduce((a, q) => a + q.box[3], 0),
     bar = state.b.m.extra.find(e => e.k === 'bar').box[3],
-    wall = bx('ds')[0].box[4],
-    lit = bx('db').reduce((a, q) => a + q.box[3] * q.box[5] * (wall - 18), 0) / 1e6;
+    box = bx('db')[0],
+    deep = box ? bx('ds')[0].box[4] - 18 : 0,
+    lit = bx('db').reduce((a, q) => a + q.box[3] * q.box[5] * deep, 0) / 1e6;
   $('capn').innerHTML = [
     [nf(sh / 1000), 'метров полок'],
     [nf(bar / 1000), 'метра штанги'],
     [Math.floor(bar / 40), 'вешалок'],
-    [bx('db').length, 'ящиков'],
-    [Math.round(lit), 'литров в ящиках'],
+    ...(box
+      ? [
+          [bx('db').length, pl(bx('db').length, 'ящик', 'ящика', 'ящиков').split(' ')[1]],
+          [Math.round(lit), 'литров в ящиках'],
+        ]
+      : []),
   ]
     .map(x => `<div><b>${x[0]}</b>${x[1]}</div>`)
     .join('');
+  const moves = [state.b.p.doors ? 'двери' : '', box ? 'ящики' : ''].filter(Boolean).join(' и ');
+  $('arO').textContent = moves ? `${moves[0].toUpperCase() + moves.slice(1)} сами открываются и закрываются.` : '';
   $('capt').textContent =
-    `Вешалки посчитаны по 40 мм на вещь. Внутри ящика ${bx('db')[0].box[5]} x ${bx('db')[0].box[3]} мм, высота ${wall - 18} мм. Чтобы увидеть вещи внутри, нажмите "Вещи" в 3D.`;
+    `Вешалки посчитаны по 40 мм на вещь. ${box ? `Внутри ящика ${box.box[5]} x ${box.box[3]} мм, высота ${deep} мм. ` : ''}Чтобы увидеть вещи внутри, нажмите "Вещи" в 3D.`;
 }
 
 /* ---------- расчет ---------- */
 export function calc(p, first) {
-  p = Object.assign({ S: state.b ? state.b.p.S : [WC.SH0, WC.SH0] }, p);
+  // чего нет в p, остается прежним: поля размеров не меняют полки, состав и плиты
+  p = Object.assign(
+    { S: [WC.SH0, WC.SH0], M: '' },
+    state.b && { S: state.b.p.S, M: state.b.p.M, ...mixOf(state.b.p) },
+    p,
+  );
+  useDecors(p.M);
   state.b = WC.build(p);
   state.sheets = {};
   for (const k of MK) state.sheets[k] = nest(k);
   state.T = WC.totals(state.b, state.sheets);
-  state.HARD = hardware();
-  state.BUY = buyList();
+  state.HARD = hardware(state.T);
+  state.BUY = buyList(state.T, state.HARD);
+  // шаги сборки зависят от состава, на них ссылаются карточка детали и ход работ
+  Film.set(state.b, state.sheets);
   if (first) Scene.init(state.b, picked, groups2, tools);
   else Scene.set(state.b);
   card(null);
@@ -63,11 +84,13 @@ export function calc(p, first) {
   drawPart();
   spec();
   room();
+  fittings();
   buy();
+  decors();
+  cons();
   board();
   syncFact();
   showSurvey();
-  Film.set(state.b, state.sheets);
   steps();
   progress();
   Album.set({

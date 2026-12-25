@@ -45,16 +45,16 @@ function stiffness(m, u, v, a, b, D) {
   return ((D * a) / 2) * (w2 * w2 * y(0, 0) + y(2, 2) - NU * w2 * (y(0, 2) + y(2, 0)) + 2 * (1 - NU) * w2 * y(1, 1));
 }
 
-/* Две плиты, соединенные жесткой перегородкой по линии x = a / 2: прогибы на этой линии равны.
+/* Две плиты, соединенные жесткими перегородками по линиям x = a * k, k из at: прогибы на этих линиях равны.
    K - жесткость нагруженной плиты с царгой, K2 - второй плиты. Возвращает коэффициенты нагруженной плиты */
-function solveTwin(K, K2, F, B, D, b) {
+function solveTwin(K, K2, F, B, D, b, at) {
   const n = B.length,
-    at = i => Math.sin((B[i][0] * Math.PI) / 2),
+    wave = (i, k) => Math.sin(B[i][0] * Math.PI * k),
     penalty = (D * 1e4) / b ** 2,
     Z = Array.from({ length: 2 * n }, () => Array(2 * n).fill(0));
   for (let i = 0; i < n; i++)
     for (let j = 0; j < n; j++) {
-      const g = (penalty * at(i) * at(j)) / (B[i][1] + B[j][1] + 1);
+      const g = (penalty * at.reduce((s, k) => s + wave(i, k) * wave(j, k), 0)) / (B[i][1] + B[j][1] + 1);
       Z[i][j] = K[i][j] + g;
       Z[n + i][n + j] = K2[i][j] + g;
       Z[i][n + j] = Z[n + i][j] = -g;
@@ -63,7 +63,7 @@ function solveTwin(K, K2, F, B, D, b) {
 }
 
 /* Плита a x b толщиной t: w = сумма c(m, n) sin(m pi x / a) (y / b)^n, y = 0 у стены. Поля o:
-   back - есть опора у стены, twin - вторая такая же плита, связанная перегородкой, q - давление, Н/мм2,
+   back - есть опора у стены, twin - доли длины, где плита связана перегородками со второй такой же, q - давление, Н/мм2,
    rib - момент инерции царги под передней кромкой, мм4, waves - число полуволн.
    Возвращает функцию прогиба (x, y) в мм */
 export function plate(a, b, t, o) {
@@ -76,6 +76,6 @@ export function plate(a, b, t, o) {
       row.map((s, j) => (B[i][0] === B[j][0] ? s + (E * (o.rib || 0) * ((B[i][0] * Math.PI) / a) ** 4 * a) / 2 : s)),
     ),
     F = B.map(([m, u]) => (((o.q * (1 - Math.cos(m * Math.PI)) * a) / (m * Math.PI)) * b) / (u + 1)),
-    c = o.twin ? solveTwin(K, K2, F, B, D, b) : solve(K, F);
+    c = o.twin && o.twin.length ? solveTwin(K, K2, F, B, D, b, o.twin) : solve(K, F);
   return (x, y) => c.reduce((s, k, i) => s + k * Math.sin((B[i][0] * Math.PI * x) / a) * (y / b) ** B[i][1], 0);
 }

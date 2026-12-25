@@ -14,7 +14,8 @@ export function layout() {
   // размер страницы под свободное место
   const one = single(),
     W = st.clientWidth - (small() ? 24 : 250),
-    H = small() ? 1e9 : st.clientHeight - 146;
+    foot = parseFloat(getComputedStyle(st).getPropertyValue('--foot')), // место под панель управления, px
+    H = small() ? 1e9 : st.clientHeight - foot - 50;
   if (W < 50) return false;
   const n = small() ? 7 : 12,
     fit = Math.min(W / (794 * (one ? 1 : 2)), H / 1123),

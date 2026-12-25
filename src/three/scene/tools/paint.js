@@ -6,11 +6,12 @@ import { M } from '../render/materials.js';
 import { mark } from '../input/select.js';
 import { tint } from '../render/stage.js';
 import { state } from '../state.js';
+import { Mats } from '../../../view/mats/index.js';
 
 let pe;
 let blank;
 export const look = k => ({ map: M[k].map, bumpMap: M[k].bumpMap, bumpScale: M[k].bumpScale, color: M[k].color });
-export const base = {};
+export const base = {}; // вид плит проекта без примерки
 
 export function paint(k, v) {
   let q = base[k];
@@ -43,8 +44,16 @@ export function wear(o, quick) {
   state.onTool('cmp');
 }
 
+/* Вид плит после смены декоров в проекте. Примерка остается поверх */
+export function rebase() {
+  for (const k of ['F', 'B', 'D']) {
+    const q = Mats.lookOf(M, k);
+    base[k] = { ...q, map: q.map || blank, color: q.color.clone() };
+    paint(k, tint[k]);
+  }
+}
+
 export function initPaint() {
-  /* примерка декора: только в 3D, раскрой и чертежи не меняются */
   pe = M.F.bumpMap;
   blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, THREE.RGBAFormat);
   blank.encoding = THREE.sRGBEncoding;
@@ -52,8 +61,5 @@ export function initPaint() {
   blank.repeat.copy(pe.repeat);
   blank.needsUpdate = true;
   M.F.map = M.B.map = blank;
-  for (const k of ['F', 'B', 'D']) {
-    base[k] = look(k);
-    M[k].color = M[k].color.clone();
-  }
+  rebase();
 }

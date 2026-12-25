@@ -1,11 +1,11 @@
 /* Приемка: запись фактических размеров каждой детали и подсчет проверенных */
 import { Store } from '../../../base/store/index.js';
-import { kV } from '../marks.js';
+import { kPart } from '../marks.js';
 import { state } from '../state.js';
 import { Verify } from '../../../core/verify/index.js';
 
-/* Ключ содержит размеры и отверстия детали: после смены размеров проекта старая запись не используется */
-export const factKey = (v, i) => `${kV(v).replace('drill', 'fact')}-${i + 1}`;
+/* Ключ содержит номер, размеры и отверстия детали: после смены размеров или состава старая запись не используется */
+export const factKey = (v, i) => `${kPart(v).replace('drill', 'fact')}-${i + 1}`;
 
 /* Значение: "ok" или "длина|ширина|разность диагоналей", пустое поле не проверялось. null - детали не проверяли */
 export function readFact(v, i) {

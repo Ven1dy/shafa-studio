@@ -10,6 +10,12 @@
 @import './model/tryon.css';
 @import './portal/marks.css';
 @import './portal/buy.css';
+@import './portal/price-file.css';
+@import './portal/decors.css';
+@import './portal/jobs.css';
+@import './portal/order.css';
+@import './portal/rest.css';
+@import './portal/constructor.css';
 @import './album/labels.css';
 @import './album/book.css';
 @import './album/page.css';
@@ -33,6 +39,7 @@
 @import './portal/survey.css';
 @import './portal/survey-drawing.css';
 @import './portal/accept.css';
+@import './portal/checks.css';
 @import './media/phone-check.css';
 @import './album/scene.css';
 @import './album/tome.css';

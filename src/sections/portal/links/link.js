@@ -6,6 +6,8 @@ import { $ } from '../../../base/lib/dom.js';
 import { Link } from '../../../base/link/index.js';
 import { TABS, SH } from '../base.js';
 import { drawSheet } from '../tabs/cut.js';
+import { decorOf } from '../tabs/decor-list.js';
+import { decorTint } from '../tabs/decor-look.js';
 import { good, tab, about } from './guest.js';
 import { drawParts, drawPart } from '../tabs/holes.js';
 import { TRY, trio } from '../model/tryon.js';
@@ -17,8 +19,7 @@ import { Scene } from '../../../three/scene/index.js';
 
 /* Переход по ссылке: сначала размеры, потом место. Адрес заменяется обычным, чтобы повторное сканирование сработало */
 export function follow(k) {
-  let p = k.p && !k.bad ? Object.assign({}, k.p, { S: k.p.S || DEF.S }) : null;
-  if (!p && !k.bad) p = Object.assign({}, DEF);
+  let p = k.bad ? null : Object.assign({}, DEF, k.p, { S: (k.p && k.p.S) || DEF.S, M: k.m || '' }, k.mix);
   const bad = k.bad || !good(p);
   if (bad) p = null;
   if (p) {
@@ -29,15 +30,14 @@ export function follow(k) {
   const w = {};
   for (const m in k.tint) {
     const c = k.tint[m],
-      q = TRY.find(x => x[1] === '#' + c);
-    if (c === 'oak') {
-      const i = new Image();
-      i.onload = () => {
-        Scene.wear({ [m]: { img: i, name: 'дуб K537', oak: 1 } });
+      q = TRY.find(x => x[1] === '#' + c),
+      d = decorOf(c === 'oak' ? { oak: 1 } : { color: '#' + c });
+    if (d)
+      decorTint(d).then(v => {
+        Scene.wear({ [m]: v });
         if (!state.sel) trio();
-      };
-      i.src = TEX.D;
-    } else w[m] = { color: '#' + c, name: q ? q[0].toLowerCase() : 'из ссылки' };
+      });
+    else w[m] = { color: '#' + c, name: q ? q[0].toLowerCase() : 'из ссылки' };
   }
   if (Object.keys(w).length) {
     Scene.wear(w);

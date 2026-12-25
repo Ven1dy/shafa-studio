@@ -107,7 +107,11 @@ export function parts3(b, all) {
 
 export const MATS = t => {
   t = t || {};
-  const p = (k, h, r, m) => ({ k, rgb: t[k] ? rgb(t[k]) : h ? rgb(h) : [1, 1, 1], tex: !h && !t[k], r, m: m || 0 });
+  const p = (k, h, r, m) => {
+    const d = WC.MAT[k] && WC.MAT[k].decor,
+      c = t[k] || (d ? (d.oak ? '' : d.color) : h);
+    return { k, rgb: c ? rgb(c) : [1, 1, 1], tex: !c, r, m: m || 0 };
+  };
   return [
     p('F', '#ecddc8', 0.5),
     p('B', '#707070', 0.55),
@@ -119,7 +123,8 @@ export const MATS = t => {
   ];
 };
 
-export const NM = { F: 'Ваниль 1301', B: 'Антрацит', D: 'Дуб K537', H: 'ХДФ', K: 'Черный', S: 'Сталь', W: 'Белый' };
+const NM = { F: 'Ваниль 1301', B: 'Антрацит', D: 'Дуб K537', H: 'ХДФ', K: 'Черный', S: 'Сталь', W: 'Белый' };
+export const matName = k => (WC.MAT[k] && WC.MAT[k].decor ? WC.MAT[k].short : NM[k]);
 export const TT = [...Array(Math.round(END / STEP) + 1)].map((_, i) => r5(i * STEP));
 const GN = { dl: 'Левая дверь', dr: 'Правая дверь' };
 export const gname = g => GN[g.id] || `Ящик ${+g.id[2] + 1} ${g.id[1] === '0' ? 'слева' : 'справа'}`;

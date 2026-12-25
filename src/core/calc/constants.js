@@ -11,6 +11,8 @@ export const MAT = Object.assign({}, WM.MAT, {
 
 export const MK = ['F', 'B', 'D', 'H'];
 
+export const DENSITY = { F: 680, B: 680, D: 680, H: 850 }; // кг/м3: ДСП и ХДФ
+
 /* Петля Blum 79B9550, планка 173H7130 (каталог 2022/2023, с. 95 и 146); направляющая Hettich KA 5632/350 (MS 10924) */
 export const HINGE = {
   TB: 5,

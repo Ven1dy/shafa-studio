@@ -1,0 +1,89 @@
+/* Сравнение материалов */
+.dvs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 24px 36px;
+  align-items: start;
+  margin: 14px 0;
+}
+.dv > label {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.dv select {
+  font: inherit;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.dv > p {
+  margin: 8px 0 0;
+}
+.dv table {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.dv th,
+.dv td {
+  padding: 6px 0 6px 10px;
+}
+.dv th:first-child {
+  padding-left: 0;
+}
+.dv .r {
+  text-align: right;
+}
+.dv tfoot :is(th, td) {
+  color: var(--ink);
+  font-weight: 600;
+}
+.dv details {
+  margin-top: 8px;
+}
+.dv summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+.dv ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.dv a {
+  color: inherit;
+}
+#bVar .up {
+  color: var(--red);
+}
+#bVar .down {
+  color: var(--good);
+}
+#bVar .warn {
+  color: var(--red);
+}
+.dvt {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.dvt .big {
+  font-size: 22px;
+  font-weight: 600;
+}
+.dvt .big small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 400;
+}
+.dvt .row + p {
+  margin: 12px 0 0;
+}
+#dvM:empty {
+  display: none;
+}

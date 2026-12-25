@@ -50,14 +50,15 @@ export function loadOn(on) {
   frame();
 }
 
-/* Полки от 1010 до 2100 мм помещаются между верхним краем окна и панелью с ползунками */
+/* Полки от нижней до 2100 мм помещаются между верхним краем окна и панелью с ползунками */
 function frame() {
   const h = st.clientHeight,
     w = st.clientWidth,
     free = Math.max(120, h - $('ldbar').offsetHeight - 100),
     // на широком экране справа стоит колонка инструментов
     wide = Math.max(200, w - (w > 760 ? 330 : 20)),
-    tall = Math.max((1330 * h) / free, (1950 * h) / wide),
+    low = Math.min(...state.b.parts.filter(q => ['sh', 'sn'].includes(q.code)).map(q => q.box[1])),
+    tall = Math.max(((2340 - low) * h) / free, (1950 * h) / wide),
     y = 2180 + (74 * tall) / h - tall / 2,
     dist = tall / 0.6887, // высота кадра на расстоянии 1 при угле обзора 38 градусов
     x = state.b.W / 2;

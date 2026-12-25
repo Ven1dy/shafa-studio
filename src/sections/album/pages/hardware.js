@@ -3,6 +3,7 @@ import { add, bk } from './blocks.js';
 import { svg, dimH, dimV } from './svg.js';
 import { WC } from '../../../core/calc/index.js';
 import { f1 } from '../../../base/lib/format.js';
+import { state } from '../state.js';
 
 export function schemes() {
   const L = (x, y, t, a) =>
@@ -71,16 +72,23 @@ export function schemes() {
         'run',
       ),
   );
+  const { doors, drawers } = state.D.b.p,
+    names = [doors ? 'петли' : '', drawers.some(Boolean) ? 'направляющие' : ''].filter(Boolean).join(' и ');
+  if (!names) return;
   add(
     'Фурнитура',
-    'Петли и направляющие',
-    bk(
-      'Петля Blum CLIP top BLUMOTION 79B9550, планка 173H7130 (3 мм)',
-      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="plan" style="background:#f4f2ee">${top}</div><div class="plan" style="background:#f4f2ee">${face}</div></div><p style="margin-top:8px">По 5 петель на дверь, высота центров от пола: ${WC.HINGE.y.join(', ')} мм. Чашка Ø35 x 13. Размеры из каталога Blum 2022/2023, с. 95 и 146.</p>`,
-    ) +
-      bk(
-        'Направляющая Hettich KA 5632 Silent System 350 мм, арт. 9221467',
-        `<div class="plan" style="background:#f4f2ee">${run}</div><p style="margin-top:8px">Размеры от переднего торца, мм. Зазор 13 мм на сторону. По инструкции Hettich MS 10924. Перед серией проверьте на обрезке.</p>`,
-      ),
+    names[0].toUpperCase() + names.slice(1),
+    (doors
+      ? bk(
+          'Петля Blum CLIP top BLUMOTION 79B9550, планка 173H7130 (3 мм)',
+          `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="plan" style="background:#f4f2ee">${top}</div><div class="plan" style="background:#f4f2ee">${face}</div></div><p style="margin-top:8px">По 5 петель на дверь, высота центров от пола: ${WC.HINGE.y.join(', ')} мм. Чашка Ø35 x 13. Размеры из каталога Blum 2022/2023, с. 95 и 146.</p>`,
+        )
+      : '') +
+      (drawers.some(Boolean)
+        ? bk(
+            'Направляющая Hettich KA 5632 Silent System 350 мм, арт. 9221467',
+            `<div class="plan" style="background:#f4f2ee">${run}</div><p style="margin-top:8px">Размеры от переднего торца, мм. Зазор 13 мм на сторону. По инструкции Hettich MS 10924. Перед серией проверьте на обрезке.</p>`,
+          )
+        : ''),
   );
 }

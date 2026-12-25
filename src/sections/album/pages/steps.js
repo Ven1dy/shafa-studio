@@ -11,7 +11,7 @@ export function stepPages(im) {
     'Фурнитура и крепеж',
     tb(
       ['Позиция', 'Нужно', 'Зачем'],
-      state.D.HARD.map(h => h.map(esc)),
+      state.D.HARD.map(h => h.slice(0, 3).map(esc)),
     ),
   );
   const N = Film.STEPS.length,

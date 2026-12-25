@@ -74,17 +74,13 @@ export function addNightstand(add) {
 }
 
 /* Ручки и штанга, только для 3D */
-export function addExtras({ W, Wb, extra, dw, off }) {
+export function addExtras({ p, extra, dw, off }) {
+  const { W, Wb } = p;
   // --- покупное и чужое, только для 3D
-  extra.push({
-    k: 'handle',
-    box: [403 + dw - 38, 8, -3, 38, 1192, 3],
-    move: { t: 'door', id: 'dl', px: 403, dir: 1 },
-  });
-  extra.push({
-    k: 'handle',
-    box: [403 + dw + 2, 8, -3, 38, 1192, 3],
-    move: { t: 'door', id: 'dr', px: W - 403, dir: -1 },
-  });
+  if (p.doors)
+    extra.push(
+      { k: 'handle', box: [403 + dw - 38, 8, -3, 38, 1192, 3], move: { t: 'door', id: 'dl', px: 403, dir: 1 } },
+      { k: 'handle', box: [403 + dw + 2, 8, -3, 38, 1192, 3], move: { t: 'door', id: 'dr', px: W - 403, dir: -1 } },
+    );
   extra.push({ k: 'bar', box: [off + T, 1690, 845, Wb - 36, 25, 25] });
 }

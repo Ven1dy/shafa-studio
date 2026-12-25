@@ -46,7 +46,7 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 18px 28px 100px;
+  padding: 18px 28px calc(var(--foot) + 4px);
   display: flex;
   flex-wrap: wrap;
   gap: 22px 38px;

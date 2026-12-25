@@ -13,7 +13,7 @@
 | [album/page-blocks.css](../../src/css/album/page-blocks.css) | 118 | Блоки страниц альбома: таблицы, шаги, обложка, содержание |
 | [album/page.css](../../src/css/album/page.css) | 96 | Страница альбома |
 | [album/ribbon.css](../../src/css/album/ribbon.css) | 44 | Лента-закладка |
-| [album/scene.css](../../src/css/album/scene.css) | 91 | Книга в объеме |
+| [album/scene.css](../../src/css/album/scene.css) | 95 | Книга в объеме |
 | [album/stamps.css](../../src/css/album/stamps.css) | 132 | Ссылки и штампы на страницах |
 | [album/tabs.css](../../src/css/album/tabs.css) | 100 | Закладки разделов |
 | [album/tips.css](../../src/css/album/tips.css) | 72 | Подсказки и сообщения альбома |
@@ -25,8 +25,8 @@
 | [base/tables.css](../../src/css/base/tables.css) | 133 | Таблицы, числа, материалы, параметры |
 | [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
 | [film/film.css](../../src/css/film/film.css) | 107 | Анимация и фильм |
-| [main.css](../../src/css/main.css) | 53 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
-| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 33 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
+| [main.css](../../src/css/main.css) | 60 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
+| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 39 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
 | [media/book-phone-dock.css](../../src/css/media/book-phone-dock.css) | 86 | Телефон: панель альбома и содержание |
 | [media/book-phone.css](../../src/css/media/book-phone.css) | 60 | Телефон: книга и инструменты |
 | [media/book-print.css](../../src/css/media/book-print.css) | 10 | Печать книги |
@@ -49,8 +49,15 @@
 | [model/walk.css](../../src/css/model/walk.css) | 57 | Прогулка |
 | [portal/accept.css](../../src/css/portal/accept.css) | 63 | Приемка деталей: карточка и сводка |
 | [portal/buy.css](../../src/css/portal/buy.css) | 123 | Раздел "Закупка", диалоги, флажки |
+| [portal/checks.css](../../src/css/portal/checks.css) | 52 | Копия данных, сравнение вариантов, нагрузка на фурнитуру |
+| [portal/constructor.css](../../src/css/portal/constructor.css) | 38 | Состав шкафа: число ящиков, секций и дверей |
+| [portal/decors.css](../../src/css/portal/decors.css) | 89 | Сравнение материалов |
+| [portal/jobs.css](../../src/css/portal/jobs.css) | 97 | Работы: цех или своими силами |
 | [portal/link.css](../../src/css/portal/link.css) | 130 | Чужой вариант, ссылка, карточка детали |
 | [portal/marks.css](../../src/css/portal/marks.css) | 90 | Отметки и ход выполнения |
+| [portal/order.css](../../src/css/portal/order.css) | 30 | Заказ в цех |
+| [portal/price-file.css](../../src/css/portal/price-file.css) | 148 | Загрузка прайса файлом: выбор колонок, таблица сравнения цен |
+| [portal/rest.css](../../src/css/portal/rest.css) | 65 | Остатки листов |
 | [portal/survey-drawing.css](../../src/css/portal/survey-drawing.css) | 75 | Обмер ниши: чертеж с точками |
 | [portal/survey.css](../../src/css/portal/survey.css) | 123 | Обмер ниши: окно, результат, поля |
 | [shop/find.css](../../src/css/shop/find.css) | 77 | Поиск и ссылка |

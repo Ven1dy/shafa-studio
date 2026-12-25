@@ -1,6 +1,6 @@
 /* Модель GLB */
 import { glbMotion, glbPack } from './glb-pack.js';
-import { parts3, MATS, NM, gname } from './model3.js';
+import { parts3, MATS, matName, gname } from './model3.js';
 
 export function glb(b, jpg, o) {
   o = o || {};
@@ -62,7 +62,7 @@ export function glb(b, jpg, o) {
   }
   for (const m of used)
     J.materials.push({
-      name: NM[m.k],
+      name: matName(m.k),
       pbrMetallicRoughness: Object.assign(
         { baseColorFactor: [...m.rgb, 1], roughnessFactor: m.r, metallicFactor: m.m },
         m.tex ? { baseColorTexture: { index: 0 } } : {},

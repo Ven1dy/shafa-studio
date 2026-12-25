@@ -2,6 +2,9 @@
 import { $ } from '../../../base/lib/dom.js';
 import { SH } from '../base.js';
 import { drawSheet } from '../tabs/cut.js';
+import { openCompare } from '../tabs/decor.js';
+import { decor } from '../tabs/decor-list.js';
+import { decorTint } from '../tabs/decor-look.js';
 import { drawParts, drawPart } from '../tabs/holes.js';
 import { share } from '../links/link.js';
 import { card } from './card.js';
@@ -23,11 +26,14 @@ export function initModelCardEvents() {
       const f = $('card').querySelector(`[data-try="${d.try}"]`);
       if (f) f.focus();
     } else if (d.c) wear({ color: d.c, name: d.nm });
-    else if (d.oak) {
-      const i = new Image();
-      i.onload = () => wear({ img: i, name: 'дуб K537', oak: 1 });
-      i.src = TEX.D;
-    } else if (d.back) {
+    else if (d.dec) {
+      const k = state.tryK;
+      decorTint(decor(d.dec)).then(v => {
+        Scene.wear({ [k]: v });
+        trio();
+      });
+    } else if (d.var) openCompare(d.k, d.var);
+    else if (d.back) {
       Scene.wear(d.back === 'all' ? { F: null, B: null, D: null } : { [state.tryK]: null });
       trio();
     } else if (d.set) {
@@ -38,7 +44,7 @@ export function initModelCardEvents() {
     } else if (d.cmp) {
       Scene.tool('cmp');
       trio();
-      say3(Scene.is('cmp') ? 'Слева исходные декоры, справа примерка. Границу можно двигать.' : '');
+      say3(Scene.is('cmp') ? 'Слева декоры проекта, справа примерка. Границу можно двигать.' : '');
     } else if (d.a === 'z') Scene.focus();
     else if (d.a === 'q') share();
     else if (d.a === 'i') {

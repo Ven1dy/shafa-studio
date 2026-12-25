@@ -1,5 +1,8 @@
 /* Детали модели: боковые модули с ящиками и задний модуль */
 import { T } from './materials.js';
+import { wallsAt } from './mix.js';
+
+const NAK = 'Боковина ящиков (за глухим фасадом)';
 
 /* Модули 1 и 3: стойки, полки, ящики, опоры */
 export function addSideModules({ p, extra, add, mir, PUR }) {
@@ -8,9 +11,17 @@ export function addSideModules({ p, extra, add, mir, PUR }) {
     add('st', 'Стойка модуля', 'B', 'yx', 'A2,A0,A0,A0', [mir(s, 0, 400), 6, 572, 400, 2094, T], {
       note: 'на опорах 6 мм; 2 мм - к проходу',
     });
-    add('nak', 'Боковина ящиков (за глухим фасадом)', 'B', 'yx', 'A2,A0,A0,A0', [mir(s, 0, 400), 6, T, 400, 1004, T], {
-      note: 'дает 36 мм с фасадом; 2 мм - к проходу',
-    });
+    add(
+      'nak',
+      p.drawers.some(Boolean) ? NAK : 'Боковина нижняя (за глухим фасадом)',
+      'B',
+      'yx',
+      'A2,A0,A0,A0',
+      [mir(s, 0, 400), 6, T, 400, 1004, T],
+      {
+        note: 'дает 36 мм с фасадом; 2 мм - к проходу',
+      },
+    );
     add('mt', 'Крышка модуля', 'B', 'dx', 'A2,A0,A0,A0', [mir(s, 0, 400), 2082, T, 400, T, 554], {
       note: '2 мм - к проходу',
     });
@@ -19,7 +30,7 @@ export function addSideModules({ p, extra, add, mir, PUR }) {
         layer: 'shelf',
         note: 'короче на 10 мм для проветривания; 2 мм - к проходу',
       });
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < p.drawers[s]; i++) {
       const y = 10 + 200 * i,
         mv = { t: 'drawer', id: 's' + s + i, dir: s ? -1 : 1, dist: 330, ax: 'x' },
         o = { layer: 'drawers', move: mv };
@@ -52,7 +63,8 @@ export function addSideModules({ p, extra, add, mir, PUR }) {
 }
 
 /* Модуль 2, задняя зона */
-export function addBackModule(W, Wb, add, off) {
+export function addBackModule(p, add, off) {
+  const { W, Wb } = p;
   // --- модуль 2 (задняя зона)
   add('t2', 'Крышка модуля 2', 'B', 'xd', 'A2,A0,A0,A0', [off, 2082, 590, Wb, T, 530], { note: '2 мм - к проходу' });
   add('p2', 'Полка модуля 2', 'B', 'xd', 'A2,A0,A0,A0', [off + T, 1824, 590, Wb - 36, T, 530], {
@@ -65,9 +77,10 @@ export function addBackModule(W, Wb, add, off) {
   add('b2', 'Боковина навесная модуля 2', 'B', 'dy', 'A2,A0,A0,A0', [off + Wb - T, 1624, 590, T, 458, 530], {
     note: '2 мм - низ',
   });
-  add('per', 'Перегородка модуля 2', 'B', 'dy', ',,A2,A0', [W / 2 - 9, 1842, 590, T, 240, 512], {
-    note: '2 мм - к проходу',
-  });
+  for (const x of wallsAt(W, p.walls, T))
+    add('per', 'Перегородка модуля 2', 'B', 'dy', ',,A2,A0', [x - T / 2, 1842, 590, T, 240, 512], {
+      note: '2 мм - к проходу',
+    });
   add('ca', 'Царга к стене', 'B', 'xy', 'A2,A0,,', [off + T, 2002, 1102, Wb - 36, 80, T], {
     note: 'крепление к стене; 2 мм - низ',
   });

@@ -5,16 +5,22 @@ import { board } from './accept/board.js';
 import { syncFact } from './accept/card.js';
 import { money } from './tabs/buy.js';
 import { calc } from './calc.js';
+import { cons } from './tabs/cons.js';
 import { drawSheet } from './tabs/cut.js';
+import { packM, unpackM } from './tabs/decor-list.js';
 import { steps } from './tabs/film.js';
+import { fittings } from './fittings/view.js';
 import { keep, banner } from './links/guest.js';
 import { drawParts } from './tabs/holes.js';
+import { mixOf, packMix, readMix, saveMix } from './mix.js';
 import { press, kV, progress } from './marks.js';
 import { go } from './links/route.js';
+import { recut } from './keep.js';
 import { state } from './state.js';
 import { showSurvey } from './survey/dialog.js';
 import { Scene } from '../../three/scene/index.js';
 import { Store } from '../../base/store/index.js';
+import { Verify } from '../../core/verify/index.js';
 
 export let DEF;
 export const PF = { pW: 'niche', pH: 'H', pP: 'P' };
@@ -32,7 +38,11 @@ const readS = () => {
 // размеры из хранилища: проверяются теми же границами, что и поля
 export const inside = (i, v) => v >= +$(i).min && v <= +$(i).max;
 
-export const alike = (a, z) => Object.values(PF).every(k => a[k] === z[k]) && packS(a.S) === packS(z.S);
+export const alike = (a, z) =>
+  Object.values(PF).every(k => a[k] === z[k]) &&
+  packS(a.S) === packS(z.S) &&
+  packMix(a) === packMix(z) &&
+  (a.M || '') === (z.M || '');
 
 export function own() {
   const p = {};
@@ -41,12 +51,13 @@ export function own() {
     p[PF[i]] = inside(i, v) ? v : DEF[PF[i]];
   }
   p.S = readS();
-  return p;
+  p.M = packM(unpackM(Store.get('decors')));
+  return Object.assign(p, readMix(p.niche));
 }
 
 export function fromStore() {
   const p = state.guest ? Object.assign({}, state.guest) : own(),
-    diff = !alike(p, state.b.p);
+    diff = !alike(p, state.b.p) || recut();
   banner();
   if (diff && !Object.keys(PF).some(i => document.activeElement === $(i))) {
     for (const i in PF) $(i).value = p[PF[i]];
@@ -78,6 +89,7 @@ export function initSizes() {
             bad = `${e.parentNode.firstChild.textContent.split(',')[0]}: от ${e.min} до ${e.max} мм`;
           p[PF[j]] = v;
         }
+        bad = bad || Verify.mixWhy(Object.assign(mixOf(state.b.p), p));
         $('perr').textContent = bad;
         if (!bad) {
           keep();
@@ -92,7 +104,7 @@ export function initSizes() {
   Scene.shelves(S => {
     keep();
     Store.set('shelves', packS(S) === packS([WC.SH0, WC.SH0]) ? null : packS(S));
-    calc({ niche: state.b.p.niche, H: state.b.p.H, P: state.b.p.P, S });
+    calc(Object.assign({}, state.b.p, { S }));
   });
   $('pShelf').onclick = () => {
     go('model');
@@ -100,6 +112,12 @@ export function initSizes() {
   };
   $('pBack').onclick = () => {
     for (const i in PF) $(i).value = DEF[PF[i]];
+    // при исходных размерах такой состав не допускается: возвращается и он
+    if (Verify.mixWhy({ ...state.b.p, niche: DEF.niche })) {
+      keep();
+      calc({ ...WC.MIX, niche: DEF.niche });
+      saveMix(state.b.p);
+    }
     $('pW').dispatchEvent(new Event('input', { bubbles: true }));
   };
   $('bTags').onchange = e => Store.set('view-tags', e.target.checked);
@@ -114,9 +132,11 @@ export function initSizes() {
       press('kDr', kV(state.b.variants[state.curV]), 'Отметить: просверлено', 'Просверлено');
       steps();
       money();
+      cons();
       board();
       syncFact();
       showSurvey();
+      fittings();
     }
     progress();
   });

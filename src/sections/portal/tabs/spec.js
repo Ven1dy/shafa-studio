@@ -30,7 +30,7 @@ export function spec() {
   $('cutsum').textContent =
     `${pl(nS, 'лист', 'листа', 'листов')}, ${pl(nC, 'рез', 'реза', 'резов')}, пропил 4 мм. Цифра в круге: номер реза.`;
   $('holesum').textContent =
-    `${pl(state.T.drilled, 'отверстие', 'отверстия', 'отверстий')} и ${state.T.notches} выреза на ${state.T.pcs} деталях.`;
+    `${pl(state.T.drilled, 'отверстие', 'отверстия', 'отверстий')}${state.T.notches ? ` и ${pl(state.T.notches, 'вырез', 'выреза', 'вырезов')}` : ''} на ${state.T.pcs} деталях.`;
   const tr = a => `<tr>${a.map((x, i) => `<td${i ? ' class="r"' : ''}>${esc(x)}</td>`).join('')}</tr>`;
   $('mats').innerHTML = state.T.cuts
     .map(
@@ -55,9 +55,16 @@ export function spec() {
         h =>
           `<tr><td><span class="dot" style="background:${col(h.k)}"></span>${h.n}</td><td class="r">${f1(h.d)} x ${h.t ? f1(h.t) : 'насквозь'}</td><td class="r">${h.qty}</td></tr>`,
       )
-      .join('') + `<tr><td>Вырез под петлю</td><td class="r">75 x 80</td><td class="r">${state.T.notches}</td></tr>`;
+      .join('') +
+    (state.T.notches
+      ? `<tr><td>Вырез под петлю</td><td class="r">75 x 80</td><td class="r">${state.T.notches}</td></tr>`
+      : '');
   $('thard').tBodies[0].innerHTML = state.HARD.map(
-    h => `<tr>${h.map((x, i) => `<td data-l="${['Позиция', 'Нужно', 'Зачем'][i]}">${esc(x)}</td>`).join('')}</tr>`,
+    h =>
+      `<tr>${h
+        .slice(0, 3)
+        .map((x, i) => `<td data-l="${['Позиция', 'Нужно', 'Зачем'][i]}">${esc(x)}</td>`)
+        .join('')}</tr>`,
   ).join('');
   $('tabs').innerHTML = MK.map(
     k =>

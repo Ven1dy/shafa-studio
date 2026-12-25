@@ -1,6 +1,14 @@
 /* Вещи внутри шкафа */
 import { round } from './geometry.js';
 
+/* Места коробов шириной 330 мм на длинной полке, в долях длины: между перегородками, с равными просветами */
+function boxesAt(walls, w) {
+  if (walls === 1) return [0.13, 0.36, 0.64, 0.87];
+  const part = 1 / (walls + 1),
+    n = Math.max(1, Math.floor((w * part - 20) / 350));
+  return Array.from({ length: (walls + 1) * n }, (_, i) => (Math.floor(i / n) + ((i % n) + 0.5) / n) * part);
+}
+
 /* Вещи для оценки вместимости: одежда на штанге, стопки, короба. Размеры примерные. */
 export function things(b, M) {
   const out = [],
@@ -56,12 +64,12 @@ export function things(b, M) {
   };
   for (const q of b.parts) {
     const [x, y, d, w, h, t] = q.box;
-    if (q.code === 'sh')
+    if (q.code === 'sh' || q.code === 'sn')
       for (const k of [0.27, 0.75])
         pile(x + w / 2 + (x < W / 2 ? 12 : -12), y + h, d + t * k, 300, 236, 3 + Math.floor(rnd(0, 2.5)), 150);
     if (q.code === 'db') for (const k of [0.18, 0.5, 0.82]) pile(x + w / 2, y + h, d + t * k, 270, 140, 3, 100, q.move);
     if (q.code === 'p2')
-      for (const k of [0.13, 0.36, 0.64, 0.87]) {
+      for (const k of boxesAt(b.p.walls, w)) {
         put(round(330, 190, 420, 14), M['t' + (k < 0.5 ? 1 : 4)], x + w * k, y + h + 96, d + 240);
         put(new THREE.BoxGeometry(90, 34, 3), M.t7, x + w * k, y + h + 100, d + 28);
       }

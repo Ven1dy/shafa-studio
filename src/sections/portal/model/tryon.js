@@ -3,6 +3,9 @@ import { WC } from '../../../core/calc/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { esc, pl } from '../../../base/lib/format.js';
 import { sw } from '../links/route.js';
+import { decorNote } from '../tabs/decor.js';
+import { decorOf, DECORS } from '../tabs/decor-list.js';
+import { swatch } from '../tabs/decor-look.js';
 import { state } from '../state.js';
 import { Scene } from '../../../three/scene/index.js';
 
@@ -32,11 +35,14 @@ export function trio() {
   $('card').innerHTML = `<h2>Материалы</h2><div class="trio">${['F', 'B', 'D']
     .map(k => {
       const t = Scene.tint(k);
-      return `<button data-try="${k}" aria-expanded="${state.tryK === k}"><i class="sw m-${k}"${t ? ` style="background:${t.img ? `url(${t.img.src}) center/cover` : t.color}"` : ''}></i><span>${esc(WC.MAT[k].name.replace(/^Л?ДСП | 18 мм$/g, ''))}<small>${t ? 'примерка: ' + esc(t.name) : `${WC.MAT[k].use}, ${pl(state.sheets[k].length, 'лист', 'листа', 'листов')}`}</small></span></button>${state.tryK === k ? `<div class="try"><p class="mut small">Примерить другой цвет для ${NAME[k]}. Меняется только картинка, раскрой и закупка остаются.</p><div class="pal">${TRY.map(([n, c]) => `<button data-c="${c}" data-nm="${n}" title="${n}" aria-label="${n}" aria-pressed="${!!t && t.color === c}" style="background:${c}"></button>`).join('')}${k === 'D' ? '' : `<button data-oak="1" title="Дуб K537" aria-label="Дуб K537" aria-pressed="${!!t && t.oak === 1}" style="${sw('D')}"></button>`}</div><div class="row"><label class="pick">Свой цвет<input type="color" id="tC" value="${t && t.color ? t.color : '#c8b89c'}"></label><label class="pick">Фото декора<input type="file" id="tF" accept="image/*"></label>${t ? '<button data-back="1">Вернуть</button>' : ''}</div></div>` : ''}`;
+      const plates = DECORS.filter(
+        d => (d.home !== k || WC.MAT[k].decor) && d !== WC.MAT[k].decor && (d.id !== 'k537' || k === 'D'),
+      );
+      return `<button data-try="${k}" aria-expanded="${state.tryK === k}"><i class="sw m-${k}"${t ? ` style="background:${t.img ? `url(${t.img.src}) center/cover` : t.color}"` : ''}></i><span>${esc(WC.MAT[k].name.replace(/^Л?ДСП | 18 мм$/g, ''))}<small>${t ? 'примерка: ' + esc(t.name) : `${WC.MAT[k].use}, ${pl(state.sheets[k].length, 'лист', 'листа', 'листов')}`}</small></span></button>${state.tryK === k ? `<div class="try"><p class="mut small">Примерить другой цвет для ${NAME[k]}. Меняется только картинка, раскрой и закупка остаются.</p><div class="pal">${TRY.map(([n, c]) => `<button data-c="${c}" data-nm="${n}" title="${n}" aria-label="${n}" aria-pressed="${!!t && t.color === c}" style="background:${c}"></button>`).join('')}${k === 'D' ? '' : `<button data-dec="k537" title="Дуб K537" aria-label="Дуб K537" aria-pressed="${!!t && t.oak === 1}" style="${sw('D')}"></button>`}</div><p class="mut small">Плиты с ценой:</p><div class="pal">${plates.map(d => `<button data-dec="${d.id}" title="${esc(d.short)}" aria-label="${esc(d.short)}" aria-pressed="${decorOf(t) === d}" style="${swatch(d)}"></button>`).join('')}</div>${decorNote(k, decorOf(t))}<div class="row"><label class="pick">Свой цвет<input type="color" id="tC" value="${t && t.color ? t.color : '#c8b89c'}"></label><label class="pick">Фото декора<input type="file" id="tF" accept="image/*"></label>${t ? '<button data-back="1">Вернуть</button>' : ''}</div></div>` : ''}`;
     })
     .join(
       '',
-    )}</div>${state.tryK ? '' : `<p class="mut small">Готовые сочетания, только для примерки:</p><div class="sets">${SETS.map(([n, f, k, d], i) => `<button data-set="${i}" title="${n}" aria-label="${n}" aria-pressed="${setOn(i)}"><i style="background:${f}"></i><i style="background:${k}"></i><i style="${d ? 'background:' + d : sw('D')}"></i></button>`).join('')}</div>`}${on.length ? `<div class="row"><button data-cmp="1" aria-pressed="${!!Scene.is('cmp')}">Сравнить</button>${state.tryK ? '' : '<button data-back="all">Вернуть свои декоры</button>'}</div>` : ''}`;
+    )}</div>${state.tryK ? '' : `<p class="mut small">Готовые сочетания, только для примерки:</p><div class="sets">${SETS.map(([n, f, k, d], i) => (!d && WC.MAT.D.decor ? '' : `<button data-set="${i}" title="${n}" aria-label="${n}" aria-pressed="${setOn(i)}"><i style="background:${f}"></i><i style="background:${k}"></i><i style="${d ? 'background:' + d : sw('D')}"></i></button>`)).join('')}</div>`}${on.length ? `<div class="row"><button data-cmp="1" aria-pressed="${!!Scene.is('cmp')}">Сравнить</button>${state.tryK ? '' : '<button data-back="all">Вернуть свои декоры</button>'}</div>` : ''}`;
 }
 
 export const tn = (c, n) => (c ? { color: c, name: n } : null);

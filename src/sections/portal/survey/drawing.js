@@ -41,7 +41,7 @@ function cabinet(r, y) {
   const top = y(state.b.p.H),
     shelf = y(2100),
     post = x => `M${x} ${Y1}V${shelf}`;
-  return `<g class="body${r.fits === false ? ' no' : ''}"><rect x="${X0}" y="${top}" width="${W}" height="${Y1 - top}"/><path d="M${X0} ${shelf}H${X1}${post(X0 + W * 0.243)}${post(X1 - W * 0.243)}${post(X0 + W / 2)}"/></g>`;
+  return `<g class="body${r.fits === false ? ' no' : ''}"><rect x="${X0}" y="${top}" width="${W}" height="${Y1 - top}"/><path d="M${X0} ${shelf}H${X1}${post(X0 + W * 0.243)}${post(X1 - W * 0.243)}${state.b.p.doors ? post(X0 + W / 2) : ''}"/></g>`;
 }
 
 /* m - замеры, r - результат Verify.survey, hot - замер, поле которого активно */

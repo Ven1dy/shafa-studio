@@ -30,7 +30,9 @@ export function listRows(parts, sideOf) {
     q.n = rows[idx[q.code]].n;
     const s = sideOf(q);
     q.side = s;
-    q.e0 = { st: 1 - s, nak: 1 - s, mt: 1 - s, sh: 1 - s, ds: 1, dp: 1, nds: 1, ndp: 1, nt: 1, nb: 1 }[q.code] || 0; // сторона первой кромки: 1 = дальняя по ширине
+    q.e0 =
+      { st: 1 - s, nak: 1 - s, mt: 1 - s, sh: 1 - s, sn: 1 - s, ds: 1, dp: 1, nds: 1, ndp: 1, nt: 1, nb: 1 }[q.code] ||
+      0; // сторона первой кромки: 1 = дальняя по ширине
   });
   return rows;
 }

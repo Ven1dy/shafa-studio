@@ -1,13 +1,16 @@
 /* Запуск портала */
 import { money } from './tabs/buy.js';
 import { calc } from './calc.js';
+import { cons } from './tabs/cons.js';
 import { drawSheet } from './tabs/cut.js';
 import { book } from './export/excel.js';
 import { model3 } from './export/files.js';
 import { steps } from './tabs/film.js';
+import { renameOld } from './tabs/hardware.js';
 import { good } from './links/guest.js';
 import { drawParts, drawPart } from './tabs/holes.js';
 import { progress } from './marks.js';
+import { syncPrice } from './tabs/price-load.js';
 import { route } from './links/route.js';
 import { fromStore, tagsIn } from './sizes.js';
 import { state } from './state.js';
@@ -22,8 +25,13 @@ export function initStart() {
     if (good(g)) state.guest = g;
   } catch (e) {}
   if (state.guest) fromStore();
+  // прежние ключи цен фурнитуры с номером строки
+  Store.on(why => {
+    if (why === 'remote') Store.put(renameOld(Store.all()));
+  });
   Store.start().then(() => {
     if (Store.mode === 'local') {
+      Store.put(renameOld(Store.all()));
       tagsIn();
       fromStore();
       drawSheet();
@@ -31,6 +39,8 @@ export function initStart() {
       drawPart();
       steps();
       money(true);
+      syncPrice();
+      cons();
       progress();
     }
   });

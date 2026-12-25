@@ -110,6 +110,7 @@ export function load() {
   S.remove(state.rm.all);
   state.stepWas = -1;
   const cnt = {};
+  Mats.dress(M);
   makeParts(cnt);
   state.ms.forEach(m => (m.userData.n = cnt[m.userData.add]));
   const code = i => byId[i].q.code,

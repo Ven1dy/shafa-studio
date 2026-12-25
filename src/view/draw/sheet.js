@@ -3,12 +3,12 @@ import { WC } from '../../core/calc/index.js';
 import { fill, ink } from './colors.js';
 import { f1 } from '../../base/lib/format.js';
 
-/* Лист. o.cuts: сколько резов сделано; o.order: показать номера */
+/* Лист. o.cuts: сколько резов сделано; o.order: показать номера; o.under: контуры под деталями и резами */
 export function sheet(s, k, o) {
   o = o || {};
   const m = WC.MAT[k],
     n = o.cuts === undefined ? 1e9 : o.cuts;
-  let h = `<rect class="raw" width="${m.L}" height="${m.W}" fill="${o.cuts === undefined ? 'var(--wall)' : fill(k)}"/>`;
+  let h = `<rect class="raw" width="${m.L}" height="${m.W}" fill="${o.cuts === undefined ? 'var(--wall)' : fill(k)}"/>${o.under || ''}`;
   s.put.forEach((q, i) => {
     const v = q.h > q.w,
       a = Math.min(q.w, q.h),

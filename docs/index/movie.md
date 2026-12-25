@@ -4,7 +4,7 @@
 
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
-| [caption.js](../../src/three/movie/caption.js) | 52 | Подписи и счетчики фильма | `caption` |
+| [caption.js](../../src/three/movie/caption.js) | 53 | Подписи и счетчики фильма | `caption` |
 | [frame/frame-parts.js](../../src/three/movie/frame/frame-parts.js) | 141 | Кадр фильма: листы, детали, кромка | `frameSheets`, `frameParts`, `frameEdges` |
 | [frame/frame-tools.js](../../src/three/movie/frame/frame-tools.js) | 105 | Кадр фильма: сверла, фурнитура, крепеж | `frameHoles`, `frameExtras` |
 | [frame/frame.js](../../src/three/movie/frame/frame.js) | 68 | Кадр фильма | `frame` |

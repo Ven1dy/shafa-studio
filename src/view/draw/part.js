@@ -1,6 +1,6 @@
 /* Карта отверстий детали */
 import { WC } from '../../core/calc/index.js';
-import { col } from './colors.js';
+import { col, pale } from './colors.js';
 import { f1, esc } from '../../base/lib/format.js';
 
 /* Деталь. face 1 = лицо чертежа, 2 = оборот (перевернута слева направо) */
@@ -19,7 +19,7 @@ export function part(v, face, o) {
       : '';
   const E = v.E,
     l = face === 2 ? [v.lab[1], v.lab[0]] : [v.lab[0], v.lab[1]];
-  let h = `<rect x="${pad}" y="${pad}" width="${L}" height="${W}" fill="${v.mat === 'D' ? '#c2ab9a' : `var(--${v.mat})`}" stroke="var(--ink)" stroke-width="${F * 0.08}"/>`;
+  let h = `<rect x="${pad}" y="${pad}" width="${L}" height="${W}" fill="${pale(v.mat)}" stroke="var(--ink)" stroke-width="${F * 0.08}"/>`;
   for (const c of v.cut)
     h += `<rect x="${face === 2 ? pad + L - c.u - c.w : pad + c.u}" y="${pad + W - c.v - c.h}" width="${c.w}" height="${c.h}" fill="var(--bg)" stroke="var(--red)" stroke-width="${F * 0.14}"/><text x="${face === 2 ? pad + L - c.u - c.w / 2 : pad + c.u + c.w / 2}" y="${pad + W - c.v - c.h / 2}" font-size="${F * 0.72}" fill="var(--red)" text-anchor="middle" dominant-baseline="central">${f1(c.w)} x ${f1(c.h)}</text>`;
   h +=

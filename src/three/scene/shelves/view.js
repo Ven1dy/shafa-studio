@@ -30,7 +30,10 @@ export function edBuild() {
   const f = document.activeElement,
     fk = f && SV.contains(f) ? f.dataset : null;
   let h = '';
-  for (const s of [0, 1]) SF.bad.forEach((z, k) => (h += `<i class="zone" data-s="${s}" data-k="${k}">${z[2]}</i>`));
+  // без дверей зоны петель сохраняются: двери можно вернуть, не переставляя полки
+  const name = t => (t === 'петля' && !state.b.p.doors ? 'место для петли' : t);
+  for (const s of [0, 1])
+    SF.bad.forEach((z, k) => (h += `<i class="zone" data-s="${s}" data-k="${k}">${name(z[2])}</i>`));
   state.edit.S.forEach((l, s) => {
     gapsOf(l).forEach((g, j) => {
       h += `<span class="gap" data-s="${s}" data-j="${j}"><b></b>${SF.add(l, j - 1) ? `<button class="plus" data-s="${s}" data-j="${j}" aria-label="Добавить полку ${SN[s]}, проем ${j + 1}" title="Добавить полку">+</button>` : ''}</span>`;

@@ -3,7 +3,7 @@ import { WC } from '../../../core/calc/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { SH } from '../base.js';
 import { say, save } from './save.js';
-import { table, lib } from './table.js';
+import { table, loadExcel } from './table.js';
 import { where, xy } from '../tabs/holes.js';
 import { DEC, ASK } from '../tabs/spec-data.js';
 import { state } from '../state.js';
@@ -81,7 +81,7 @@ export function book() {
     [58, 14, 18, 10, 16, 10],
   );
   buySheets(ad);
-  ad('Фурнитура', [['Позиция', 'Нужно', 'Зачем'], ...state.HARD], [70, 28, 56]);
+  ad('Фурнитура', [['Позиция', 'Нужно', 'Зачем'], ...state.HARD.map(h => h.slice(0, 3))], [70, 28, 56]);
   ad('Проверить', [['Вопрос', 'Пояснение'], ...DEC(), ...ASK()], [40, 140]);
   return wb;
 }
@@ -92,12 +92,7 @@ export function initExportExcel() {
   xls = $('xl').onclick = async () => {
     say('Готовлю Excel...');
     try {
-      if (!window.XLSX)
-        await lib(
-          window.claude
-            ? 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
-            : 'vendor/xlsx.full.min.js',
-        );
+      await loadExcel();
     } catch (e) {
       say('Не загрузилась библиотека Excel. Скачайте CSV.');
       return;

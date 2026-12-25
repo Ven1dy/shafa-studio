@@ -1,0 +1,52 @@
+/* Копия данных, сравнение вариантов, нагрузка на фурнитуру */
+#bkM:empty,
+#bkS:empty {
+  display: none;
+}
+#bk h2 {
+  margin-bottom: 8px;
+}
+#bk .row {
+  margin-top: 16px;
+}
+#bkAdd:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cvw {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+#cvT {
+  width: auto;
+  min-width: 100%;
+}
+#cvT td,
+#cvT thead th {
+  min-width: 140px;
+  padding-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#cvT .dif {
+  background: var(--soft);
+}
+#cvT tr:nth-last-child(-n + 3) td {
+  font-weight: 600;
+}
+#ftT {
+  margin-top: 14px;
+}
+#ftT + p {
+  margin-top: 10px;
+}
+#ftD[aria-invalid='true'],
+#ftB[aria-invalid='true'] {
+  border-color: var(--red);
+}
+#ftT .yes {
+  color: var(--good);
+}
+#ftT .no {
+  color: var(--red);
+  font-weight: 600;
+}

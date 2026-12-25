@@ -32,7 +32,8 @@ export function strips() {
   let len = 0;
   for (const q of state.b.parts) {
     const [x, y, d, w, , t] = q.box;
-    if (q.code === 'sh') {
+    // под полкой у пола ленты нет
+    if (q.code === 'sh' || (q.code === 'sn' && y > 100)) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(10, 5, t - 30), lm1);
       m.position.set(x < state.b.W / 2 ? x + w - 16 : x + 16, y - 3, -(d + t / 2));
       state.ledG.add(m);
@@ -53,7 +54,9 @@ export function strips() {
 export function glow() {
   const k =
     state.led && !state.load && !state.boom && !state.xray && !(state.sel && state.ghost)
-      ? Math.max(state.cur.dl || 0, state.cur.dr || 0)
+      ? state.b.p.doors
+        ? Math.max(state.cur.dl || 0, state.cur.dr || 0)
+        : 1
       : 0;
   state.ledG.visible = state.led && !state.load && !state.boom && !state.xray && !(state.edit && state.edit.drag);
   lm1.color.copy(LC[0]).lerp(LC[1], k).convertSRGBToLinear();
