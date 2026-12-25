@@ -1,13 +1,28 @@
 # Устройство проекта
 
-## Файлы страницы
-
-`index.html` загружает `vendor/three.min.js`, `vendor/OrbitControls.js`, `tex.js` (текстуры в base64, глобальное имя
-`TEX`) и `app.js`. SheetJS загружается при первом нажатии "Скачать Excel". Сервер и база данных не нужны.
+## Папки
 
 ```
-src/main.js      -> esbuild -> app.js
-src/css/main.css -> esbuild -> app.css
+index.html, sw.js, manifest.webmanifest   страница; остаются в корне: GitHub Pages публикует корень ветки main,
+                                          а sw.js обслуживает только свою папку и вложенные
+src/        исходники: main.js, пакеты по уровням (base, core, view, three, sections), стили css
+dist/       сборка: app.js, app.css
+assets/     fonts/, icons/, textures/tex.js, thumb.png
+vendor/     сторонние библиотеки
+exports/    готовые файлы проекта: album.pdf, birki.pdf, film.mp4, model.json
+docs/       документы, index/ - индекс исходников, images/ - картинки для README
+tools/      сборка, индекс, проверка правил
+tests/      тесты
+```
+
+## Файлы страницы
+
+`index.html` загружает `vendor/three.min.js`, `vendor/OrbitControls.js`, `assets/textures/tex.js` (текстуры в base64, глобальное имя
+`TEX`) и `dist/app.js`. SheetJS загружается при первом нажатии "Скачать Excel". Сервер и база данных не нужны.
+
+```
+src/main.js      -> esbuild -> dist/app.js
+src/css/main.css -> esbuild -> dist/app.css
 ```
 
 ## Поток данных
@@ -25,13 +40,17 @@ src/css/main.css -> esbuild -> app.css
 
 ## Пакеты
 
-| Уровень | Пакеты | От чего зависят |
-|---|---|---|
-| Основа | `lib`, `store`, `fx`, `photo`, `link` | от `lib` |
-| Расчет | `model`, `calc`, `verify`, `out` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
-| Вывод | `mats`, `draw` | от расчета и основы |
-| 3D | `scene`, `movie`, `film`, `popup` | от вывода и расчета |
-| Разделы | `album`, `shop`, `side`, `portal` | от всех уровней выше |
+Пакет - папка `src/<уровень>/<пакет>`. Пакет импортирует только свой уровень и уровни выше по таблице, это
+контролирует `npm run check`. Далее в тексте пути указаны от папки уровня: `scene/state.js` - это
+`src/three/scene/state.js`.
+
+| Уровень | Папка | Пакеты | От чего зависят |
+|---|---|---|---|
+| Основа | `base/` | `lib`, `store`, `fx`, `photo`, `link` | от `lib` |
+| Расчет | `core/` | `model`, `calc`, `verify`, `out` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
+| Вывод | `view/` | `mats`, `draw` | от расчета и основы |
+| 3D | `three/` | `scene`, `movie`, `film`, `popup` | от вывода и расчета |
+| Разделы | `sections/` | `album`, `shop`, `side`, `portal` | от всех уровней выше |
 
 Состав каждого пакета - в [index/README.md](index/README.md).
 
@@ -40,16 +59,16 @@ src/css/main.css -> esbuild -> app.css
 `main.js` вызывает `init...` пакетов в порядке `draw`, `popup`, `album`, `shop`, `side`, `link`, `portal`. Ошибка в
 одном `init` выводится в консоль, остальные выполняются. Сцена
 создается позже: `portal/calc.js` при первом расчете вызывает `Scene.init`, тот вызывает `scene/make.js`. Анимация создает
-3D-сцену при первом показе раздела (`film/make3d.js`), альбом собирает страницы при первом открытии.
+3D-сцену при первом показе раздела (`film/stage/make3d.js`), альбом собирает страницы при первом открытии.
 
 `make()` в `scene`, `film` и `movie` вызывает `init` модулей в заданном порядке: рендер, материалы, управление, первый
 расчет. `make()` в `scene` и `film` возвращает `null`, если WebGL недоступен, остальные разделы при этом работают.
 
 ## Кадры 3D
 
-`scene/loop.js` запрашивает кадр только при изменении: `draw()` ставит один `requestAnimationFrame`, переходы
+`scene/render/loop.js` запрашивает кадр только при изменении: `draw()` ставит один `requestAnimationFrame`, переходы
 (`stepEffects`, `stepCamera`, `stepDoors`) возвращают `true`, если нужен следующий. Когда изменений нет,
-`scene/quality.js` складывает кадры с разным положением света (`photo/`), любое изменение сбрасывает накопление.
+`scene/render/quality.js` складывает кадры с разным положением света (`photo/`), любое изменение сбрасывает накопление.
 
 `film/player.js` рисует кадр по времени `state.time`. Одно и то же время всегда дает один и тот же кадр: положение
 деталей вычисляется заново, а не накапливается.
@@ -64,19 +83,19 @@ src/css/main.css -> esbuild -> app.css
 | Отверстия и крепеж | `calc/drill*.js`, виды отверстий - `calc/kinds.js` |
 | Раскрой: пропил, обрезка, порядок резов | `calc/constants.js`, `calc/nest.js` |
 | Материалы и свет в 3D, комната, вещи | `mats/` |
-| Инструмент 3D (рулетка, разрез, прогулка) | файл инструмента в `scene/`, включение - `scene/tools.js`, кнопка - `index.html` |
+| Инструмент 3D (рулетка, разрез, прогулка) | файл инструмента в `scene/tools/`, включение - `scene/tools/tools.js`, кнопка - `index.html` |
 | Нагрузка на полки: расчет прогиба и вид в 3D | `verify/beam.js`, `verify/plate.js`, `verify/shelves.js`, `scene/load/` |
 | Обмер ниши: расчет, чертеж и поля | `verify/survey.js`, `portal/survey/` |
 | Приемка деталей: допуски, карточка, сводка | `verify/accept.js`, `portal/accept/` |
 | Ракурсы и группы деталей | `scene/config.js` |
 | Шаги сборки в анимации и альбоме | `film/steps.js` |
-| Сцены и звук фильма | `movie/timeline.js`, `movie/frame*.js`, `movie/sound*.js` |
+| Сцены и звук фильма | `movie/timeline.js`, `movie/frame/`, `movie/sound/` |
 | Чертеж листа или карта отверстий | `draw/sheet.js`, `draw/part.js` |
 | Страница альбома | `album/pages/`, порядок страниц - `album/pages/make.js` |
-| Перелистывание, лупа, пометки, штампы | `album/book/`, `album/lens.js`, `album/ink/`, `album/stamps.js` |
-| Фурнитура, решения, вопросы | `portal/spec-data.js` |
-| Цены и список закупки | `portal/buy.js` |
-| Новый раздел страницы | `TABS` в `portal/base.js`, `<main id="p-...">` в `index.html`, модуль в `portal/` |
+| Перелистывание, лупа, пометки, штампы | `album/book/`, `album/tools/lens.js`, `album/ink/`, `album/tools/stamps.js` |
+| Фурнитура, решения, вопросы | `portal/tabs/spec-data.js` |
+| Цены и список закупки | `portal/tabs/buy.js` |
+| Новый раздел страницы | `TABS` в `portal/base.js`, `<main id="p-...">` в `index.html`, модуль в `portal/tabs/` |
 | Формат ссылок и QR-код | `link/address.js`, `link/qr.js` |
 | Файлы для станка, GLB, USDZ, Excel | `out/`, `portal/export/` |
 | Стили | `css/`, порядок - `css/main.css` |
@@ -89,8 +108,7 @@ src/css/main.css -> esbuild -> app.css
 | `tools/index.mjs` | индекс |
 | `tools/check.mjs` | проверка правил |
 | `tools/source.mjs` | разбор исходников для индекса и проверки |
-| `tests/calc.js` | расчет для ниш 1600, 1650 и 1700 мм, запись `model.json` |
+| `tests/calc.js` | расчет для ниш 1600, 1650 и 1700 мм, запись `exports/model.json` |
 | `tests/files.js` | GLB, USDZ, DXF, ссылки, QR-код |
 | `tests/verify.js` | обмер ниши, прогиб полок, допуски приемки |
 | `sw.js` | копия страницы для работы без интернета |
-| `orig.html`, `model.orig.js` | первая версия модели, с `src/` не связана |

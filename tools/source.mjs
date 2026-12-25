@@ -13,6 +13,16 @@ export function list(dir, ext) {
     .sort();
 }
 
+/* Уровни src снизу вверх: пакет импортирует только свой уровень и уровни левее */
+export const LEVELS = ['base', 'core', 'view', 'three', 'sections'];
+
+/* Пакет файла: { level, name, dir }. src/<уровень>/<пакет>/..., стили - пакет css, файлы прямо в src - пакет main */
+export function pack(file) {
+  const [, level, name, inner] = file.split('/');
+  if (LEVELS.includes(level) && inner) return { level, name, dir: `src/${level}/${name}/` };
+  return level === 'css' ? { level: '', name: 'css', dir: 'src/css/' } : { level: '', name: 'main', dir: 'src/' };
+}
+
 export const lines = text => text.split('\n').length - 1;
 
 /* Комментарий в первой строке файла: он попадает в индекс как назначение */

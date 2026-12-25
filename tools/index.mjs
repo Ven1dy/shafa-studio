@@ -1,21 +1,18 @@
 /* Индекс проекта: docs/index/README.md (пакеты) и по файлу на пакет (файлы, назначение, экспорты) */
 import fs from 'node:fs';
-import { header, lines, list, parse } from './source.mjs';
+import { header, lines, list, pack, parse } from './source.mjs';
 
 const DIR = 'docs/index/',
-  NOTE = '<!-- Файл собран командой npm run build, вручную не править -->\n\n',
-  SRC = 'src/';
+  NOTE = '<!-- Файл собран командой npm run build, вручную не править -->\n\n';
 
 const cell = s => s.replaceAll('|', '\\|');
 
-/* Пакет - папка первого уровня в src. Файлы прямо в src попадают в пакет "main" */
-const pack = f => (f.slice(SRC.length).includes('/') ? f.slice(SRC.length).split('/')[0] : 'main');
-
 function page(name, files) {
   const css = name === 'css',
+    { dir } = pack(files[0]),
     rows = files.map(f => {
       const text = fs.readFileSync(f, 'utf8'),
-        n = f.slice(SRC.length + (name === 'main' ? 0 : name.length + 1)),
+        n = f.slice(dir.length),
         exp = css
           ? ''
           : ` ${parse(f)
@@ -24,7 +21,7 @@ function page(name, files) {
       return `| [${n}](../../${f}) | ${lines(text)} | ${cell(header(text))} |${exp}`;
     });
   return (
-    `${NOTE}# ${name === 'main' ? 'src' : 'src/' + name}\n\n` +
+    `${NOTE}# ${dir.slice(0, -1)}\n\n` +
     `| Файл | Строк | Назначение |${css ? '' : ' Экспорт |'}\n|---|---|---|${css ? '' : '---|'}\n${rows.join('\n')}\n`
   );
 }
@@ -33,21 +30,24 @@ function page(name, files) {
 export function makeIndex() {
   const files = [...list('src', '.js'), ...list('src', '.css')],
     packs = new Map();
-  for (const f of files) packs.set(pack(f), [...(packs.get(pack(f)) || []), f]);
+  for (const f of files) packs.set(pack(f).name, [...(packs.get(pack(f).name) || []), f]);
   const out = {},
     rows = [];
-  for (const [name, l] of [...packs].sort()) {
-    const main = l.find(f => /\/(index\.js|main\.js|main\.css)$/.test(f)) || l[0],
+  /* Порядок строк - по папкам: пакеты одного уровня стоят рядом */
+  const place = ([, l]) => pack(l[0]).dir;
+  for (const [name, l] of [...packs].sort((a, b) => (place(a) < place(b) ? -1 : 1))) {
+    const { dir } = pack(l[0]),
+      main = l.find(f => /^(index\.js|main\.js|main\.css)$/.test(f.slice(dir.length))) || l[0],
       sum = l.reduce((a, f) => a + lines(fs.readFileSync(f, 'utf8')), 0);
     out[`${DIR}${name}.md`] = page(name, l);
     const about = { css: 'Стили по разделам', lib: 'Общие функции без привязки к разделу' }[name];
     rows.push(
-      `| [${name}](${name}.md) | ${l.length} | ${sum} | ${cell(about || header(fs.readFileSync(main, 'utf8')))} |`,
+      `| [${name}](${name}.md) | \`${dir}\` | ${l.length} | ${sum} | ${cell(about || header(fs.readFileSync(main, 'utf8')))} |`,
     );
   }
   out[`${DIR}README.md`] =
-    `${NOTE}# Индекс исходников\n\nПакет - папка в \`src\`. Страница пакета содержит назначение и экспорты каждого файла.\n\n` +
-    `| Пакет | Файлов | Строк | Назначение |\n|---|---|---|---|\n${rows.join('\n')}\n`;
+    `${NOTE}# Индекс исходников\n\nПакет - папка \`src/<уровень>/<пакет>\`. Страница пакета содержит назначение и экспорты каждого файла.\n\n` +
+    `| Пакет | Папка | Файлов | Строк | Назначение |\n|---|---|---|---|---|\n${rows.join('\n')}\n`;
   return out;
 }
 

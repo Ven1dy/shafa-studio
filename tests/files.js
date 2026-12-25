@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 // модули ссылок читают адрес страницы при загрузке, в Node его нет
 globalThis.window = {};
 globalThis.location = { protocol: 'file:', hostname: '', origin: '', pathname: '', search: '' };
-const { WC } = await import('../src/calc/index.js');
-const { Out } = await import('../src/out/index.js');
-const { Link } = await import('../src/link/index.js');
+const { WC } = await import('../src/core/calc/index.js');
+const { Out } = await import('../src/core/out/index.js');
+const { Link } = await import('../src/base/link/index.js');
 
 const b = WC.build({}),
   sheets = Object.fromEntries(WC.MK.map(k => [k, WC.nest(b.rows, k, 60)])),

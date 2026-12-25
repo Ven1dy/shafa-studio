@@ -23,7 +23,7 @@
 | [base/layout.css](../../src/css/base/layout.css) | 80 | Шапка, вкладки, рабочая область и боковая панель |
 | [base/page.css](../../src/css/base/page.css) | 107 | Текст, кнопки, поля, фокус |
 | [base/tables.css](../../src/css/base/tables.css) | 133 | Таблицы, числа, материалы, параметры |
-| [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы |
+| [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
 | [film/film.css](../../src/css/film/film.css) | 103 | Анимация и фильм |
 | [main.css](../../src/css/main.css) | 53 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
 | [media/book-narrow.css](../../src/css/media/book-narrow.css) | 48 | Скрытая боковая панель на экранах от 761 пикселя, книга на экранах до 960 пикселей |

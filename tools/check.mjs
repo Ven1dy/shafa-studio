@@ -3,11 +3,11 @@ import fs from 'node:fs';
 import prettier from 'prettier';
 import { bundle } from './build.mjs';
 import { makeIndex } from './index.mjs';
-import { header, lines, list, parse } from './source.mjs';
+import { header, LEVELS, lines, list, pack, parse } from './source.mjs';
 
 const LIMIT = 150;
 /* Файлы данных, для которых предел строк не действует */
-const LONG = ['src/film/steps.js'];
+const LONG = ['src/three/film/steps.js'];
 /* Имена window.*, которые разрешены: сторонние библиотеки, среда claude.ai, возможности браузера */
 const WINDOW =
   /^(THREE|TEX|XLSX|claude|isSecureContext|speechSynthesis|AudioContext|OfflineAudioContext|webkitAudioContext|__\w+)$/;
@@ -24,7 +24,8 @@ const GLOBALS = new Set(
 );
 
 /* Из чужого пакета импортируется index.js или файл без зависимостей из этого списка */
-const OPEN = /^src\/(lib\/.+|[^/]+\/index\.js|draw\/colors\.js|calc\/constants\.js|fx\/math\.js)$/;
+const OPEN =
+  /^src\/(base\/lib\/.+|[^/]+\/[^/]+\/index\.js|view\/draw\/colors\.js|core\/calc\/constants\.js|base\/fx\/math\.js)$/;
 
 const bad = [];
 const say = (file, text) => bad.push(`${file}: ${text}`);
@@ -44,9 +45,13 @@ function checkModule(m, exported, used) {
       say(`${m.file}:${r.identifier.loc.start.line}`, `не определено имя ${r.identifier.name}`);
   for (const [, name] of m.text.matchAll(/\bwindow\.([A-Za-z_]\w*)/g))
     if (!WINDOW.test(name)) say(m.file, `window.${name}: используйте import`);
-  for (const { from } of m.imports)
-    if (from.split('/')[1] !== m.file.split('/')[1] && !OPEN.test(from))
-      say(m.file, `импорт ${from}: используйте index.js`);
+  const own = pack(m.file);
+  for (const { from } of m.imports) {
+    const other = pack(from);
+    if (other.dir !== own.dir && !OPEN.test(from)) say(m.file, `импорт ${from}: используйте index.js`);
+    if (own.level && LEVELS.indexOf(other.level) > LEVELS.indexOf(own.level))
+      say(m.file, `импорт ${from}: уровень ${other.level} выше уровня ${own.level}`);
+  }
   for (const { from, name } of m.imports)
     if (!exported.has(from + '#' + name)) say(m.file, `нет экспорта ${name} в ${from}`);
   for (const v of m.vars) {
@@ -59,6 +64,8 @@ function checkModule(m, exported, used) {
 }
 
 const files = list('src', '.js');
+for (const f of files)
+  if (pack(f).name === 'main' && f !== 'src/main.js') say(f, `файл вне пакета: src/<${LEVELS.join('|')}>/<пакет>/`);
 await Promise.all([...files, ...list('src', '.css'), ...list('tools', '.mjs'), ...list('tests', '.js')].map(checkText));
 
 const modules = files.map(parse),

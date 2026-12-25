@@ -1,7 +1,7 @@
 <!-- Файл собран командой npm run build, вручную не править -->
 
-# src/store
+# src/base/store
 
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
-| [index.js](../../src/store/index.js) | 144 | Хранение отметок, цен и размеров: база портала на claude.ai или localStorage браузера | `Store` |
+| [index.js](../../src/base/store/index.js) | 144 | Хранение отметок, цен и размеров: база портала на claude.ai или localStorage браузера | `Store` |
