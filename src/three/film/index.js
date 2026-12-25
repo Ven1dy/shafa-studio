@@ -49,6 +49,13 @@ export const Film = {
   get range() {
     return rng();
   },
+  // камеру повернул пользователь
+  get turned() {
+    return state.user;
+  },
+  set turned(v) {
+    state.user = v;
+  },
   get movie() {
     return inMv();
   },

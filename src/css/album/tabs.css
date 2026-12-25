@@ -18,6 +18,12 @@
   place-items: center;
   transition: translate 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
+/* закладка выезжает на 8 px: полоса у страницы остается под указателем, иначе наведение мигает */
+.mk button::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10px;
+}
 .mk.new button {
   animation: rib 0.5s both;
 }

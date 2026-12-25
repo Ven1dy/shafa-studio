@@ -95,3 +95,29 @@ dialog dd {
 #ar p {
   margin: 0 0 10px;
 }
+#bnums b {
+  font-size: 28px;
+  white-space: nowrap;
+}
+#bRef {
+  margin-top: 26px;
+}
+#bRef summary {
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#bRef table {
+  max-width: 900px;
+}
+#bRef th {
+  padding-top: 18px;
+}
+#bRef small {
+  display: block;
+  color: var(--mut);
+}
+#bRef a {
+  color: inherit;
+}

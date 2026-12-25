@@ -3,7 +3,7 @@ import { halt, alive } from '../anim/play.js';
 import { cl, ez, last, st, at } from './base.js';
 import { pose, end, finish, begin } from './flip.js';
 import { place } from './layout.js';
-import { unpeek } from './peek.js';
+import { takePeek, unpeek } from './peek.js';
 import { lower, ahead } from './render.js';
 import { rustle } from '../sound.js';
 import { state } from '../state.js';
@@ -77,6 +77,8 @@ export const to = n => {
 
 export const turn = d => {
   if (!state.G) return;
+  const F = takePeek(d > 0);
+  if (F) return fly(F);
   unpeek();
   finish();
   go(state.s + d);

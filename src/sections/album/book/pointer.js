@@ -4,7 +4,7 @@ import { st, last, cl, real, right } from './base.js';
 import { liftCorner, turnModel } from './drag.js';
 import { finish, begin, pose } from './flip.js';
 import { fly, turn } from './fly.js';
-import { unpeek } from './peek.js';
+import { settle, unpeek } from './peek.js';
 import { stop } from '../tools/dock.js';
 import { inkDown, inkMove, inkUp } from '../ink/draw.js';
 import { jump } from '../tools/jump.js';
@@ -75,7 +75,8 @@ export function initBookPointer() {
     if (!state.G || e.button || e.target.closest('button')) return;
     stop();
     if (state.pencil) return inkDown(e);
-    const p = spot(e);
+    const p = spot(e),
+      on = q => (state.peek ? null : e.target.closest(q)); // под поднятым углом лежит уже следующая страница
     dr = {
       id: e.pointerId,
       x: e.clientX,
@@ -83,10 +84,10 @@ export function initBookPointer() {
       sx: st.scrollLeft,
       sy: st.scrollTop,
       p,
-      go: e.target.closest('[data-go]'),
-      no: e.target.closest('[data-n]:not(.pg)'),
+      go: on('[data-go]'),
+      no: on('[data-n]:not(.pg)'),
       spin: popped,
-      live: e.target.closest('.live'),
+      live: on('.live'),
       t: e.timeStamp,
       v: 0,
       lx: e.clientX,
@@ -135,7 +136,7 @@ export function initBookPointer() {
   addEventListener('pointerup', up);
   addEventListener('pointercancel', up);
   st.addEventListener('pointerleave', () => {
-    if (!dr) unpeek();
+    if (!dr) settle();
     note('');
     light(0);
     glass.hidden = true;

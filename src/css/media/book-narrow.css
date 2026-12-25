@@ -1,14 +1,5 @@
-/* Скрытая боковая панель на экранах от 761 пикселя, книга на экранах до 960 пикселей */
+/* Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей */
 @media (min-width: 761px) {
-  .app.wide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .app.wide > .side {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 372px;
-    visibility: hidden;
-  }
   .app.wide > .fold {
     right: 0;
     translate: 0 -50%;
@@ -27,16 +18,10 @@
   .app.wide > .fold span {
     display: block;
   }
-  .app.wide .pad {
-    padding-right: 64px;
-  }
-  .app.wide #tools {
-    right: 50px;
-  }
 }
 @media (max-width: 960px) {
-  .fold {
-    right: 320px;
+  .app {
+    --side: 320px;
   }
   #aDock {
     flex-wrap: wrap;
@@ -44,5 +29,11 @@
   }
   #aBar {
     order: 9;
+  }
+}
+/* панель управления альбомом в два ряда, на телефоне она стоит под книгой */
+@media (min-width: 761px) and (max-width: 960px) {
+  #p-album {
+    --foot: 146px;
   }
 }

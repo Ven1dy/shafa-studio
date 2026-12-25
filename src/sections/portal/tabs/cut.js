@@ -21,7 +21,7 @@ export function drawSheet() {
       `<button data-s="${n}" aria-pressed="${n === state.curS}"><i class="sw m-${q.k}"></i><span>${esc(WC.MAT[q.k].short)}, лист ${q.i + 1}<small>${WC.MAT[q.k].L} x ${WC.MAT[q.k].W} мм, ${pl(q.s.cuts.length, 'рез', 'реза', 'резов')}</small></span><i>${Store.has(kS(q)) ? 'распилен' : Math.round(q.s.used * 100) + ' %'}</i></button>`,
   ).join('');
   $('sheet').innerHTML =
-    `<svg viewBox="-6 -6 ${m.L + 12} ${m.W + 12}" role="img" aria-label="Раскрой ${esc(m.short)}, лист ${i + 1}">${Draw.sheet(s, k, { order: state.order, hot: state.hot })}</svg>`;
+    `<svg viewBox="-6 -6 ${m.L + 12} ${m.W + 12}" preserveAspectRatio="xMinYMin" role="img" aria-label="Раскрой ${esc(m.short)}, лист ${i + 1}">${Draw.sheet(s, k, { order: state.order, hot: state.hot })}</svg>`;
   $('sheetT').textContent = `${m.short}, лист ${i + 1}`;
   $('sheetI').textContent =
     `${m.name}, ${m.L} x ${m.W} мм. Занято ${Math.round(s.used * 100)} %, ${pl(s.cuts.length, 'рез', 'реза', 'резов')} (${nf(s.len)} м), из них 4 на обрезку края.` +

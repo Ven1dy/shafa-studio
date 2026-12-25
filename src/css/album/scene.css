@@ -13,11 +13,15 @@
   position: relative;
   overflow: hidden;
 }
+/* место под панель управления внизу: на узком экране она в два ряда, см. media/book-narrow.css */
+#p-album {
+  --foot: 96px;
+}
 #book {
   flex: 1;
   min-height: 0;
   position: relative;
-  padding: 28px 0 96px;
+  padding: 28px 0 var(--foot);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -34,7 +38,7 @@
   overflow: auto;
   touch-action: auto;
   cursor: grab;
-  padding: 30px 60px 110px;
+  padding: 30px 60px calc(var(--foot) + 14px);
   place-items: start center;
 }
 #book.zoom:active {

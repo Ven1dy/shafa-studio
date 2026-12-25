@@ -13,30 +13,30 @@
 | [album/page-blocks.css](../../src/css/album/page-blocks.css) | 118 | Блоки страниц альбома: таблицы, шаги, обложка, содержание |
 | [album/page.css](../../src/css/album/page.css) | 96 | Страница альбома |
 | [album/ribbon.css](../../src/css/album/ribbon.css) | 44 | Лента-закладка |
-| [album/scene.css](../../src/css/album/scene.css) | 91 | Книга в объеме |
+| [album/scene.css](../../src/css/album/scene.css) | 95 | Книга в объеме |
 | [album/stamps.css](../../src/css/album/stamps.css) | 132 | Ссылки и штампы на страницах |
-| [album/tabs.css](../../src/css/album/tabs.css) | 94 | Закладки разделов |
+| [album/tabs.css](../../src/css/album/tabs.css) | 100 | Закладки разделов |
 | [album/tips.css](../../src/css/album/tips.css) | 72 | Подсказки и сообщения альбома |
 | [album/tome.css](../../src/css/album/tome.css) | 124 | Переплет и блок страниц |
 | [album/tools.css](../../src/css/album/tools.css) | 96 | Инструменты альбома |
-| [album/wall.css](../../src/css/album/wall.css) | 119 | Содержание миниатюрами |
+| [album/wall.css](../../src/css/album/wall.css) | 126 | Содержание миниатюрами |
 | [base/layout.css](../../src/css/base/layout.css) | 80 | Шапка, вкладки, рабочая область и боковая панель |
 | [base/page.css](../../src/css/base/page.css) | 107 | Текст, кнопки, поля, фокус |
 | [base/tables.css](../../src/css/base/tables.css) | 133 | Таблицы, числа, материалы, параметры |
 | [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
-| [film/film.css](../../src/css/film/film.css) | 103 | Анимация и фильм |
+| [film/film.css](../../src/css/film/film.css) | 107 | Анимация и фильм |
 | [main.css](../../src/css/main.css) | 53 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
-| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 48 | Скрытая боковая панель на экранах от 761 пикселя, книга на экранах до 960 пикселей |
+| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 39 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
 | [media/book-phone-dock.css](../../src/css/media/book-phone-dock.css) | 86 | Телефон: панель альбома и содержание |
 | [media/book-phone.css](../../src/css/media/book-phone.css) | 60 | Телефон: книга и инструменты |
 | [media/book-print.css](../../src/css/media/book-print.css) | 10 | Печать книги |
-| [media/narrow-header.css](../../src/css/media/narrow-header.css) | 37 | Экраны до 1180 и 960 пикселей: шапка и колонки |
+| [media/narrow-header.css](../../src/css/media/narrow-header.css) | 32 | Экраны до 1180 пикселей: шапка |
 | [media/phone-check.css](../../src/css/media/phone-check.css) | 58 | Телефон: нагрузка, обмер, приемка |
 | [media/phone-dialogs.css](../../src/css/media/phone-dialogs.css) | 102 | Телефон: карточка детали, режим цеха, поиск |
 | [media/phone-page.css](../../src/css/media/phone-page.css) | 115 | Телефон: страница, шапка, рабочая область |
 | [media/phone-parts.css](../../src/css/media/phone-parts.css) | 98 | Телефон: полки, фильм, закупка, таблицы |
 | [media/style-print.css](../../src/css/media/style-print.css) | 39 | Печать и меньше движения |
-| [model/boom.css](../../src/css/model/boom.css) | 127 | Разборка: подписи групп, переход к фильму |
+| [model/boom.css](../../src/css/model/boom.css) | 126 | Разборка: подписи групп, переход к фильму |
 | [model/card.css](../../src/css/model/card.css) | 72 | Карточка детали и поиск по списку |
 | [model/compare.css](../../src/css/model/compare.css) | 88 | Сравнение декоров |
 | [model/groups.css](../../src/css/model/groups.css) | 122 | Группы и списки деталей |
@@ -48,7 +48,7 @@
 | [model/tryon.css](../../src/css/model/tryon.css) | 66 | Примерка декоров |
 | [model/walk.css](../../src/css/model/walk.css) | 57 | Прогулка |
 | [portal/accept.css](../../src/css/portal/accept.css) | 63 | Приемка деталей: карточка и сводка |
-| [portal/buy.css](../../src/css/portal/buy.css) | 97 | Раздел "Закупка", диалоги, флажки |
+| [portal/buy.css](../../src/css/portal/buy.css) | 123 | Раздел "Закупка", диалоги, флажки |
 | [portal/link.css](../../src/css/portal/link.css) | 130 | Чужой вариант, ссылка, карточка детали |
 | [portal/marks.css](../../src/css/portal/marks.css) | 90 | Отметки и ход выполнения |
 | [portal/survey-drawing.css](../../src/css/portal/survey-drawing.css) | 75 | Обмер ниши: чертеж с точками |
@@ -56,4 +56,4 @@
 | [shop/find.css](../../src/css/shop/find.css) | 77 | Поиск и ссылка |
 | [shop/shop-info.css](../../src/css/shop/shop-info.css) | 88 | Режим цеха: деталь, размеры, кнопки |
 | [shop/shop.css](../../src/css/shop/shop.css) | 70 | Режим цеха |
-| [side.css](../../src/css/side.css) | 53 | Кнопка на краю боковой панели |
+| [side.css](../../src/css/side.css) | 93 | Боковая панель лежит поверх проекта: открытие и скрытие не меняют размер рабочей области. Кнопка на краю панели |

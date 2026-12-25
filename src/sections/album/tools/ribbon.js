@@ -1,5 +1,6 @@
 /* Лента-закладка и кнопки инструментов */
 import { at, press, here } from '../book/base.js';
+import { unpeek } from '../book/peek.js';
 import { stop } from './dock.js';
 import { pen } from '../ink/draw.js';
 import { lens, lensOn } from './lens.js';
@@ -81,6 +82,7 @@ export function initRibbon() {
     pen(state.pencil ? '' : 'r');
   };
   $('tRib').onclick = () => {
+    unpeek();
     if (state.G && !state.fl) lay();
   };
 }

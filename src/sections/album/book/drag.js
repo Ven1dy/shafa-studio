@@ -1,10 +1,13 @@
 /* Движение указателя над книгой: угол страницы, поворот модели */
 import { st, cl, shift } from './base.js';
-import { unpeek, lift } from './peek.js';
+import { settle, lift } from './peek.js';
 import { spot, dr } from './pointer.js';
 import { stance } from '../model3d.js';
 import { state } from '../state.js';
 import { Popup } from '../../../three/popup/index.js';
+
+const EDGE = 0.94, // поле страницы без содержимого, доля ширины: здесь угол поднимается
+  HOLD = 0.92; // поднятый угол опускается ближе к корешку, чтобы не дрожать на границе
 
 /* Указатель без нажатия: приподнимает угол страницы */
 export function liftCorner(e) {
@@ -12,17 +15,15 @@ export function liftCorner(e) {
     e.pointerType !== 'mouse' ||
     (state.fl && state.fl !== state.peek) ||
     !st.contains(e.target) ||
-    e.target.closest('button,[data-go]')
-  ) {
-    if (state.peek) unpeek();
-    return;
-  }
+    e.target.closest('button')
+  )
+    return settle();
   const p = spot(e),
-    x = p.x / state.G.pw;
-  if (p.in && x > (state.G.one ? 0.86 : 0.84)) lift(true);
-  else if (p.in && !state.G.one && x < -0.84) lift(false);
-  else unpeek();
-  return;
+    x = p.x / state.G.pw,
+    edge = f => (state.peek && state.peek.f === f ? HOLD : EDGE);
+  if (p.in && x > edge(true)) lift(true);
+  else if (p.in && !state.G.one && x < -edge(false)) lift(false);
+  else settle();
 }
 
 /* Перетаскивание: поворот модели над книгой */

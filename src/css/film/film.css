@@ -101,3 +101,7 @@
   fill: currentColor;
   margin-left: 6px;
 }
+/* ползунок во всю ширину панели: на коротком один пиксель - несколько секунд показа */
+#p-film .dock .slide {
+  flex-basis: 100%;
+}

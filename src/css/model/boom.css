@@ -116,7 +116,6 @@
   display: none;
 }
 main:not([hidden]) > .work,
-main:not([hidden]) > .side,
 main.page:not([hidden]) > .in {
   animation: fade 0.35s both;
 }

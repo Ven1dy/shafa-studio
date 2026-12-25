@@ -39,7 +39,7 @@ export function begin(t, hold) {
   if (!real(f ? right(t) : left(t)))
     for (const x of ['.bd.', '.ed.']) state.G.el.querySelector(x + (f ? 'r' : 'l')).hidden = true;
   state.G.el.classList.add('go');
-  state.fl = { t, f, K, list, from: shift(state.s), to: shift(t), q: 0, hold };
+  state.fl = { t, f, K, list, from: shift(state.s), to: shift(t), q: 0, base: 0, hold };
   return state.fl;
 }
 
@@ -55,7 +55,9 @@ export function pose(F, ps) {
   });
   F.q = m;
   const h = Math.sin(Math.PI * m),
-    P = F.f ? m : 1 - m;
+    P = F.f ? m : 1 - m,
+    g = cl((m - F.base) / (1 - F.base), 0, 1), // путь книги: начинается после приподнятого угла
+    rise = Math.sin(Math.PI * g);
   if (popped) {
     const k = m > 0.5;
     if (state.side !== k) {
@@ -63,7 +65,7 @@ export function pose(F, ps) {
       Popup.ctx(scene3(k ? F.t : state.s));
     }
   }
-  stance(F.from + (F.to - F.from) * m, h, F.hold && m < 0.08 ? 0 : h);
+  stance(F.from + (F.to - F.from) * g, rise, F.hold && g < 0.08 ? 0 : rise);
   state.G.el.querySelector('.cs.r').style.opacity = (h * cl(1.5 - P * 1.5, 0, 1) * 0.8).toFixed(3);
   state.G.el.querySelector('.cs.l').style.opacity =
     state.G.one || !real(left(F.f ? state.s : F.t)) ? 0 : (h * cl(P * 1.5 - 0.5, 0, 1) * 0.9).toFixed(3);

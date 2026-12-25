@@ -9,13 +9,13 @@
 | [anim/play-parts.js](../../src/sections/album/anim/play-parts.js) | 97 | Анимация страниц по видам: раскрой, детали, остальные | `playSheet`, `playParts`, `playRest` |
 | [anim/play.js](../../src/sections/album/anim/play.js) | 99 | Анимация страницы при первом показе | `halt`, `alive` |
 | [book/base.js](../../src/sections/album/book/base.js) | 36 | Книга: цвета разделов, номера страниц и разворотов | `st`, `cl`, `ez`, `CLR`, `seen`, `slots`, `leaves`, `small`, `single`, `right`, `left`, `last`, `real`, `at`, `here`, `shift`, `press` |
-| [book/drag.js](../../src/sections/album/book/drag.js) | 43 | Движение указателя над книгой: угол страницы, поворот модели | `liftCorner`, `turnModel` |
-| [book/flip.js](../../src/sections/album/book/flip.js) | 98 | Перелистывание | `begin`, `pose`, `end`, `finish` |
-| [book/fly.js](../../src/sections/album/book/fly.js) | 83 | Перелистывание: движение до конца или обратно, переход к развороту | `fly`, `go`, `to`, `turn` |
-| [book/layout.js](../../src/sections/album/book/layout.js) | 100 | Размер книги, неподвижные страницы, закладки | `layout`, `place` |
+| [book/drag.js](../../src/sections/album/book/drag.js) | 44 | Движение указателя над книгой: угол страницы, поворот модели | `liftCorner`, `turnModel` |
+| [book/flip.js](../../src/sections/album/book/flip.js) | 100 | Перелистывание | `begin`, `pose`, `end`, `finish` |
+| [book/fly.js](../../src/sections/album/book/fly.js) | 85 | Перелистывание: движение до конца или обратно, переход к развороту | `fly`, `go`, `to`, `turn` |
+| [book/layout.js](../../src/sections/album/book/layout.js) | 101 | Размер книги, неподвижные страницы, закладки | `layout`, `place` |
 | [book/leaf.js](../../src/sections/album/book/leaf.js) | 92 | Перелистываемый лист и его изгиб | `leaf`, `bend` |
-| [book/peek.js](../../src/sections/album/book/peek.js) | 69 | Приподнятый угол страницы | `lift`, `unpeek`, `initBookPeek` |
-| [book/pointer.js](../../src/sections/album/book/pointer.js) | 145 | Перелистывание мышью и пальцем | `dr`, `spot`, `initBookPointer` |
+| [book/peek.js](../../src/sections/album/book/peek.js) | 132 | Приподнятый угол страницы | `lift`, `settle`, `unpeek`, `takePeek`, `initBookPeek` |
+| [book/pointer.js](../../src/sections/album/book/pointer.js) | 146 | Перелистывание мышью и пальцем | `dr`, `spot`, `initBookPointer` |
 | [book/render.js](../../src/sections/album/book/render.js) | 81 | Вывод разворота и подготовка соседних | `drop`, `lower`, `render`, `ahead` |
 | [book/slots.js](../../src/sections/album/book/slots.js) | 29 | Копии страниц для разворотов | `paper`, `slot`, `put` |
 | [book/use.js](../../src/sections/album/book/use.js) | 10 | Выбор готового документа | `use` |
@@ -42,7 +42,7 @@
 | [tools/keys.js](../../src/sections/album/tools/keys.js) | 89 | Клавиши, полный экран, выбор документа | `pickDoc`, `initKeys` |
 | [tools/lens.js](../../src/sections/album/tools/lens.js) | 56 | Лупа | `lensOn`, `glass`, `lensFill`, `lensMove`, `lens` |
 | [tools/notes.js](../../src/sections/album/tools/notes.js) | 86 | Подсказки и подсветка деталей | `partAt`, `light`, `note`, `hover` |
-| [tools/ribbon.js](../../src/sections/album/tools/ribbon.js) | 86 | Лента-закладка и кнопки инструментов | `rib`, `ribbon`, `say`, `initRibbon` |
+| [tools/ribbon.js](../../src/sections/album/tools/ribbon.js) | 88 | Лента-закладка и кнопки инструментов | `rib`, `ribbon`, `say`, `initRibbon` |
 | [tools/stamps.js](../../src/sections/album/tools/stamps.js) | 79 | Штампы "Распилено", "Просверлено", "Собрано" | `stamps`, `stamp`, `initStamps` |
 | [wall/fill.js](../../src/sections/album/wall/fill.js) | 63 | Содержание: миниатюры страниц | `wall`, `grid`, `TXT`, `mini`, `fillWall` |
 | [wall/open.js](../../src/sections/album/wall/open.js) | 120 | Содержание: открыть и закрыть | `openWall`, `shutWall` |

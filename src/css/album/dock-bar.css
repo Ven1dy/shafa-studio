@@ -59,7 +59,7 @@
 }
 #aPeek {
   position: absolute;
-  bottom: 88px;
+  bottom: calc(var(--foot) - 8px);
   translate: -50% 0;
   z-index: 4;
   padding: 8px;

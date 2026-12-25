@@ -4,6 +4,7 @@ import { $ } from '../../../base/lib/dom.js';
 import { esc } from '../../../base/lib/format.js';
 import { chapKey } from '../marks.js';
 import { go } from '../links/route.js';
+import { initFilmControl } from './film-control.js';
 import { Store } from '../../../base/store/index.js';
 
 const rate = () =>
@@ -84,31 +85,7 @@ export function initFilm() {
           $('fFull').hidden = true;
         });
   };
-  addEventListener('keydown', e => {
-    if (
-      $('p-film').hidden ||
-      document.querySelector('dialog[open]') ||
-      e.ctrlKey ||
-      e.metaKey ||
-      e.altKey ||
-      /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(e.target.tagName)
-    )
-      return;
-    if (e.code === 'Space') Film.play(!Film.playing);
-    else if (e.code === 'ArrowRight') Film.step(1);
-    else if (e.code === 'ArrowLeft') Film.step(-1);
-    else if (e.code === 'KeyF') $('fFull').click();
-    else return;
-    e.preventDefault();
-  });
-  $('fPlay').onclick = () => Film.play(!Film.playing);
-  $('fPrev').onclick = () => Film.step(-1);
-  $('fNext').onclick = () => Film.step(1);
-  $('fBar').oninput = e => {
-    Film.play(false);
-    const [a, z] = Film.range;
-    Film.seek(a + (e.target.value / 1000) * (z - a));
-  };
+  initFilmControl();
   $('fsteps').onclick = e => {
     const y = e.target.closest('[data-k]');
     if (y) {

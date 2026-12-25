@@ -8,7 +8,7 @@
 | [config.js](../../src/three/film/config.js) | 11 | Цвета крепежа в анимации | `HEX` |
 | [flat/flat-drill.js](../../src/three/film/flat/flat-drill.js) | 77 | Плоская анимация сверления | `drillFrame`, `drillText` |
 | [flat/flat.js](../../src/three/film/flat/flat.js) | 85 | Плоская анимация распила | `svg`, `cap`, `cutFrame`, `cutText` |
-| [index.js](../../src/three/film/index.js) | 100 | Анимация: раскрой, сверление, сборка, фильм | `Film` |
+| [index.js](../../src/three/film/index.js) | 107 | Анимация: раскрой, сверление, сборка, фильм | `Film` |
 | [load.js](../../src/three/film/load.js) | 125 | Детали и крепеж анимации из расчета | `load` |
 | [play.js](../../src/three/film/play.js) | 45 | Пуск, пауза, перемотка | `play`, `seek` |
 | [player.js](../../src/three/film/player.js) | 82 | Вывод кадра и подписей | `render` |
