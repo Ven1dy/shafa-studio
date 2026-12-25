@@ -59,7 +59,7 @@ export function hover(e) {
     st.classList.add('grab');
   } else {
     st.classList.remove('grab');
-    const h = e.target.closest && e.target.closest('[data-h]');
+    const h = e.target.closest && e.target.closest('.sl [data-h]');
     if (h) {
       const v = state.D.b.variants[h.closest('[data-v]').dataset.v],
         q = v.holes[h.dataset.h],

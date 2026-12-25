@@ -2,13 +2,12 @@
 import { WC } from '../../../core/calc/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { SH } from '../base.js';
-import { price } from '../tabs/buy.js';
 import { say, save } from './save.js';
 import { table, lib } from './table.js';
 import { where, xy } from '../tabs/holes.js';
 import { DEC, ASK } from '../tabs/spec-data.js';
 import { state } from '../state.js';
-import { Store } from '../../../base/store/index.js';
+import { buySheets } from './excel-buy.js';
 
 export function book() {
   const wb = XLSX.utils.book_new(),
@@ -81,31 +80,7 @@ export function book() {
     ],
     [58, 14, 18, 10, 16, 10],
   );
-  ad(
-    'Смета',
-    [
-      ['Раздел', 'Позиция', 'Кол-во', 'Ед.', 'Цена, грн', 'Сумма, грн', 'Куплено'],
-      ...state.BUY.map((x, i) => [
-        x.g,
-        x.n,
-        x.q,
-        x.u,
-        price(x) || '',
-        { t: 'n', f: `C${i + 2}*E${i + 2}`, v: x.q * price(x) },
-        Store.has('buy-' + x.id) ? 'да' : '',
-      ]),
-      [
-        '',
-        'Итого',
-        '',
-        '',
-        '',
-        { t: 'n', f: `SUM(F2:F${state.BUY.length + 1})`, v: state.BUY.reduce((a, x) => a + x.q * price(x), 0) },
-        '',
-      ],
-    ],
-    [30, 62, 9, 8, 12, 14, 10],
-  );
+  buySheets(ad);
   ad('Фурнитура', [['Позиция', 'Нужно', 'Зачем'], ...state.HARD], [70, 28, 56]);
   ad('Проверить', [['Вопрос', 'Пояснение'], ...DEC(), ...ASK()], [40, 140]);
   return wb;

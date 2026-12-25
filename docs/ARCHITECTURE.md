@@ -94,7 +94,8 @@ src/css/main.css -> esbuild -> dist/app.css
 | Страница альбома | `album/pages/`, порядок страниц - `album/pages/make.js` |
 | Перелистывание, лупа, пометки, штампы | `album/book/`, `album/tools/lens.js`, `album/ink/`, `album/tools/stamps.js` |
 | Фурнитура, решения, вопросы | `portal/tabs/spec-data.js` |
-| Цены и список закупки | `portal/tabs/buy.js` |
+| Цены поставщика и прайс для справки | `portal/tabs/prices.js` |
+| Список закупки и количество | `portal/tabs/buy-list.js`, вывод - `portal/tabs/buy.js` |
 | Новый раздел страницы | `TABS` в `portal/base.js`, `<main id="p-...">` в `index.html`, модуль в `portal/tabs/` |
 | Формат ссылок и QR-код | `link/address.js`, `link/qr.js` |
 | Файлы для станка, GLB, USDZ, Excel | `out/`, `portal/export/` |

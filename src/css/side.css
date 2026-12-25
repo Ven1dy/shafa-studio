@@ -1,11 +1,51 @@
-/* Кнопка на краю боковой панели */
+/* Боковая панель лежит поверх проекта: открытие и скрытие не меняют размер рабочей области. Кнопка на краю панели */
 .app {
+  --side: 372px;
   position: relative;
+}
+@media (min-width: 761px) {
+  .app {
+    overflow: hidden;
+  }
+  .side {
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 0 auto;
+    width: var(--side);
+    background: var(--bg);
+    box-shadow: 0 0 28px #0003;
+    transition:
+      translate 0.28s cubic-bezier(0.2, 0.8, 0.3, 1),
+      visibility 0.28s;
+  }
+  .app.wide > .side {
+    translate: 100% 0;
+    visibility: hidden;
+    box-shadow: none;
+  }
+  #tools {
+    right: calc(var(--side) + 28px);
+    transition: right 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .app.wide #tools {
+    right: 50px;
+  }
+  /* место под панель постоянное: иначе кнопки переносятся и меняют высоту сцены */
+  .app > .pad {
+    padding-right: 64px;
+  }
+  .app > .pad > .head {
+    margin-right: calc(var(--side) - 40px);
+  }
+  .app:not(.solo) .dock {
+    padding-right: calc(var(--side) + 24px);
+  }
 }
 .fold {
   position: absolute;
   z-index: 4;
-  right: 372px;
+  right: var(--side);
+  transition: right 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
   top: 50%;
   translate: 50% -50%;
   width: 24px;

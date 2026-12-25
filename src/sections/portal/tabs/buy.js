@@ -1,77 +1,39 @@
 /* Раздел "Закупка" */
-import { WC } from '../../../core/calc/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { esc, pl } from '../../../base/lib/format.js';
 import { xls } from '../export/excel.js';
 import { state } from '../state.js';
+import { buyList } from './buy-list.js';
+import { MORE, SEEN } from './prices.js';
 import { Store } from '../../../base/store/index.js';
 
-const V159968 = 'https://viyar.ua/ua/catalog/dsp_lam_kronospan_k537_rw_dub_barokko_ristretto_2800x2070kh18mm/';
-
-export function buyList() {
-  // сколько купить: число после слова "купить", иначе первое число
-  const unit = t => (/компл/.test(t) ? 'компл.' : /упаков/.test(t) ? 'упак.' : /туб/.test(t) ? 'туб.' : 'шт.'),
-    qty = t => +(/купить (\d+)/.exec(t) || /(\d+) упаков/.exec(t) || /^(\d+)/.exec(t) || [0, 1])[1],
-    c = state.T.cuts,
-    sum = f => c.reduce((a, x) => a + f(x), 0),
-    r0 = v => Math.ceil(v);
-  return [
-    ...c.map(x => ({
-      id: 'mat-' + x.k,
-      g: 'Плиты',
-      n: WC.MAT[x.k].name,
-      w: `${WC.MAT[x.k].L} x ${WC.MAT[x.k].W} мм, ${WC.MAT[x.k].use}`,
-      q: x.sheets,
-      u: 'лист',
-      p: x.k === 'D' ? 4295.28 : 0,
-      src: x.k === 'D' ? V159968 : '',
-    })),
-    ...state.T.edges.map(e => ({ id: 'edge-' + e.k, g: 'Кромка', n: e.name, w: 'с запасом 10 %', q: e.buy, u: 'м' })),
-    ...state.HARD.map((h, i) => ({
-      id: 'hw-' + (i + 1),
-      g: 'Фурнитура и крепеж',
-      n: h[0],
-      w: h[2],
-      q: qty(h[1]),
-      u: unit(h[1]),
-    })),
-    {
-      id: 'job-cut',
-      g: 'Работы, если заказываете в цехе',
-      n: 'Распил',
-      w: 'длина всех резов',
-      q: r0(sum(x => x.len)),
-      u: 'м',
-    },
-    {
-      id: 'job-edge',
-      g: 'Работы, если заказываете в цехе',
-      n: 'Поклейка кромки',
-      w: 'по длине кромки на деталях',
-      q: r0(state.T.edges.reduce((a, e) => a + e.m, 0)),
-      u: 'м',
-    },
-    {
-      id: 'job-hole',
-      g: 'Работы, если заказываете в цехе',
-      n: 'Сверление',
-      w: 'все отверстия по картам',
-      q: state.T.drilled,
-      u: 'отв.',
-    },
-  ];
-}
-
 const pend = {};
-export const price = x => (x.id in pend ? pend[x.id] || 0 : Store.num('price-' + x.id, x.p || 0));
+export const price = x => (x.id in pend ? pend[x.id] || 0 : Store.num('price-' + x.id, x.from ? x.from.p : 0));
 const mon = v => Math.round(v).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' грн';
+
+const num = v => String(v).replace('.', ',');
+const shop = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
+const source = f =>
+  f
+    ? `. ${shop(f.url, 'Kronas')}: ${num(f.p)} грн, ${esc(f.as)}${f.also ? `. В поиске есть и ${esc(f.also)}` : ''}`
+    : '';
+
+/* Прайс для справки под сметой */
+function more() {
+  let g = '';
+  $('bMore').innerHTML = MORE.map(
+    x =>
+      `${x.group !== g ? `<tr><th colspan="2">${esc((g = x.group))}</th></tr>` : ''}<tr><td>${shop(x.url, esc(x.name))}${x.note ? `<small>${esc(x.note)}</small>` : ''}</td><td class="r">${num(x.p)} грн / ${x.unit}</td></tr>`,
+  ).join('');
+  $('bSeen').textContent = SEEN;
+}
 
 export function buy() {
   let g = '';
   state.BUY = buyList();
   $('blist').innerHTML = state.BUY.map(
     x =>
-      `${x.g !== g ? `<h3>${(g = x.g)}</h3>` : ''}<div class="by" data-id="${x.id}">${/^job/.test(x.id) ? '<span></span>' : `<button class="ck" data-b="${x.id}" aria-label="${esc(x.n)}: куплено"></button>`}<div class="bn"><span>${esc(x.n)}</span><small>${esc(x.w)}${x.src ? `. Цена <a href="${x.src}" target="_blank" rel="noopener">Viyar</a> на 25.12.2026, замените своей` : ''}</small></div><b class="bq">${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : x.q + ' ' + x.u}</b><label>Цена за ${{ шт: 'штуку', компл: 'комплект', упак: 'упаковку', туб: 'тубу', м: 'метр', отв: 'отверстие', лист: 'лист' }[x.u.replace('.', '')]}<input data-pr="${x.id}" inputmode="decimal" autocomplete="off" placeholder="0"></label><span class="bs"></span></div>`,
+      `${x.g !== g ? `<h3>${(g = x.g)}</h3>` : ''}<div class="by" data-id="${x.id}">${/^job/.test(x.id) ? '<span></span>' : `<button class="ck" data-b="${x.id}" aria-label="${esc(x.n)}: куплено"></button>`}<div class="bn"><span>${esc(x.n)}</span><small>${esc(x.w)}${source(x.from)}</small></div><b class="bq">${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : x.q + ' ' + x.u}</b><label>Цена за ${{ шт: 'штуку', компл: 'комплект', упак: 'упаковку', туб: 'тубу', м: 'метр', отв: 'отверстие', лист: 'лист' }[x.u.replace('.', '')]}<input data-pr="${x.id}" inputmode="decimal" autocomplete="off" placeholder="0"></label><span class="bs"></span></div>`,
   ).join('');
   money(true);
 }
@@ -92,13 +54,16 @@ export function money(all) {
       G[x.g] = (G[x.g] || 0) + p * x.q;
     } else no++;
     if (on) got++;
-    if (all || document.activeElement !== i) i.value = p ? String(p).replace('.', ',') : '';
+    if (all || document.activeElement !== i) i.value = p ? num(p) : '';
     r.querySelector('.bs').textContent = p ? mon(p * x.q) : '';
     if (c) c.setAttribute('aria-pressed', on);
     r.classList.toggle('got', on);
   }
   $('bnums').innerHTML =
-    `<div><b>${mon(sum)}</b>${no ? `пока без ${pl(no, 'позиции', 'позиций', 'позиций')}` : 'всего'}</div><div><b>${got}</b>из ${state.BUY.filter(x => !/^job/.test(x.id)).length} куплено</div>`;
+    `<div><b>${mon(sum)}</b>${no ? `пока без ${pl(no, 'позиции', 'позиций', 'позиций')}` : 'всего'}</div><div><b>${got}</b>из ${state.BUY.filter(x => !/^job/.test(x.id)).length} куплено</div>` +
+    Object.keys(G)
+      .map(g => `<div><b>${mon(G[g])}</b>${g.split(',')[0].toLowerCase()}</div>`)
+      .join('');
 }
 
 let prT = {};
@@ -108,6 +73,7 @@ const say2 = t => {
 };
 
 export function initBuy() {
+  more();
   $('blist').addEventListener('input', e => {
     const id = e.target.dataset.pr;
     if (!id) return;
