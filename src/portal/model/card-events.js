@@ -1,0 +1,80 @@
+/* Кнопки карточки детали и загрузка фото */
+import { $ } from '../../lib/dom.js';
+import { SH } from '../base.js';
+import { drawSheet } from '../cut.js';
+import { drawParts, drawPart } from '../holes.js';
+import { share } from '../link.js';
+import { card } from './card.js';
+import { groups2 } from './groups.js';
+import { say3 } from './tools.js';
+import { trio, wear, SETS, setOn, tn } from './tryon.js';
+import { go } from '../route.js';
+import { state } from '../state.js';
+import { Scene } from '../../scene/index.js';
+
+export function initModelCardEvents() {
+  $('card').onclick = e => {
+    const x = e.target.closest('button');
+    if (!x) return;
+    const d = x.dataset;
+    if (d.try) {
+      state.tryK = state.tryK === d.try ? '' : d.try;
+      trio();
+      const f = $('card').querySelector(`[data-try="${d.try}"]`);
+      if (f) f.focus();
+    } else if (d.c) wear({ color: d.c, name: d.nm });
+    else if (d.oak) {
+      const i = new Image();
+      i.onload = () => wear({ img: i, name: 'дуб K537', oak: 1 });
+      i.src = TEX.D;
+    } else if (d.back) {
+      Scene.wear(d.back === 'all' ? { F: null, B: null, D: null } : { [state.tryK]: null });
+      trio();
+    } else if (d.set) {
+      const q = SETS[d.set],
+        n = q[0].toLowerCase();
+      Scene.wear(setOn(+d.set) ? { F: null, B: null, D: null } : { F: tn(q[1], n), B: tn(q[2], n), D: tn(q[3], n) });
+      trio();
+    } else if (d.cmp) {
+      Scene.tool('cmp');
+      trio();
+      say3(Scene.is('cmp') ? 'Слева исходные декоры, справа примерка. Границу можно двигать.' : '');
+    } else if (d.a === 'z') Scene.focus();
+    else if (d.a === 'q') share();
+    else if (d.a === 'i') {
+      Scene.hide();
+      card(null);
+      groups2();
+    } else if (d.a === 'x') {
+      Scene.clear();
+      card(null);
+      groups2();
+    } else if (d.a === 'h') {
+      state.curV = +d.v;
+      drawParts();
+      drawPart();
+      go('holes');
+    } else if (d.a === 's') {
+      state.curS = SH().findIndex(q => q.s.put.some(p => p.n === state.sel));
+      state.hot = state.sel;
+      drawSheet();
+      go('cut');
+    }
+  };
+  $('card').addEventListener('input', e => {
+    if (e.target.id === 'tC') Scene.paint(state.tryK, { color: e.target.value, name: 'свой цвет' });
+  });
+  $('card').addEventListener('change', e => {
+    if (e.target.id === 'tC') trio();
+    if (e.target.id === 'tF' && e.target.files[0]) {
+      const r = new FileReader();
+      r.onload = () => {
+        const i = new Image();
+        i.onload = () => wear({ img: i, name: 'ваше фото' });
+        i.onerror = () => say3('Этот файл не открывается как картинка.');
+        i.src = r.result;
+      };
+      r.readAsDataURL(e.target.files[0]);
+    }
+  });
+}

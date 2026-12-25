@@ -1,0 +1,115 @@
+/* Телефон: страница, шапка, рабочая область */
+@media (max-width: 760px) {
+  html,
+  body {
+    height: auto;
+  }
+  body {
+    display: block;
+    overflow: auto;
+    overflow-x: clip;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 0 16px;
+  }
+  header h1 {
+    padding: 10px 0 0;
+    width: 100%;
+  }
+  nav {
+    width: 100%;
+  }
+  .app {
+    display: block;
+  }
+  .work {
+    overflow: visible;
+  }
+  .side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+    padding: 18px 16px 40px;
+  }
+  .pad {
+    padding: 18px 16px 28px;
+  }
+  .page {
+    overflow: visible;
+  }
+  #stage,
+  #fstage {
+    height: 58vh;
+    flex: none;
+  }
+  .dock {
+    padding: 12px 16px;
+  }
+  #draw,
+  #sheet {
+    overflow-x: auto;
+  }
+  #draw svg,
+  #sheet svg {
+    min-width: 680px;
+  }
+  #plist {
+    max-height: none;
+  }
+  #book {
+    padding: 12px;
+    overflow-x: auto;
+  }
+  .abar {
+    padding: 10px 16px;
+  }
+  #bnums {
+    grid-template-columns: auto auto;
+  }
+  #bnums b {
+    font-size: 30px;
+    white-space: nowrap;
+  }
+  #stage {
+    container-type: normal;
+  }
+  #tools {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    border-radius: 0;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 4px 10px;
+  }
+  #cutbar {
+    right: 14px;
+    bottom: 62px;
+  }
+  #legend {
+    top: 66px;
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  #aDoc {
+    order: -1;
+  }
+  #toFilm,
+  #lTags {
+    bottom: 62px;
+  }
+  #ar {
+    padding: 20px;
+  }
+  #ar dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  #ar dd {
+    margin-bottom: 8px;
+  }
+}

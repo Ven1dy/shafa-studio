@@ -1,0 +1,98 @@
+/* Телефон: полки, фильм, закупка, таблицы */
+@media (max-width: 760px) {
+  #shbar {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 8px 10px;
+    gap: 4px 12px;
+    font-size: 14px;
+  }
+  #shbar button {
+    min-height: 40px;
+    padding: 0 10px;
+  }
+  #edT {
+    flex: 1 1 100%;
+  }
+  #shSide {
+    order: -1;
+  }
+  #edT {
+    order: -2;
+  }
+  #shbar > .row {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #shbar label {
+    flex: 1;
+  }
+  #stage.edit {
+    height: 72vh;
+  }
+  .grip {
+    min-height: 24px;
+    font-size: 13px;
+    padding: 0 8px 0 3px;
+  }
+  .gap b {
+    font-size: 12px;
+    line-height: 17px;
+    padding: 0 4px;
+  }
+  .gap .plus {
+    left: 24px;
+    width: 26px;
+    min-height: 26px;
+  }
+  #fbig {
+    padding: 48px 16px 16px;
+    gap: 12px;
+  }
+  #fbig output {
+    display: none;
+  }
+  .by {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+  .by label {
+    grid-column: 2;
+  }
+  .by .bs {
+    align-self: end;
+    padding-bottom: 8px;
+  }
+  .stack thead {
+    display: none;
+  }
+  .stack tr {
+    display: grid;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack td {
+    display: flow-root;
+    border: 0;
+    padding: 3px 0;
+    padding-inline-start: 9em;
+  }
+  .stack td::before {
+    content: attr(data-l);
+    float: inline-start;
+    width: 8.5em;
+    margin-inline-start: -9em;
+    color: var(--mut);
+  }
+  .stack td:empty {
+    display: none;
+  }
+  #thole td,
+  #tedge td,
+  #ptab td {
+    font-size: 14px;
+    padding-right: 8px;
+  }
+}

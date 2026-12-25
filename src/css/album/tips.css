@@ -1,0 +1,72 @@
+/* Подсказки и сообщения альбома */
+#aTip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  max-width: 290px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #232427f7;
+  color: #f4efe7;
+  border: 1px solid #ffffff2b;
+  box-shadow: 0 10px 34px #000b;
+  font-size: 14px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+#aTip b {
+  display: block;
+  font-size: 15px;
+}
+#aTip i {
+  font-style: normal;
+  color: #ffb765;
+}
+#aTip .dot {
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  box-shadow: 0 0 0 2px #fff;
+}
+#aBack,
+#aMsg {
+  position: absolute;
+  left: 50%;
+  bottom: 90px;
+  translate: -50% 0;
+  z-index: 4;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 24px;
+  min-height: 46px;
+  background: #ffb765;
+  color: #221a12;
+  font-weight: 500;
+  box-shadow: 0 10px 34px #000a;
+  animation: msg 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+#aMsg {
+  display: grid;
+  place-items: center;
+  background: #232427;
+  color: #fff;
+  border: 1px solid #ffffff2b;
+  pointer-events: none;
+  bottom: 144px;
+}
+:is(#aBack, #aMsg, #aTip, #aLens)[hidden] {
+  display: none;
+}
+#aBack:hover {
+  background: #ffd09b;
+}
+@keyframes msg {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+#wall:not([hidden]) ~ :is(#aTools, #aPen) {
+  display: none;
+}

@@ -1,0 +1,132 @@
+/* Ссылки и штампы на страницах */
+.pg h4:has(.mkb, em) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+}
+.pg h4 > span {
+  flex: 1;
+}
+.pg h4 em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.pg h4 a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 6px 3px;
+  cursor: pointer;
+}
+.pb,
+.pg .bk:has(.seal),
+.pg .steps > div {
+  position: relative;
+}
+.mkb {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 3px 9px 3px 7px;
+  border-radius: 5px;
+  background: #fff;
+  color: #222325;
+  cursor: pointer;
+}
+.mkb::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border: 2px solid #707070;
+  border-radius: 3px;
+}
+.mkb::after {
+  content: 'Отметить';
+}
+.mkb.done {
+  background: #dff0e4;
+  color: #0d5a3f;
+}
+.mkb.done::before {
+  border-color: #0d6f5f;
+  background: #0d6f5f linear-gradient(135deg, #fff0 45%, #fff 45% 60%, #fff0 60%);
+}
+.mkb.done::after {
+  content: 'Отмечено';
+}
+.mkb:hover {
+  box-shadow: 0 0 0 3px #ffb765;
+}
+.mkb:focus-visible {
+  outline: 3px solid #b8142a;
+  outline-offset: 2px;
+}
+.steps .mkb {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  box-shadow: 0 1px 6px #0006;
+}
+.seal {
+  position: absolute;
+  right: 26px;
+  bottom: 14px;
+  display: none;
+  transform: rotate(-11deg);
+  pointer-events: none;
+  color: #b8142a;
+  border: 5px solid;
+  border-radius: 12px;
+  padding: 3px;
+  opacity: 0.86;
+  mix-blend-mode: multiply;
+  font-style: normal;
+  -webkit-mask: repeating-radial-gradient(circle at 30% 140%, #000 0 5px, #000c 6px 7px);
+  mask: repeating-radial-gradient(circle at 30% 140%, #000 0 5px, #000c 6px 7px);
+}
+.seal.done {
+  display: block;
+}
+.pg .seal b {
+  display: block;
+  border: 2px solid;
+  border-radius: 7px;
+  padding: 3px 16px;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.steps .seal {
+  right: auto;
+  left: 16px;
+  bottom: auto;
+  top: 118px;
+  color: #fff;
+  background: #b8142ad9;
+  mix-blend-mode: normal;
+}
+.sl :is(tr, g)[data-n] {
+  cursor: pointer;
+}
+.pg tr.lit td {
+  background: #ffdcae;
+}
+.pg g.lit > rect {
+  stroke: #ff7a1a;
+  stroke-width: 16;
+  filter: brightness(1.12);
+}
+.sl [data-h]:hover {
+  filter: brightness(1.4) drop-shadow(0 0 4px #ff7a1a);
+}

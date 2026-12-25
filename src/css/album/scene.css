@@ -1,0 +1,91 @@
+/* Книга в объеме */
+#p-album {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  background: #151617;
+  color: #f4efe7;
+  color-scheme: dark;
+  --line: #ffffff26;
+  --red: #ffb765;
+  overflow: hidden;
+}
+#p-album > .work {
+  position: relative;
+  overflow: hidden;
+}
+#book {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  padding: 28px 0 96px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 50% 44%, #4a4c50, #2b2c2f 45%, #151617 82%);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+#book:focus-visible {
+  outline-offset: -4px;
+}
+#book.zoom {
+  overflow: auto;
+  touch-action: auto;
+  cursor: grab;
+  padding: 30px 60px 110px;
+  place-items: start center;
+}
+#book.zoom:active {
+  cursor: grabbing;
+}
+#book .load {
+  margin: auto;
+  font-size: 18px;
+  animation: busy 0.9s infinite alternate;
+}
+.motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.motes i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffd9a8;
+  opacity: 0;
+  animation: mote 16s linear infinite;
+}
+@keyframes mote {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(70px, -240px);
+  }
+}
+#book.dawn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0b0c0c;
+  pointer-events: none;
+  animation: dawn 1.6s ease-out both;
+}
+@keyframes dawn {
+  to {
+    opacity: 0;
+  }
+}

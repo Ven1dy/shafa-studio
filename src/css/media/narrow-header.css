@@ -1,0 +1,37 @@
+/* Экраны до 1180 и 960 пикселей: шапка и колонки */
+@media (max-width: 1180px) and (min-width: 761px) {
+  header {
+    gap: 0 10px;
+    padding: 0 14px;
+    flex-wrap: nowrap;
+  }
+  header h1 {
+    white-space: nowrap;
+    flex: none;
+  }
+  nav {
+    gap: 0;
+  }
+  nav a {
+    padding: 9px 11px;
+  }
+  #bFind,
+  #bLink {
+    padding: 0 10px;
+    flex: none;
+  }
+  #bLink {
+    margin-right: -4px;
+  }
+  #bLink span {
+    display: none;
+  }
+  #bFind span {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}

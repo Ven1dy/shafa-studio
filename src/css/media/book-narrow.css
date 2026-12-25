@@ -1,0 +1,35 @@
+/* Книга и панели на экранах от 761 и до 960 пикселей */
+@media (min-width: 761px) {
+  .app.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app.wide > .side {
+    display: none;
+  }
+  .app.wide > .fold,
+  .app:not(.wide) > .ribn {
+    display: none;
+  }
+  .app.wide .pad {
+    padding-right: 74px;
+  }
+  .app.wide #tools {
+    right: 60px;
+  }
+}
+@media (max-width: 960px) {
+  .fold {
+    right: 320px;
+  }
+  .acc,
+  .acc .side {
+    width: 320px;
+  }
+  #aDock {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #aBar {
+    order: 9;
+  }
+}

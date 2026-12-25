@@ -1,0 +1,102 @@
+/* Телефон: карточка детали, режим цеха, поиск */
+@media (max-width: 760px) {
+  #pc {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    padding: 14px 16px 20px;
+  }
+  #pcN {
+    font-size: 32px;
+    min-width: 56px;
+  }
+  #pcT {
+    font-size: 19px;
+  }
+  #guest {
+    padding: 8px 14px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #guest .row {
+    flex: 1;
+    flex-wrap: nowrap;
+  }
+  #guest button {
+    flex: 1;
+    padding: 0 8px;
+  }
+  #lk {
+    padding: 20px;
+  }
+  #shop[open] {
+    grid-template: auto minmax(150px, 34dvh) minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .shh {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .shh h2 {
+    flex: 1 1 100%;
+    font-size: 18px;
+  }
+  #shSvg {
+    padding: 10px;
+  }
+  .shs {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  #shW {
+    font-size: 22px;
+  }
+  #shB {
+    font-size: 76px;
+  }
+  .shb {
+    position: sticky;
+    bottom: 0;
+    background: #1b1c1d;
+    padding-top: 6px;
+  }
+  #bFind,
+  #bLink {
+    position: absolute;
+    right: 12px;
+    top: 4px;
+    border: 0;
+    min-height: 44px;
+  }
+  #bLink {
+    right: 58px;
+    margin: 0;
+  }
+  #bLink span {
+    display: none;
+  }
+  #bFind span {
+    display: none;
+  }
+  #walkbar {
+    bottom: 62px;
+  }
+  #walkbar .seg span {
+    display: none;
+  }
+  #stick {
+    bottom: 126px;
+    right: 16px;
+  }
+  #cmp {
+    bottom: 48px;
+  }
+  #say3 {
+    bottom: auto;
+    top: 68px;
+  }
+}

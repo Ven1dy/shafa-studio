@@ -1,0 +1,66 @@
+/* Примерка декоров */
+.trio > button {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.3;
+  border: 0;
+  padding: 4px;
+  margin: -4px;
+  text-align: left;
+  white-space: normal;
+  border-radius: 10px;
+}
+.trio > button:hover,
+.trio > button[aria-expanded='true'] {
+  background: var(--soft);
+}
+.try {
+  padding: 2px 0 8px;
+  display: grid;
+  gap: 10px;
+}
+.pal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pal button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid #0003;
+  background-size: cover;
+}
+.pal button[aria-pressed='true'] {
+  outline: 3px solid var(--on);
+  outline-offset: 2px;
+}
+.pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pick:hover {
+  border-color: var(--mut);
+}
+.pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.pick:focus-within {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}

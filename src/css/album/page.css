@@ -1,0 +1,96 @@
+/* Страница альбома */
+.pg {
+  color-scheme: light;
+  --ink: #222325;
+  --mut: #62605d;
+  --bg: #fff;
+  --line: #cfccc6;
+  --wall: #eceae6;
+  --red: #b8142a;
+  width: 794px;
+  height: 1123px;
+  background: #fff;
+  color: #222325;
+  position: relative;
+  padding: 92px 48px 56px;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+.pg > .ph {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 38px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #222325;
+  padding-bottom: 10px;
+}
+.pg > .ph::before {
+  content: '';
+  width: 34px;
+  height: 20px;
+  background: linear-gradient(90deg, #ecddc8 0 33%, #707070 33% 66%, #4a3126 66%);
+  flex: none;
+}
+.pg > .pf {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.pg.odd > .pf {
+  flex-direction: row-reverse;
+}
+.pg > .tab {
+  position: absolute;
+  top: 150px;
+  width: 20px;
+  height: 120px;
+  background: #4a3126;
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  left: 0;
+  rotate: 180deg;
+}
+.pg.odd > .tab {
+  left: auto;
+  right: 0;
+  rotate: none;
+}
+.pg p {
+  margin: 0 0 8px;
+  max-width: none;
+}
+.pg table {
+  font-size: 12px;
+}
+.pg th {
+  font-size: 12px;
+  background: #e6e4e0;
+  color: #222325;
+  padding: 4px 6px;
+}
+.pg td {
+  padding: 4px 6px;
+}
+.pg h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #707070;
+  color: #fff;
+  padding: 5px 8px;
+}

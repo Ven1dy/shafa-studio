@@ -1,0 +1,77 @@
+/* Поиск и ссылка */
+#bFind,
+#bLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-color: #ffffff2e;
+  min-height: 40px;
+  color: #d6d2cb;
+}
+#bLink {
+  margin-left: auto;
+  margin-right: -14px;
+}
+#bLink svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+#bFind svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+header nav {
+  margin-left: auto;
+}
+#find {
+  width: min(640px, calc(100vw - 32px));
+  max-width: none;
+  padding: 12px;
+  margin-top: 9vh;
+}
+#find[open] {
+  display: flex;
+  flex-direction: column;
+}
+#fq {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  font-size: 18px;
+  border: 1px solid var(--mut);
+  border-radius: 9px;
+  background: var(--bg);
+}
+#fl {
+  max-height: min(56vh, 520px);
+  overflow: auto;
+  margin-top: 8px;
+}
+#fl h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mut);
+  padding: 10px 10px 4px;
+}
+#fl b {
+  width: 44px;
+}
+#fl button:has(b:empty) b {
+  display: none;
+}
+#fl button[aria-selected='true'] {
+  background: var(--soft);
+  box-shadow: inset 3px 0 0 var(--on);
+}
+#fl p {
+  padding: 14px 10px 4px;
+  margin: 0;
+}

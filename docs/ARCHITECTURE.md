@@ -1,0 +1,91 @@
+# Устройство проекта
+
+## Файлы страницы
+
+`index.html` загружает `vendor/three.min.js`, `vendor/OrbitControls.js`, `tex.js` (текстуры в base64, глобальное имя
+`TEX`) и `app.js`. SheetJS загружается при первом нажатии "Скачать Excel". Сервер и база данных не нужны.
+
+```
+src/main.js      -> esbuild -> app.js
+src/css/main.css -> esbuild -> app.css
+```
+
+## Поток данных
+
+```
+размеры (portal/sizes.js, адрес страницы, localStorage)
+  -> WM.build   model/   список деталей с координатами
+  -> WC.build   calc/    строки деталировки, отверстия, соединения, исполнения, ошибки
+  -> WC.nest    calc/    листы раскроя с порядком резов
+  -> WC.totals  calc/    отверстия, крепеж, кромка
+  -> portal/calc.js передает результат разделам: Scene.set, Film.set, Album.set
+```
+
+Разделы читают результат и не меняют его. При изменении размера `portal/calc.js` выполняет расчет заново.
+
+## Пакеты
+
+| Уровень | Пакеты | От чего зависят |
+|---|---|---|
+| Основа | `lib`, `store`, `fx`, `photo`, `link` | от `lib` |
+| Расчет | `model`, `calc`, `out` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
+| Вывод | `mats`, `draw` | от расчета и основы |
+| 3D | `scene`, `movie`, `film`, `popup` | от вывода и расчета |
+| Разделы | `album`, `shop`, `side`, `portal` | от всех уровней выше |
+
+Состав каждого пакета - в [index/README.md](index/README.md).
+
+## Запуск
+
+`main.js` вызывает `init...` пакетов в порядке `draw`, `popup`, `album`, `shop`, `side`, `link`, `portal`. Ошибка в
+одном `init` выводится в консоль, остальные выполняются. Сцена
+создается позже: `portal/calc.js` при первом расчете вызывает `Scene.init`, тот вызывает `scene/make.js`. Анимация создает
+3D-сцену при первом показе раздела (`film/make3d.js`), альбом собирает страницы при первом открытии.
+
+`make()` в `scene`, `film` и `movie` вызывает `init` модулей в заданном порядке: рендер, материалы, управление, первый
+расчет. `make()` в `scene` и `film` возвращает `null`, если WebGL недоступен, остальные разделы при этом работают.
+
+## Кадры 3D
+
+`scene/loop.js` запрашивает кадр только при изменении: `draw()` ставит один `requestAnimationFrame`, переходы
+(`stepEffects`, `stepCamera`, `stepDoors`) возвращают `true`, если нужен следующий. Когда изменений нет,
+`scene/quality.js` складывает кадры с разным положением света (`photo/`), любое изменение сбрасывает накопление.
+
+`film/player.js` рисует кадр по времени `state.time`. Одно и то же время всегда дает один и тот же кадр: положение
+деталей вычисляется заново, а не накапливается.
+
+## Где что менять
+
+| Задача | Файл |
+|---|---|
+| Размеры, состав корпуса, материалы | `model/build.js`, `model/body.js`, `model/front.js`, `model/room.js`, `model/materials.js` |
+| Допустимые высоты полок | `calc/shelf.js` |
+| Отверстия и крепеж | `calc/drill*.js`, виды отверстий - `calc/kinds.js` |
+| Раскрой: пропил, обрезка, порядок резов | `calc/constants.js`, `calc/nest.js` |
+| Материалы и свет в 3D, комната, вещи | `mats/` |
+| Инструмент 3D (рулетка, разрез, прогулка) | файл инструмента в `scene/`, включение - `scene/tools.js`, кнопка - `index.html` |
+| Ракурсы и группы деталей | `scene/config.js` |
+| Шаги сборки в анимации и альбоме | `film/steps.js` |
+| Сцены и звук фильма | `movie/timeline.js`, `movie/frame*.js`, `movie/sound*.js` |
+| Чертеж листа или карта отверстий | `draw/sheet.js`, `draw/part.js` |
+| Страница альбома | `album/pages/`, порядок страниц - `album/pages/make.js` |
+| Перелистывание, лупа, пометки, штампы | `album/book/`, `album/lens.js`, `album/ink/`, `album/stamps.js` |
+| Фурнитура, решения, вопросы | `portal/spec-data.js` |
+| Цены и список закупки | `portal/buy.js` |
+| Новый раздел страницы | `TABS` в `portal/base.js`, `<main id="p-...">` в `index.html`, модуль в `portal/` |
+| Формат ссылок и QR-код | `link/address.js`, `link/qr.js` |
+| Файлы для станка, GLB, USDZ, Excel | `out/`, `portal/export/` |
+| Стили | `css/`, порядок - `css/main.css` |
+
+## Прочие файлы
+
+| Файл | Назначение |
+|---|---|
+| `tools/build.mjs` | сборка |
+| `tools/index.mjs` | индекс |
+| `tools/check.mjs` | проверка правил |
+| `tools/source.mjs` | разбор исходников для индекса и проверки |
+| `tests/calc.js` | расчет для ниш 1600, 1650 и 1700 мм, запись `model.json` |
+| `tests/files.js` | GLB, USDZ, DXF, ссылки, QR-код |
+| `sw.js` | копия страницы для работы без интернета |
+| `orig.html`, `model.orig.js` | первая версия модели, с `src/` не связана |

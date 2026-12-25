@@ -1,0 +1,93 @@
+/* Перелистываемые листы */
+.leafs {
+  position: absolute;
+  inset: 0;
+}
+.leaf {
+  position: absolute;
+  top: 0;
+  transform-style: preserve-3d;
+  perspective: 4200px;
+  perspective-origin: 0 50%;
+  pointer-events: none;
+}
+.one .leaf {
+  perspective-origin: 50% 50%;
+}
+.st {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.f,
+.sh {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.f {
+  overflow: hidden;
+  background: #fff;
+}
+.f.b,
+.sh.b {
+  transform: rotateY(180deg);
+}
+.sh {
+  background: linear-gradient(90deg, #000, #0000);
+  opacity: 0;
+  will-change: opacity;
+}
+.sh.r {
+  background: linear-gradient(270deg, #000, #0000);
+}
+.leaf.hard .f {
+  box-shadow: 0 0 0 7px #2c1f19;
+}
+.ghost {
+  background:
+    linear-gradient(#222325 0 0) 48px 72px/698px 1px no-repeat,
+    linear-gradient(#222325 0 0) 96px 47px/170px 9px no-repeat,
+    linear-gradient(#707070 0 0) 48px 92px/698px 30px no-repeat,
+    linear-gradient(#ecddc8 0 0) 48px 130px/410px 330px no-repeat,
+    linear-gradient(#707070 0 0) 466px 130px/280px 190px no-repeat,
+    linear-gradient(#e8e5e0 0 0) 466px 328px/280px 132px no-repeat,
+    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 500px/698px 480px
+      no-repeat,
+    #fff;
+}
+.ghost.g1 {
+  background:
+    linear-gradient(#222325 0 0) 48px 72px/698px 1px no-repeat,
+    linear-gradient(#222325 0 0) 96px 47px/170px 9px no-repeat,
+    linear-gradient(#707070 0 0) 48px 92px/698px 30px no-repeat,
+    linear-gradient(#f1efeb 0 0) 48px 130px/172px 150px no-repeat,
+    linear-gradient(#ecddc8 0 0) 290px 150px/400px 70px no-repeat,
+    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 246px/698px 24px
+      no-repeat,
+    linear-gradient(#707070 0 0) 48px 412px/698px 30px no-repeat,
+    linear-gradient(#f1efeb 0 0) 48px 450px/172px 150px no-repeat,
+    linear-gradient(#8c7a70 0 0) 290px 470px/400px 70px no-repeat,
+    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 566px/698px 24px
+      no-repeat,
+    linear-gradient(#707070 0 0) 48px 732px/698px 30px no-repeat,
+    linear-gradient(#f1efeb 0 0) 48px 770px/172px 150px no-repeat,
+    linear-gradient(#8c7a70 0 0) 290px 790px/400px 70px no-repeat,
+    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 886px/698px 24px
+      no-repeat,
+    #fff;
+}
+.ghost.g2 {
+  background:
+    linear-gradient(#222325 0 0) 48px 72px/698px 1px no-repeat,
+    linear-gradient(#222325 0 0) 96px 47px/170px 9px no-repeat,
+    linear-gradient(#707070 0 0) 48px 92px/698px 30px no-repeat,
+    repeating-linear-gradient(#cfccc6 0 1px, #fff 1px 9px, #b9b5ae 9px 13px, #fff 13px 24px) 48px 130px/698px 816px
+      no-repeat,
+    #fff;
+}

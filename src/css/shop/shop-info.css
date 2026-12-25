@@ -1,0 +1,88 @@
+/* Режим цеха: деталь, размеры, кнопки */
+.shs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 24px;
+  border-left: 1px solid var(--line);
+  overflow: auto;
+}
+.shs p {
+  margin: 0;
+}
+#shN {
+  font-size: 20px;
+  color: #cfc8bd;
+}
+#shW {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+#shB {
+  font-size: clamp(76px, 9.5vw, 136px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffb765;
+  font-variant-numeric: tabular-nums;
+}
+#shB:empty {
+  display: none;
+}
+#shB small {
+  font-size: 0.24em;
+  letter-spacing: 0;
+  margin-left: 0.3em;
+  font-weight: 500;
+}
+#shI {
+  font-size: 17px;
+  line-height: 1.4;
+  color: #ddd6ca;
+}
+#shF {
+  font-size: 16px;
+  line-height: 1.4;
+}
+#shF b {
+  font-weight: 600;
+}
+#shF ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#shF li {
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+#shF li b {
+  color: #7fcf9c;
+  margin-right: 4px;
+}
+.shb {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: auto;
+}
+.shb button {
+  min-height: 76px;
+  font-size: 19px;
+  border-radius: 12px;
+}
+.shb button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#shGo {
+  background: #ffb765;
+  color: #221a12;
+  border-color: #ffb765;
+  font-weight: 600;
+  font-size: 24px;
+}
+#shGo:active {
+  scale: 0.98;
+}

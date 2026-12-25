@@ -1,0 +1,70 @@
+/* Режим цеха */
+#shop {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  background: #1b1c1d;
+  color: #f4efe7;
+  --line: #ffffff30;
+  --F: #ecddc8;
+  --B: #8d8d8d;
+  --H: #a9a9a9;
+}
+#shop[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 31vw, 470px);
+}
+#shop :focus-visible {
+  outline-color: #ffb765;
+}
+.shh {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.shh h2 {
+  font-size: 20px;
+}
+.shh progress {
+  flex: 1;
+  margin: 0;
+  background: #ffffff1c;
+}
+.shh progress::-webkit-progress-bar {
+  background: #ffffff1c;
+}
+.shh progress::-webkit-progress-value {
+  background: #ffb765;
+  transition: width 0.3s;
+}
+#shV[aria-pressed='true'] {
+  background: #ffb765;
+  color: #221a12;
+  border-color: #ffb765;
+}
+#shSvg {
+  padding: 20px;
+  display: grid;
+  min-height: 0;
+}
+#shSvg svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.cutln {
+  stroke-dasharray: 1;
+  animation: cutln 1.1s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes cutln {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

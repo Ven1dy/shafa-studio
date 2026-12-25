@@ -1,0 +1,79 @@
+/* Панель управления альбомом */
+#aDock {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 16px;
+  background: #232427f2;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 14px 44px #000a;
+  transition:
+    opacity 0.4s,
+    translate 0.4s;
+}
+.quiet #aDock {
+  opacity: 0;
+  translate: -50% 30px;
+  pointer-events: none;
+}
+.quiet {
+  cursor: none;
+}
+#aDock button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#aDock button:hover {
+  background: #ffffff17;
+}
+#aDock button:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: none;
+}
+#aDock button[aria-pressed='true'] {
+  background: #ffb765;
+  color: #221a12;
+}
+#aDock svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#aDock #aToc {
+  display: flex;
+  gap: 9px;
+  background: var(--van);
+  color: #2a2018;
+  padding: 0 15px 0 12px;
+  font-weight: 500;
+}
+#aDock #aToc:hover {
+  background: #fff;
+}
+#aDock #aToc[aria-expanded='true'] {
+  background: #ffb765;
+}
+#aDock .seg {
+  background: #ffffff12;
+}
+#aDock .seg button {
+  min-height: 38px;
+}
