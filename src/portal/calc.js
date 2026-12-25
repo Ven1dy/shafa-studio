@@ -6,6 +6,8 @@ import { Film } from '../film/index.js';
 import { $ } from '../lib/dom.js';
 import { nf } from '../lib/format.js';
 import { Link } from '../link/index.js';
+import { board } from './accept/board.js';
+import { syncFact } from './accept/card.js';
 import { nest } from './base.js';
 import { buyList, buy } from './buy.js';
 import { drawSheet } from './cut.js';
@@ -19,6 +21,7 @@ import { DEF } from './sizes.js';
 import { hardware, DEC, ASK } from './spec-data.js';
 import { spec } from './spec.js';
 import { state } from './state.js';
+import { showSurvey } from './survey/dialog.js';
 import { Scene } from '../scene/index.js';
 
 /* ---------- вместимость ---------- */
@@ -60,6 +63,9 @@ export function calc(p, first) {
   spec();
   room();
   buy();
+  board();
+  syncFact();
+  showSurvey();
   Film.set(state.b, state.sheets);
   steps();
   progress();
@@ -69,7 +75,7 @@ export function calc(p, first) {
     T: state.T,
     HARD: state.HARD,
     DEC: DEC(),
-    ASK,
+    ASK: ASK(),
     groups,
     where,
     xy,

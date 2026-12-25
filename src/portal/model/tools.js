@@ -20,6 +20,7 @@ const HINT = {
   xray: '',
   cut: '',
   shelf: '',
+  load: '',
   things: 'Вещи нарисованы для масштаба, размеры примерные.',
   eve: '',
   walk: matchMedia('(pointer:coarse)').matches
@@ -98,6 +99,7 @@ export function initModelTools() {
         KeyP: 'walk',
         KeyI: 'led',
         KeyK: 'shelf',
+        KeyG: 'load',
       },
       B1 = { KeyD: 'bDoors', KeyB: 'bDraw', KeyN: 'bTum', KeyM: 'bDim', KeyE: 'bBoom', KeyT: 'bTags' };
     if (T1[c]) $('tools').querySelector(`[data-t=${T1[c]}]`).click();

@@ -42,6 +42,7 @@ export function boomTo(v) {
 export function burst() {
   walkOff();
   if (state.edit) tool('shelf', false);
+  if (state.load) tool('load', false);
   const b1 = state.boom > 0.5 ? 0 : 1;
   if (b1) {
     if (state.cut) tool('cut', false);
@@ -81,6 +82,7 @@ export function initBoom() {
   $('boom').oninput = e => {
     walkOff();
     if (state.edit) tool('shelf', false);
+    if (state.load) tool('load', false);
     const n = e.target.value / 100;
     state.anim = null;
     state.spin = 0;

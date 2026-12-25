@@ -23,6 +23,7 @@ export const Scene = {
   },
   pick(n) {
     if (!state.A) return;
+    if (state.load) state.A.tool('load', false);
     const l = state.A.items.filter(m => m.userData.q.n === n);
     if (l.length && !state.A.vis[l[0].userData.q.layer]) {
       state.A.vis[l[0].userData.q.layer] = true;

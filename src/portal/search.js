@@ -9,6 +9,7 @@ import { kS, progress } from './marks.js';
 import { show3d } from './model/groups.js';
 import { go } from './route.js';
 import { state } from './state.js';
+import { openSurvey } from './survey/dialog.js';
 import { Scene } from '../scene/index.js';
 import { Shop } from '../shop/index.js';
 
@@ -63,6 +64,25 @@ export function initSearch() {
         },
         tl('walk', 'Прогулка по комнате'),
         tl('shelf', 'Переставить полки'),
+        tl('load', 'Нагрузка на полки'),
+        {
+          g: 'Инструмент',
+          t: 'Обмер ниши',
+          d: 'замеры лазером, щели, подкладки',
+          f() {
+            go('spec');
+            openSurvey();
+          },
+        },
+        {
+          g: 'Инструмент',
+          t: 'Приемка деталей',
+          d: 'размеры из цеха',
+          f() {
+            go('spec');
+            $('fcB').scrollIntoView({ block: 'center' });
+          },
+        },
         tl('led', 'Подсветка'),
         tl('eve', 'Вечерний свет'),
         tl('things', 'Вещи в шкафу'),

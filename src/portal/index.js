@@ -1,4 +1,6 @@
 /* Страница портала: порядок запуска разделов */
+import { initAcceptBoard } from './accept/board.js';
+import { initAcceptCard } from './accept/card.js';
 import { initBuy } from './buy.js';
 import { initCut } from './cut.js';
 import { initExportExcel } from './export/excel.js';
@@ -15,6 +17,7 @@ import { initRoute } from './route.js';
 import { initSearch } from './search.js';
 import { initSizes } from './sizes.js';
 import { initStart } from './start.js';
+import { initSurvey } from './survey/dialog.js';
 
 export function initPortal() {
   initRoute();
@@ -30,6 +33,9 @@ export function initPortal() {
   initGuest();
   initLink();
   initPartCard();
+  initSurvey();
+  initAcceptCard();
+  initAcceptBoard();
   initExportExcel();
   initExportFiles();
   initStart();

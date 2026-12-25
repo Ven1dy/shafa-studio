@@ -3,6 +3,7 @@ import { FX } from '../fx/index.js';
 import { Mats } from '../mats/index.js';
 import { mkDims } from './dims.js';
 import { strips } from './light.js';
+import { bendShelves } from './load/view.js';
 import { draw } from './loop.js';
 import { root, ln, M, DS, FM } from './materials.js';
 import { wipe, mats } from './place.js';
@@ -68,6 +69,7 @@ export function rebuild() {
   mkDims();
   apply();
   if (state.edit) edBuild();
+  if (state.load) bendShelves();
   draw();
 }
 

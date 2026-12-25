@@ -1,0 +1,75 @@
+/* Обмер ниши: чертеж с точками */
+#svD svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  border-radius: 10px;
+  background: var(--soft);
+}
+#svD .wall {
+  fill: var(--wall);
+  stroke: var(--mut);
+  stroke-width: 1.5;
+}
+#svD .far {
+  fill: none;
+  stroke: var(--mut);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+#svD .body {
+  fill: #ecddc8;
+  stroke: #4a3126;
+  stroke-width: 1.5;
+}
+#svD .body path {
+  fill: none;
+}
+#svD .body.no {
+  fill: #f0b9b4;
+  stroke: #b8142a;
+}
+#svD .lz {
+  fill: none;
+  stroke: #d3122b;
+  stroke-width: 1.6;
+  stroke-dasharray: 10 4 2 4;
+}
+#svD .ld {
+  stroke: var(--mut);
+  stroke-width: 1;
+}
+#svD .gp {
+  font-size: 15px;
+  font-weight: 600;
+  fill: #2a2018;
+}
+#svD .gp[text-anchor='middle'] {
+  fill: var(--ink);
+}
+#svD .pt {
+  cursor: pointer;
+}
+#svD .pt circle {
+  fill: var(--bg);
+  stroke: var(--mut);
+  stroke-width: 1.5;
+}
+#svD .pt text {
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+}
+#svD .pt.got circle {
+  fill: var(--good);
+  stroke: var(--good);
+}
+#svD .pt.got text {
+  fill: #fff;
+}
+#svD .pt.on circle {
+  stroke: var(--red);
+  stroke-width: 4;
+}

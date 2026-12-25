@@ -70,5 +70,5 @@ export function spec() {
         .join('')}</tbody></table>`,
   ).join('');
   $('dec').innerHTML = li(DEC());
-  $('ask').innerHTML = li(ASK);
+  $('ask').innerHTML = li(ASK());
 }

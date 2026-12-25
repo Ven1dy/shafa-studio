@@ -1,0 +1,123 @@
+/* Обмер ниши: окно, результат, поля */
+#sv {
+  width: min(1120px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 20px 24px 24px;
+}
+.svh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.svh h2 {
+  flex: 1;
+}
+#svN {
+  margin: 4px 0 14px;
+}
+.svg {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px 32px;
+  align-items: start;
+}
+.svg > div:first-child {
+  position: sticky;
+  top: 0;
+}
+#svR .nums {
+  margin: 12px 0 6px;
+  gap: 8px 18px;
+}
+#svR .nums b {
+  font-size: 30px;
+}
+#svR ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+#svR li {
+  margin-bottom: 4px;
+}
+#svR .bad {
+  color: var(--red);
+  font-weight: 500;
+}
+#svM:empty {
+  display: none;
+}
+#svF fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+}
+#svF legend {
+  font-weight: 600;
+  font-size: 18px;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.svt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px 124px;
+  gap: 6px 12px;
+  align-items: center;
+  font-size: 15px;
+}
+.svt.two {
+  grid-template-columns: minmax(0, 1fr) 124px;
+}
+.svt h4 {
+  grid-column: 1/-1;
+  margin: 6px 0 0;
+  font-weight: 500;
+  color: var(--mut);
+  font-size: 15px;
+}
+.svt > b {
+  font-weight: 500;
+  color: var(--mut);
+  padding-left: 34px;
+}
+.svt label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.svt label b {
+  flex: none;
+  width: 26px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--mut);
+}
+.svt input,
+.fci input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.svt input:read-only {
+  background: var(--soft);
+  border-color: var(--line);
+}
+:is(.svt, .fci) input[aria-invalid='true'] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

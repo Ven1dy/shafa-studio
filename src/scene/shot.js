@@ -67,6 +67,7 @@ export function poseStage(w, h, o, v) {
   SD.g.visible = false;
   const ed0 = state.edit;
   state.edit = null;
+  state.load = null;
   state.showDim = !!o.dim;
   state.showFurn = !!o.furn;
   state.view = v;

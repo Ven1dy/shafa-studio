@@ -33,6 +33,7 @@ export function rememberStage(name) {
       things: !!(state.stuff && state.stuff.on),
       tint: Object.assign({}, tint),
       tape: state.tape,
+      load: state.load,
       ev: state.ev,
       split: state.split,
       fov: C.fov,
@@ -52,6 +53,7 @@ export function restoreStage(keep, led0, ed0, pk) {
     if (keep.sel) keep.sel.forEach(hl);
   }
   state.edit = ed0;
+  state.load = keep.load;
   state.cur = keep.cur;
   state.boom = keep.boom;
   state.bs = keep.bs;

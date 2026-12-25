@@ -32,6 +32,6 @@ export function to(p, t, now, dur) {
 
 export function initCamera() {
   cv.addEventListener('dblclick', () => {
-    if (!state.tape && !state.edit) focus();
+    if (!state.tape && !state.edit && !state.load) focus();
   });
 }

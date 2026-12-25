@@ -52,10 +52,10 @@ export function strips() {
 
 export function glow() {
   const k =
-    state.led && !state.boom && !state.xray && !(state.sel && state.ghost)
+    state.led && !state.load && !state.boom && !state.xray && !(state.sel && state.ghost)
       ? Math.max(state.cur.dl || 0, state.cur.dr || 0)
       : 0;
-  state.ledG.visible = state.led && !state.boom && !state.xray && !(state.edit && state.edit.drag);
+  state.ledG.visible = state.led && !state.load && !state.boom && !state.xray && !(state.edit && state.edit.drag);
   lm1.color.copy(LC[0]).lerp(LC[1], k).convertSRGBToLinear();
   L2.forEach(l => (l.intensity = k * (0.34 + 0.26 * FX.ez(state.ev))));
 }

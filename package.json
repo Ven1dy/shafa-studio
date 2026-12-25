@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "format": "prettier --write src tools tests --log-level warn",
-    "test": "node tests/calc.js && node tests/files.js",
+    "test": "node tests/calc.js && node tests/files.js && node tests/verify.js",
     "check": "node tools/check.mjs && npm test",
     "start": "python -m http.server 8000"
   },

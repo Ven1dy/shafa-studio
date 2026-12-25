@@ -6,6 +6,7 @@ import { FAST, VIEWS } from './config.js';
 import { setCut, lookCut } from './cut.js';
 import { sync } from './doors.js';
 import { tip } from './hover.js';
+import { loadOn } from './load/mode.js';
 import { draw } from './loop.js';
 import { base } from './paint.js';
 import { fill } from './rebuild.js';
@@ -20,6 +21,7 @@ let TOOL;
 
 export const IS = {
   shelf: () => !!state.edit,
+  load: () => !!state.load,
   tape: () => !!state.tape,
   cut: () => !!state.cut,
   xray: () => state.xray,
@@ -36,6 +38,10 @@ export const tool = (k, on) => {
     shelfOn(false);
     state.onTool('shelf');
   }
+  if (state.load && on && k !== 'load' && k !== 'eve') {
+    loadOn(false);
+    state.onTool('load');
+  }
   if (on !== IS[k]()) TOOL[k](on);
   state.onTool(k);
   return on;
@@ -47,6 +53,7 @@ export function initTools() {
     .join('');
   TOOL = {
     shelf: shelfOn,
+    load: loadOn,
     tape: on => {
       if (on) walkOff();
       state.tape = on ? { p: [], h: null } : null;

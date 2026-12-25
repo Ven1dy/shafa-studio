@@ -1,0 +1,58 @@
+/* Телефон: нагрузка, обмер, приемка */
+@media (max-width: 760px) {
+  #ldbar {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 12px;
+  }
+  #ldbar .chk {
+    font-size: 14px;
+    flex: 1;
+  }
+  .ldr p {
+    font-size: 13px;
+  }
+  #stage.load {
+    height: 82vh;
+  }
+  #stage.load #tools {
+    display: none;
+  }
+  #sv {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    padding: 14px 16px 24px;
+  }
+  .svh h2 {
+    flex: 1 1 100%;
+  }
+  .svh button {
+    flex: 1;
+  }
+  .svg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svg > div:first-child {
+    position: static;
+  }
+  #svD svg {
+    max-height: none;
+  }
+  .svt {
+    grid-template-columns: minmax(0, 1fr) 104px 104px;
+    gap: 6px 8px;
+    font-size: 14px;
+  }
+  .svt.two {
+    grid-template-columns: minmax(0, 1fr) 116px;
+  }
+  .fci {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

@@ -29,6 +29,11 @@
 @import './media/phone-page.css';
 @import './media/phone-parts.css';
 @import './media/style-print.css';
+@import './model/load.css';
+@import './portal/survey.css';
+@import './portal/survey-drawing.css';
+@import './portal/accept.css';
+@import './media/phone-check.css';
 @import './album/scene.css';
 @import './album/tome.css';
 @import './album/leaf.css';

@@ -28,7 +28,7 @@ src/css/main.css -> esbuild -> app.css
 | Уровень | Пакеты | От чего зависят |
 |---|---|---|
 | Основа | `lib`, `store`, `fx`, `photo`, `link` | от `lib` |
-| Расчет | `model`, `calc`, `out` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
+| Расчет | `model`, `calc`, `verify`, `out` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
 | Вывод | `mats`, `draw` | от расчета и основы |
 | 3D | `scene`, `movie`, `film`, `popup` | от вывода и расчета |
 | Разделы | `album`, `shop`, `side`, `portal` | от всех уровней выше |
@@ -64,6 +64,9 @@ src/css/main.css -> esbuild -> app.css
 | Раскрой: пропил, обрезка, порядок резов | `calc/constants.js`, `calc/nest.js` |
 | Материалы и свет в 3D, комната, вещи | `mats/` |
 | Инструмент 3D (рулетка, разрез, прогулка) | файл инструмента в `scene/`, включение - `scene/tools.js`, кнопка - `index.html` |
+| Нагрузка на полки: расчет прогиба и вид в 3D | `verify/beam.js`, `verify/plate.js`, `verify/shelves.js`, `scene/load/` |
+| Обмер ниши: расчет, чертеж и поля | `verify/survey.js`, `portal/survey/` |
+| Приемка деталей: допуски, карточка, сводка | `verify/accept.js`, `portal/accept/` |
 | Ракурсы и группы деталей | `scene/config.js` |
 | Шаги сборки в анимации и альбоме | `film/steps.js` |
 | Сцены и звук фильма | `movie/timeline.js`, `movie/frame*.js`, `movie/sound*.js` |
@@ -87,5 +90,6 @@ src/css/main.css -> esbuild -> app.css
 | `tools/source.mjs` | разбор исходников для индекса и проверки |
 | `tests/calc.js` | расчет для ниш 1600, 1650 и 1700 мм, запись `model.json` |
 | `tests/files.js` | GLB, USDZ, DXF, ссылки, QR-код |
+| `tests/verify.js` | обмер ниши, прогиб полок, допуски приемки |
 | `sw.js` | копия страницы для работы без интернета |
 | `orig.html`, `model.orig.js` | первая версия модели, с `src/` не связана |

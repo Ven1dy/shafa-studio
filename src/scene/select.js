@@ -1,17 +1,22 @@
 /* Видимость и выделение деталей */
 import { $ } from '../lib/dom.js';
+import { bent } from './load/view.js';
 import { draw } from './loop.js';
 import { gh, XM, lnS, lnG, lnX, ln } from './materials.js';
 import { vis, hidden } from './stage.js';
 import { state } from './state.js';
+
+// двери закрывают полки, плоские полки заменены изогнутыми
+const off = q =>
+  ((state.edit || state.load) && ['glux', 'doors'].includes(q.layer)) ||
+  (state.load && ['sh', 'p2', 'handle'].includes(q.code));
 
 export function apply() {
   state.kOn = state.bs > 0.02 && !state.lin;
   for (const m of state.items) {
     const u = m.userData,
       on = !state.sel || !state.ghost || state.sel.includes(m);
-    m.visible =
-      vis[u.q.layer] !== false && !hidden.has(m) && !(state.edit && (u.q.layer === 'glux' || u.q.layer === 'doors'));
+    m.visible = vis[u.q.layer] !== false && !hidden.has(m) && !off(u.q);
     m.material = state.sel && state.sel.includes(m) ? u.hl : !on ? gh : state.xray ? XM[u.q.mat] : u.mt;
     m.castShadow = on && !state.xray;
     m.children[0].material = state.sel && state.sel.includes(m) ? lnS : !on ? lnG : state.xray ? lnX : ln;
@@ -22,11 +27,13 @@ export function apply() {
       m =>
         (m.visible =
           state.stuff.on &&
+          !state.load &&
           !(state.edit && state.edit.drag) &&
           !state.boom &&
           !state.xray &&
           !(state.sel && state.ghost)),
     );
+  bent.visible = !!state.load && vis.shelf !== false;
   $('legend').hidden = !state.xray;
   $('cutbar').hidden = !state.cut;
   state.dims.visible = state.showDim && !state.boom;

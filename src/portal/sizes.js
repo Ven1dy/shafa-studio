@@ -1,6 +1,8 @@
 /* Размеры ниши: поля, хранение, полки */
 import { WC } from '../calc/index.js';
 import { $ } from '../lib/dom.js';
+import { board } from './accept/board.js';
+import { syncFact } from './accept/card.js';
 import { money } from './buy.js';
 import { calc } from './calc.js';
 import { drawSheet } from './cut.js';
@@ -10,6 +12,7 @@ import { drawParts } from './holes.js';
 import { press, kV, progress } from './marks.js';
 import { go } from './route.js';
 import { state } from './state.js';
+import { showSurvey } from './survey/dialog.js';
 import { Scene } from '../scene/index.js';
 import { Store } from '../store/index.js';
 
@@ -111,6 +114,9 @@ export function initSizes() {
       press('kDr', kV(state.b.variants[state.curV]), 'Отметить: просверлено', 'Просверлено');
       steps();
       money();
+      board();
+      syncFact();
+      showSurvey();
     }
     progress();
   });

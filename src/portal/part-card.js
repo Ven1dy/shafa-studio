@@ -5,8 +5,10 @@ import { Film } from '../film/index.js';
 import { $ } from '../lib/dom.js';
 import { f1, esc, nf } from '../lib/format.js';
 import { Mats } from '../mats/index.js';
+import { factCard } from './accept/card.js';
 import { SH } from './base.js';
 import { drawSheet } from './cut.js';
+import { drawPart, drawParts } from './holes.js';
 import { press, kV } from './marks.js';
 import { show3d } from './model/groups.js';
 import { go } from './route.js';
@@ -17,7 +19,15 @@ import { Store } from '../store/index.js';
 let shotN = 0;
 const stepOf = r => Film.STEPS.findIndex(s => s.add && s.add[r.code]);
 
-export async function sheetOf(v) {
+/* Открывает карточку исполнения. fact - прокрутить к приемке */
+export function openCard(v, fact) {
+  state.curV = state.b.variants.indexOf(v);
+  drawParts();
+  drawPart();
+  sheetOf(v, fact);
+}
+
+export async function sheetOf(v, fact) {
   const r = v.row,
     e = r.e.map(x => WC.EDGE[x].s),
     on = SH().filter(q => q.s.put.some(p => p.n === r.n)),
@@ -55,8 +65,9 @@ export async function sheetOf(v) {
   press('pcK', kV(v), 'Отметить: просверлено', 'Просверлено');
   $('pcI').innerHTML = '';
   $('pcI').hidden = !Scene.on;
+  factCard(v);
   if (!$('pc').open) $('pc').showModal();
-  $('pc').scrollTop = 0;
+  $('pc').scrollTop = fact ? $('fc').offsetTop - 12 : 0;
   if (!Scene.on) return;
   await Mats.ready();
   await new Promise(y => setTimeout(y, 60));

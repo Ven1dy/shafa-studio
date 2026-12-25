@@ -1,6 +1,7 @@
 /* Отметки работ и ход выполнения */
 import { Film } from '../film/index.js';
 import { $ } from '../lib/dom.js';
+import { countFacts } from './accept/facts.js';
 import { SH } from './base.js';
 import { state } from './state.js';
 import { Store } from '../store/index.js';
@@ -38,17 +39,19 @@ export const chapKey = i => {
 };
 
 export function progress() {
-  const m = marks(),
-    n = l => l.filter(Store.has).length;
+  const facts = countFacts(),
+    done = Object.entries(marks()).map(([k, l]) => [k, [l.filter(Store.has).length, l.length]]),
+    m = Object.fromEntries([...done, ['got', [facts.got, facts.all]]]);
   $('prog').innerHTML = [
     ['buy', 'Куплено', 'позиций', 'buy'],
     ['cut', 'Распилено', 'листов', 'cut'],
     ['drill', 'Просверлено', 'видов деталей', 'holes'],
+    ['got', 'Проверено', 'деталей из цеха', 'spec'],
     ['step', 'Собрано', 'шагов', 'film'],
   ]
     .map(
       ([k, t, u, h]) =>
-        `<a href="#${h}"><b>${t}</b><progress max="${m[k].length}" value="${n(m[k])}" aria-label="${t}"></progress><span>${n(m[k])} из ${m[k].length} ${u}</span></a>`,
+        `<a href="#${h}"><b>${t}</b><progress max="${m[k][1]}" value="${m[k][0]}" aria-label="${t}"></progress><span>${m[k][0]} из ${m[k][1]} ${u}</span></a>`,
     )
     .join('');
   $('stT').textContent = $('stB').textContent = Store.text;

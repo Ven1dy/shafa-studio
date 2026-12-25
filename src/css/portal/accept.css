@@ -1,0 +1,63 @@
+/* Приемка деталей: карточка и сводка */
+#fc {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.fch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.fcn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: center;
+  margin: 10px 0;
+  gap: 10px;
+}
+.fcn b {
+  font-weight: 600;
+}
+.fcn button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.fci {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.fci label {
+  font-size: 14px;
+}
+.fci input {
+  display: block;
+  margin-top: 4px;
+}
+#fcS {
+  margin: 12px 0 4px;
+  font-weight: 600;
+}
+#fcS.yes {
+  color: var(--good);
+}
+#fcS.no {
+  color: var(--red);
+}
+#fcB p {
+  margin: 8px 0;
+}
+#fcB tr {
+  cursor: pointer;
+}
+#fcB + .row {
+  margin-top: 14px;
+}
+#fcM:empty {
+  display: none;
+}
