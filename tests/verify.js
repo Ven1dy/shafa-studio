@@ -27,6 +27,7 @@ for (const niche of [1500, 1650, 1900]) {
     { late, max } = long(20);
   near('линейность', long(40).late / late, 2, 0.02);
   assert.ok(long(20, true).late < late, 'царга уменьшает прогиб');
+  assert.ok(long(0, true).max >= 20, 'длинная полка с царгой держит 20 кг');
   assert.ok(long(max).k <= 1 && long(max + 1).k > 1, `предел веса, ниша ${niche}`);
 }
 

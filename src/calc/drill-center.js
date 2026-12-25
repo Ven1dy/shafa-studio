@@ -7,6 +7,7 @@ export function drillBack(W, by, conf, anchor) {
     p2 = by('p2')[0],
     per = by('per')[0],
     [c1, c2] = by('ca'),
+    front = by('cf')[0],
     bL = by('b2')[0],
     bR = by('b2')[1],
     mid = W / 2;
@@ -21,6 +22,7 @@ export function drillBack(W, by, conf, anchor) {
       [c2, [1764, 1804]],
     ])
       for (const y of ys) conf(q, c, [o, y, 1111], 'x', dr);
+    for (const y of [1764, 1804]) conf(q, front, [o, y, 599], 'x', dr);
   }
   for (const d of [690, 1000]) {
     conf(t2, per, [mid, 2100, d], 'y', -1);
@@ -30,6 +32,7 @@ export function drillBack(W, by, conf, anchor) {
     conf(t2, c1, [x, 2100, 1111], 'y', -1);
     conf(p2, c2, [x, 1842, 1111], 'y', -1);
   }
+  for (const x of [200, mid - 250, mid + 250, W - 200]) conf(p2, front, [x, 1842, 599], 'y', -1);
   for (const x of [200, mid - 150, mid + 150, W - 200]) {
     anchor(c1, [x, 2042, 1102], 'd', 1);
     anchor(c2, [x, 1784, 1102], 'd', 1);

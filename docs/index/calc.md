@@ -4,11 +4,12 @@
 
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
+| [added.js](../../src/calc/added.js) | 48 | Детали, которых нет на чертеже: нижние царги, задние стенки, царга под длинной полкой | `addParts` |
 | [boxes.js](../../src/calc/boxes.js) | 31 | Коробки детали с учетом вырезов | `boxes` |
-| [build.js](../../src/calc/build.js) | 77 | Расчет: детали, строки, отверстия, вырезы, проверка | `build` |
+| [build.js](../../src/calc/build.js) | 42 | Расчет: детали, строки, отверстия, вырезы, проверка | `build` |
 | [checks.js](../../src/calc/checks.js) | 38 | Проверка: отверстия не пересекаются и не попадают в вырезы | `checkHoles` |
 | [constants.js](../../src/calc/constants.js) | 28 | Припуски, материалы с ХДФ, разметка петель и направляющих | `T`, `KERF`, `TRIM`, `MAT`, `MK`, `HINGE`, `RUN`, `NOTCH` |
-| [drill-center.js](../../src/calc/drill-center.js) | 63 | Отверстия заднего модуля и фальшпанели | `drillBack`, `drillFrontFrame` |
+| [drill-center.js](../../src/calc/drill-center.js) | 66 | Отверстия заднего модуля и фальшпанели | `drillBack`, `drillFrontFrame` |
 | [drill-nightstand.js](../../src/calc/drill-nightstand.js) | 47 | Отверстия тумбы | `drillNightstand` |
 | [drill-sides.js](../../src/calc/drill-sides.js) | 85 | Отверстия боковых модулей: полки, петли, ящики | `drillSides` |
 | [drill.js](../../src/calc/drill.js) | 72 | Сверление: проверка точки и набор соединений (конфирмат, эксцентрик, шкант, саморез, анкер) | `makeDrill` |

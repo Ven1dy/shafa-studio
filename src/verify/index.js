@@ -2,7 +2,7 @@
 import { accept, diag, SQ, TOL } from './accept.js';
 import { beam, E, LIM, NU } from './beam.js';
 import { plate } from './plate.js';
-import { RIB, shelves } from './shelves.js';
+import { shelves } from './shelves.js';
 import { HGT, survey } from './survey.js';
 
-export const Verify = { HGT, survey, E, NU, LIM, beam, plate, RIB, shelves, TOL, SQ, accept, diag };
+export const Verify = { HGT, survey, E, NU, LIM, beam, plate, shelves, TOL, SQ, accept, diag };

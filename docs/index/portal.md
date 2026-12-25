@@ -30,7 +30,7 @@
 | [route.js](../../src/portal/route.js) | 48 | Переход между разделами | `route`, `go`, `sw`, `initRoute` |
 | [search.js](../../src/portal/search.js) | 139 | Поиск: разделы, детали, листы, инструменты, фурнитура | `initSearch` |
 | [sizes.js](../../src/portal/sizes.js) | 123 | Размеры ниши: поля, хранение, полки | `DEF`, `PF`, `packS`, `inside`, `alike`, `own`, `fromStore`, `tagsIn`, `initSizes` |
-| [spec-data.js](../../src/portal/spec-data.js) | 123 | Фурнитура, принятые решения и вопросы | `hardware`, `DEC`, `ASK` |
+| [spec-data.js](../../src/portal/spec-data.js) | 124 | Фурнитура, принятые решения и вопросы | `hardware`, `DEC`, `ASK` |
 | [spec.js](../../src/portal/spec.js) | 74 | Раздел "Детализация" | `spec` |
 | [start.js](../../src/portal/start.js) | 38 | Запуск портала | `initStart` |
 | [state.js](../../src/portal/state.js) | 17 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |

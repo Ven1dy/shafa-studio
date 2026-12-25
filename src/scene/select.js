@@ -6,10 +6,10 @@ import { gh, XM, lnS, lnG, lnX, ln } from './materials.js';
 import { vis, hidden } from './stage.js';
 import { state } from './state.js';
 
-// двери закрывают полки, плоские полки заменены изогнутыми
+// двери закрывают полки, плоские полки и царга заменены изогнутыми
 const off = q =>
   ((state.edit || state.load) && ['glux', 'doors'].includes(q.layer)) ||
-  (state.load && ['sh', 'p2', 'handle'].includes(q.code));
+  (state.load && ['sh', 'p2', 'cf', 'handle'].includes(q.code));
 
 export function apply() {
   state.kOn = state.bs > 0.02 && !state.lin;

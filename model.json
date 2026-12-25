@@ -118,6 +118,7 @@
 {"id":"cz-2","name":"Царга нижняя модуля справа","material":"ldsp18","boxes":[[1621,6,551,18,100,536]],"open":null},
 {"id":"h1-2","name":"Задняя стенка модуля справа","material":"hdf3","boxes":[[1639,1010,552,3,1070,552]],"open":null},
 {"id":"h2-1","name":"Задняя стенка модуля 2","material":"hdf3","boxes":[[3,1626,0,1644,472,3]],"open":null},
+{"id":"cf-1","name":"Царга под полкой модуля 2","material":"ldsp18","boxes":[[19,1744,515,1612,80,18]],"open":null},
 {"id":"leg-1","name":"Опора 6 мм слева 1","material":"metal","boxes":[[41,0,1087,30,6,18]],"open":null},
 {"id":"leg-2","name":"Опора 6 мм слева 2","material":"metal","boxes":[[341,0,1087,30,6,18]],"open":null},
 {"id":"leg-3","name":"Опора 6 мм слева 3","material":"metal","boxes":[[41,0,533,30,6,18]],"open":null},

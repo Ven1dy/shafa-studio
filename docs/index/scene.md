@@ -17,7 +17,7 @@
 | [keys.js](../../src/scene/keys.js) | 31 | Клавиши 3D: Esc закрывает инструмент или снимает выделение, цифры - ракурсы | `key` |
 | [light.js](../../src/scene/light.js) | 72 | Вечерний свет и подсветка внутри шкафа | `setEve`, `strips`, `glow`, `initLight` |
 | [load/mode.js](../../src/scene/load/mode.js) | 78 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
-| [load/view.js](../../src/scene/load/view.js) | 105 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
+| [load/view.js](../../src/scene/load/view.js) | 118 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
 | [loop.js](../../src/scene/loop.js) | 143 | Цикл кадров: какие плавные переходы идут и нужен ли следующий кадр | `draw` |
 | [make.js](../../src/scene/make.js) | 132 | Создание сцены: порядок запуска модулей | `make` |
 | [materials.js](../../src/scene/materials.js) | 81 | Материалы, лампы и линии 3D-модели | `M`, `LT`, `day`, `DS`, `SD`, `lamp`, `lamp2`, `ln`, `lnG`, `lnS`, `gh`, `lnX`, `XM`, `FM`, `SM`, `plane`, `clipped`, `root`, `initMaterials` |

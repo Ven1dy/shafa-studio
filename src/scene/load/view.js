@@ -12,18 +12,16 @@ const level = k => (k <= 1.001 ? 0 : k <= 2 ? 1 : 2);
 export let bent; // группа изогнутых полок
 let shades;
 
-/* Сетка полки с прогибом и цветом по вершинам: зеленый 0, желтый - предел, красный - два предела */
-function bend(s, w, h, d) {
-  const nx = s.big ? 48 : 4,
-    nz = s.big ? 10 : 24,
-    g = new THREE.BoxGeometry(w, h, d, nx, 1, nz),
+/* Сетка детали с прогибом и цветом по вершинам: зеленый 0, желтый - предел, красный - два предела.
+   sag(x, z) - прогиб в мм, начало координат в центре детали, lim - предел, nx и nz - число делений */
+function bend([, , , w, h, d], sag, lim, nx, nz) {
+  const g = new THREE.BoxGeometry(w, h, d, nx, 1, nz),
     p = g.attributes.position,
     colors = new Float32Array(p.count * 3),
-    sag = (x, z) => (s.big ? s.at(x + w / 2, z + d / 2) : s.at(z + d / 2)),
     c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const v = sag(p.getX(i), p.getZ(i)),
-      k = v / s.lim;
+      k = v / lim;
     p.setY(i, p.getY(i) - v * SCALE);
     if (k < 1) c.copy(shades[0]).lerp(shades[1], Math.max(0, k));
     else c.copy(shades[1]).lerp(shades[2], Math.min(1, k - 1));
@@ -59,32 +57,47 @@ function report(id, s, kg) {
     `<b>${WORD[k]}</b> Сразу ${f1(s.now)} мм, со временем до ${f1(s.late)} мм. До ${s.max} кг прогиб в пределах ${f1(s.lim)} мм.`;
 }
 
+function put(box, sag, lim, nx, nz) {
+  const [x, y, d, w, h, t] = box,
+    { g, edge } = bend(box, sag, lim, nx, nz),
+    m = new THREE.Mesh(
+      g,
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.6,
+        envMap: M.F.envMap,
+        envMapIntensity: 0.5,
+      }),
+    );
+  m.position.set(x + w / 2, y + h / 2, -(d + t / 2));
+  m.castShadow = m.receiveShadow = true;
+  m.add(
+    new THREE.LineSegments(
+      new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(edge, 3)),
+      ln,
+    ),
+  );
+  bent.add(m);
+}
+
+/* Длинная полка и царга под ней: царга повторяет прогиб передней кромки */
+function putLong(s, box) {
+  const [, , , w, , d] = box,
+    front = state.b.parts.find(q => q.code === 'cf');
+  put(box, (x, z) => s.at(x + w / 2, z + d / 2), s.lim, 48, 10);
+  if (state.load.rib) put(front.box, x => s.at(x + w / 2, d), s.lim, 48, 1);
+}
+
 /* Перестраивает полки под state.load. Без нагрузки группа пустая */
 export function bendShelves() {
   clear();
   if (!state.load) return;
   const list = Verify.shelves(state.b, state.load);
   for (const s of list) {
-    const [x, y, d, w, h, t] = state.b.parts.find(q => q.id === s.id).box,
-      { g, edge } = bend(s, w, h, t),
-      m = new THREE.Mesh(
-        g,
-        new THREE.MeshStandardMaterial({
-          vertexColors: true,
-          roughness: 0.6,
-          envMap: M.F.envMap,
-          envMapIntensity: 0.5,
-        }),
-      );
-    m.position.set(x + w / 2, y + h / 2, -(d + t / 2));
-    m.castShadow = m.receiveShadow = true;
-    m.add(
-      new THREE.LineSegments(
-        new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(edge, 3)),
-        ln,
-      ),
-    );
-    bent.add(m);
+    const { box } = state.b.parts.find(q => q.id === s.id),
+      depth = box[5];
+    if (s.big) putLong(s, box);
+    else put(box, (x, z) => s.at(z + depth / 2), s.lim, 4, 24);
   }
   report(
     'ldA',

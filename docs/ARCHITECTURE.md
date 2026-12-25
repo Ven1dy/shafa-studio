@@ -59,6 +59,7 @@ src/css/main.css -> esbuild -> app.css
 | Задача | Файл |
 |---|---|
 | Размеры, состав корпуса, материалы | `model/build.js`, `model/body.js`, `model/front.js`, `model/room.js`, `model/materials.js` |
+| Детали, которых нет на чертеже | `calc/added.js` |
 | Допустимые высоты полок | `calc/shelf.js` |
 | Отверстия и крепеж | `calc/drill*.js`, виды отверстий - `calc/kinds.js` |
 | Раскрой: пропил, обрезка, порядок резов | `calc/constants.js`, `calc/nest.js` |

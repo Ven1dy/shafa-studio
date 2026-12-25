@@ -40,7 +40,7 @@ export function strips() {
     }
     if (q.code === 'p2') {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w - 30, 5, 10), lm1);
-      m.position.set(x + w / 2, y - 3, -(d + 16));
+      m.position.set(x + w / 2, y - 3, -(d + 30)); // за царгой, она занимает первые 18 мм
       state.ledG.add(m);
       len += w;
     }
