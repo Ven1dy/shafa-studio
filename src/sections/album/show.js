@@ -1,0 +1,72 @@
+/* Показ раздела и изменение размера окна */
+import { st, small, right, cl, at, last, single } from './book/base.js';
+import { go } from './book/fly.js';
+import { layout, place } from './book/layout.js';
+import { ahead, render } from './book/render.js';
+import { use } from './book/use.js';
+import { done } from './config.js';
+import { inks } from './ink/ink.js';
+import { popped, popRaf } from './model3d.js';
+import { labels } from './pages/labels.js';
+import { make } from './pages/make.js';
+import { stamps } from './tools/stamps.js';
+import { state } from './state.js';
+import { $ } from '../../base/lib/dom.js';
+import { Mats } from '../../view/mats/index.js';
+
+let size = '';
+
+export async function show() {
+  const my = state.doc,
+    fresh = state.dirty[my];
+  if (fresh) {
+    state.G = null;
+    st.innerHTML = `<p class="load">${my === 'a' ? 'Собираю альбом...' : 'Собираю бирки...'}</p>`;
+    if (document.fonts) await document.fonts.ready;
+    await Mats.ready();
+    await new Promise(r => setTimeout(r, 30));
+    if (state.dirty[my]) {
+      my === 'a' ? make() : labels();
+      state.dirty[my] = false;
+      state.reel = my === 'a' ? {} : state.reel;
+    }
+    if (my !== state.doc) return;
+  }
+  use();
+  stamps();
+  inks();
+  if (state.G && !fresh && state.G.el.isConnected && state.G.for === done[state.doc]) {
+    if (state.want) {
+      const n = state.want;
+      state.want = 0;
+      go(at(n));
+    }
+    return;
+  }
+  size = st.clientWidth + 'x' + (small() ? 0 : st.clientHeight);
+  if (state.want) {
+    state.G = { one: single() };
+    state.s = at(state.want);
+    state.want = 0;
+  }
+  render();
+}
+
+export function initShow() {
+  const ro = new ResizeObserver(() => {
+    const z = st.clientWidth + 'x' + (small() ? 0 : st.clientHeight);
+    if (state.dirty[state.doc] || $('p-album').hidden || !st.clientWidth || (z === size && state.G)) return;
+    size = z;
+    const n = state.G ? right(state.s) : 1;
+    if (state.tl && state.tl < 1) {
+      state.tl = popped ? 1 : 0;
+      cancelAnimationFrame(popRaf);
+    }
+    if (layout()) {
+      state.s = cl(at(Math.min(n, state.pages.length)), 0, last());
+      place();
+      ahead();
+    }
+  });
+  ro.observe(st);
+}

@@ -1,4 +1,4 @@
-/* Сборка: src/main.js -> app.js, src/css/main.css -> app.css, затем обновление индекса в docs/index */
+/* Сборка: src/main.js -> dist/app.js, src/css/main.css -> dist/app.css, затем обновление индекса в docs/index */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
@@ -23,13 +23,14 @@ async function make(entry, ext, options) {
 
 /* Содержимое собранных файлов: { имя: текст } */
 export const bundle = async () => ({
-  'app.js': await make('src/main.js', 'js', { format: 'iife', target: 'es2022' }),
-  'app.css': await make('src/css/main.css', 'css', { external: ['*.woff2'], target: 'chrome123' }),
+  'dist/app.js': await make('src/main.js', 'js', { format: 'iife', target: 'es2022' }),
+  'dist/app.css': await make('src/css/main.css', 'css', { external: ['*.woff2'], target: 'chrome123' }),
 });
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const out = await bundle();
   for (const [f, text] of Object.entries(out)) {
+    fs.mkdirSync('dist', { recursive: true });
     fs.writeFileSync(f, text);
     console.log(`${f}: ${Math.round(Buffer.byteLength(text) / 1024)} КБ`);
   }

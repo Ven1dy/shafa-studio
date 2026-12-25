@@ -1,6 +1,6 @@
-/* Проверка расчета для ниш 1600, 1650 и 1700 мм. Перезаписывает model.json. Код выхода 1, если есть ошибки */
+/* Проверка расчета для ниш 1600, 1650 и 1700 мм. Перезаписывает exports/model.json. Код выхода 1, если есть ошибки */
 import fs from 'node:fs';
-import { WC } from '../src/calc/index.js';
+import { WC } from '../src/core/calc/index.js';
 
 const DEEP_MIN = 0.05; // касание деталей без пересечения, мм
 let failed = 0;
@@ -85,7 +85,7 @@ checkSheets(Object.fromEntries(WC.MK.map(k => [k, WC.nest(b.rows, k, 400)])));
 report('детали в сборе', crossings(b.parts));
 checkJson(b, J);
 fs.writeFileSync(
-  'model.json',
+  'exports/model.json',
   '{"units":"mm","parts":[\n' + J.parts.map(p => JSON.stringify(p)).join(',\n') + '\n]}\n',
 );
 process.exitCode = failed ? 1 : 0;

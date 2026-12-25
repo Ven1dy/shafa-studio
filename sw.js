@@ -1,5 +1,5 @@
 /* Копия страницы для работы без интернета. Сначала сеть, при обрыве или долгом ответе берется сохраненный файл. */
-const BOX = 'garderob', WAIT = 4000, FILES = ['./', 'index.html', 'app.css', 'tex.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'vendor/three.min.js', 'vendor/OrbitControls.js', 'vendor/xlsx.full.min.js', 'vendor/golos-cyr.woff2', 'vendor/golos-lat.woff2'];
+const BOX = 'garderob', WAIT = 4000, FILES = ['./', 'index.html', 'dist/app.css', 'assets/textures/tex.js', 'dist/app.js', 'manifest.webmanifest', 'assets/icons/icon-192.png', 'vendor/three.min.js', 'vendor/OrbitControls.js', 'vendor/xlsx.full.min.js', 'assets/fonts/golos-cyr.woff2', 'assets/fonts/golos-lat.woff2'];
 let slow = 0; // после одного долгого ответа остальные файлы страницы берутся из копии, чтобы не смешать версии
 self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

@@ -10,7 +10,7 @@
 ## Имена пакетов в коде
 
 `WM` - модель, `WC` - расчет, `FX` - эффекты, `Mats` - материалы. `Scene`, `Film`, `Movie`, `Popup`, `Album`, `Shop`,
-`Draw`, `Out`, `Link`, `Store`, `Photo`, `Verify` соответствуют папкам в `src/`.
+`Draw`, `Out`, `Link`, `Store`, `Photo`, `Verify` соответствуют папкам `src/<уровень>/<пакет>/`.
 
 ## Результат `WC.build` (обычно `b`)
 

@@ -1,7 +1,7 @@
 /* Проверка обмера ниши, прогиба полок и допусков приемки. Код выхода 1, если есть ошибки */
 import assert from 'node:assert/strict';
-import { WC } from '../src/calc/index.js';
-import { Verify } from '../src/verify/index.js';
+import { WC } from '../src/core/calc/index.js';
+import { Verify } from '../src/core/verify/index.js';
 
 const near = (name, have, want, tolerance) =>
     assert.ok(Math.abs(have - want) <= tolerance, `${name}: ${have}, нужно ${want}`),
