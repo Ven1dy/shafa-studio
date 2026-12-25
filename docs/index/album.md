@@ -4,10 +4,10 @@
 
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
-| [anim/glint.js](../../src/sections/album/anim/glint.js) | 92 | Короткая анимация уже просмотренной страницы | `glint` |
+| [anim/glint.js](../../src/sections/album/anim/glint.js) | 116 | Короткая анимация уже просмотренной страницы | `glint` |
 | [anim/movie.js](../../src/sections/album/anim/movie.js) | 90 | Живые снимки: двери открываются, шкаф разбирается | `movie`, `rise` |
 | [anim/play-parts.js](../../src/sections/album/anim/play-parts.js) | 97 | Анимация страниц по видам: раскрой, детали, остальные | `playSheet`, `playParts`, `playRest` |
-| [anim/play.js](../../src/sections/album/anim/play.js) | 99 | Анимация страницы при первом показе | `halt`, `alive` |
+| [anim/play.js](../../src/sections/album/anim/play.js) | 107 | Анимация страницы при первом показе | `halt`, `alive` |
 | [book/base.js](../../src/sections/album/book/base.js) | 36 | Книга: цвета разделов, номера страниц и разворотов | `st`, `cl`, `ez`, `CLR`, `seen`, `slots`, `leaves`, `small`, `single`, `right`, `left`, `last`, `real`, `at`, `here`, `shift`, `press` |
 | [book/drag.js](../../src/sections/album/book/drag.js) | 44 | Движение указателя над книгой: угол страницы, поворот модели | `liftCorner`, `turnModel` |
 | [book/flip.js](../../src/sections/album/book/flip.js) | 100 | Перелистывание | `begin`, `pose`, `end`, `finish` |
@@ -15,7 +15,8 @@
 | [book/layout.js](../../src/sections/album/book/layout.js) | 101 | Размер книги, неподвижные страницы, закладки | `layout`, `place` |
 | [book/leaf.js](../../src/sections/album/book/leaf.js) | 92 | Перелистываемый лист и его изгиб | `leaf`, `bend` |
 | [book/peek.js](../../src/sections/album/book/peek.js) | 132 | Приподнятый угол страницы | `lift`, `settle`, `unpeek`, `takePeek`, `initBookPeek` |
-| [book/pointer.js](../../src/sections/album/book/pointer.js) | 146 | Перелистывание мышью и пальцем | `dr`, `spot`, `initBookPointer` |
+| [book/pointer-move.js](../../src/sections/album/book/pointer-move.js) | 51 | Движение указателя по окну: прокрутка увеличенной страницы и перелистывание за указателем | `pointerMove` |
+| [book/pointer.js](../../src/sections/album/book/pointer.js) | 111 | Перелистывание мышью и пальцем | `dr`, `spot`, `initBookPointer` |
 | [book/render.js](../../src/sections/album/book/render.js) | 81 | Вывод разворота и подготовка соседних | `drop`, `lower`, `render`, `ahead` |
 | [book/slots.js](../../src/sections/album/book/slots.js) | 29 | Копии страниц для разворотов | `paper`, `slot`, `put` |
 | [book/use.js](../../src/sections/album/book/use.js) | 10 | Выбор готового документа | `use` |
@@ -27,18 +28,20 @@
 | [model3d.js](../../src/sections/album/model3d.js) | 103 | Модель над книгой | `popped`, `popRaf`, `stance`, `scene3`, `pop`, `flat` |
 | [pages/band.js](../../src/sections/album/pages/band.js) | 19 | Полосы материалов на обложке альбома | `band` |
 | [pages/blocks.js](../../src/sections/album/pages/blocks.js) | 41 | Блоки страниц: таблицы, отметки, раскладка по высоте | `tb`, `tbn`, `mkb`, `seal`, `bk`, `add`, `measure` |
-| [pages/hardware.js](../../src/sections/album/pages/hardware.js) | 94 | Страницы: петли и направляющие | `schemes` |
+| [pages/hardware.js](../../src/sections/album/pages/hardware.js) | 113 | Страницы: петли и направляющие | `schemes` |
 | [pages/labels.js](../../src/sections/album/pages/labels.js) | 55 | Бирки: 24 на лист, 70 x 37 мм, в порядке раскроя | `labels` |
 | [pages/make.js](../../src/sections/album/pages/make.js) | 41 | Сборка альбома: порядок страниц и содержание | `make` |
 | [pages/part.js](../../src/sections/album/pages/part.js) | 39 | Страницы: деталь с картой отверстий | `partBlock` |
 | [pages/sections.js](../../src/sections/album/pages/sections.js) | 146 | Страницы: обложка, материалы, раскрой, детали | `firstPages`, `materialPages`, `sheetPages`, `partPages` |
 | [pages/steps.js](../../src/sections/album/pages/steps.js) | 56 | Страницы: фурнитура, шаги сборки, проверка, содержание | `stepPages`, `checkPages` |
 | [pages/svg.js](../../src/sections/album/pages/svg.js) | 65 | Чертежи для страниц: проекции, размеры, место детали в шкафу | `dimH`, `dimV`, `elev`, `svg`, `inRoom`, `locDefs`, `loc` |
-| [pages/views.js](../../src/sections/album/pages/views.js) | 114 | Страницы: виды и план | `views` |
+| [pages/views-svg.js](../../src/sections/album/pages/views-svg.js) | 109 | Чертежи видов: спереди с фасадами и без них, из комнаты, план | `closedView`, `insideView`, `roomView`, `planView` |
+| [pages/views.js](../../src/sections/album/pages/views.js) | 45 | Страницы: виды и план | `views` |
 | [show.js](../../src/sections/album/show.js) | 72 | Показ раздела и изменение размера окна | `show`, `initShow` |
 | [sound.js](../../src/sections/album/sound.js) | 37 | Звук страниц | `rustle` |
 | [state.js](../../src/sections/album/state.js) | 34 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
-| [tools/dock.js](../../src/sections/album/tools/dock.js) | 127 | Нижняя панель альбома | `stop`, `initDock` |
+| [tools/dock-bar.js](../../src/sections/album/tools/dock-bar.js) | 51 | Нижняя панель альбома: поле номера страницы и ползунок с уменьшенной страницей | `enterPage`, `selectNumber`, `showPeek`, `seekPage`, `hidePeek` |
+| [tools/dock.js](../../src/sections/album/tools/dock.js) | 112 | Нижняя панель альбома | `stop`, `initDock` |
 | [tools/jump.js](../../src/sections/album/tools/jump.js) | 63 | Переходы по ссылкам внутри альбома | `jump`, `spot1`, `initJump` |
 | [tools/keys.js](../../src/sections/album/tools/keys.js) | 89 | Клавиши, полный экран, выбор документа | `pickDoc`, `initKeys` |
 | [tools/lens.js](../../src/sections/album/tools/lens.js) | 56 | Лупа | `lensOn`, `glass`, `lensFill`, `lensMove`, `lens` |

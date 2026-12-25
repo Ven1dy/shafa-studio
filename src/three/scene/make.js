@@ -66,6 +66,11 @@ export function make() {
   initLoadMode();
   initTools();
   initStart();
+  return commands();
+}
+
+/* Команды сцены для остальных пакетов */
+function commands() {
   return {
     tool,
     burst,
@@ -78,17 +83,8 @@ export function make() {
     get hidden() {
       return hidden.size;
     },
-    hide() {
-      if (state.sel) {
-        state.sel.forEach(m => hidden.add(m));
-        mark(null);
-      }
-    },
-    unhide() {
-      hidden.clear();
-      apply();
-      draw();
-    },
+    hide,
+    unhide,
     key,
     photo,
     wear,
@@ -111,22 +107,37 @@ export function make() {
       return state.items;
     },
     vis,
-    // снимок для альбома: вид, доли открытия, разборка
-    shot(name, w, h, o) {
-      o = o || {};
-      const { keep, v } = rememberStage(name);
-      const { led0, ed0 } = poseStage(w, h, o, v);
-      const pk = pickParts(o);
-      apply();
-      place();
-      if (PH && state.slow < 6) {
-        PH.begin(w, h);
-        for (let i = 0; i < (o.n || 128); i++) PH.sample(C);
-        PH.present(1);
-      } else R.render(S, C);
-      const u = R.domElement.toDataURL('image/jpeg', 0.9);
-      restoreStage(keep, led0, ed0, pk);
-      return u;
-    },
+    shot,
   };
+}
+
+function hide() {
+  if (state.sel) {
+    state.sel.forEach(m => hidden.add(m));
+    mark(null);
+  }
+}
+
+function unhide() {
+  hidden.clear();
+  apply();
+  draw();
+}
+
+/* Снимок для альбома: вид, доли открытия, разборка */
+function shot(name, w, h, o) {
+  o = o || {};
+  const { keep, v } = rememberStage(name);
+  const { led0, ed0 } = poseStage(w, h, o, v);
+  const pk = pickParts(o);
+  apply();
+  place();
+  if (PH && state.slow < 6) {
+    PH.begin(w, h);
+    for (let i = 0; i < (o.n || 128); i++) PH.sample(C);
+    PH.present(1);
+  } else R.render(S, C);
+  const u = R.domElement.toDataURL('image/jpeg', 0.9);
+  restoreStage(keep, led0, ed0, pk);
+  return u;
 }

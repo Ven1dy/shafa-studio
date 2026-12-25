@@ -1,9 +1,8 @@
 /* Студийный пол, кольцо и контровой свет */
 
-/* Темная студия: круглый пол с подсветкой, тень и кольцо */
-export function studio(S, r) {
-  const g = new THREE.Group(),
-    c = document.createElement('canvas');
+/* Текстура пола: светлое пятно в центре, к краю темнее */
+function floorTexture() {
+  const c = document.createElement('canvas');
   c.width = c.height = 512;
   const x = c.getContext('2d'),
     l = x.createRadialGradient(256, 256, 0, 256, 256, 256);
@@ -15,8 +14,12 @@ export function studio(S, r) {
   x.fillRect(0, 0, 512, 512);
   const t = new THREE.CanvasTexture(c);
   t.encoding = THREE.sRGBEncoding;
-  const R0 = r || 9500,
-    fl = new THREE.Mesh(
+  return t;
+}
+
+/* Круглый пол fl с текстурой t и приемник тени sh над ним, радиус R0 */
+function floorMeshes(t, R0) {
+  const fl = new THREE.Mesh(
       new THREE.CircleGeometry(R0, 72),
       new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.8 }),
     ),
@@ -27,7 +30,11 @@ export function studio(S, r) {
   sh.receiveShadow = true;
   fl.renderOrder = -3;
   sh.renderOrder = -2;
-  g.add(fl, sh);
+  return { fl, sh };
+}
+
+/* Светящееся кольцо на полу: радиус 1, размер задает scale */
+function ringMesh() {
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.86, 1, 96),
     new THREE.MeshBasicMaterial({
@@ -41,11 +48,12 @@ export function studio(S, r) {
   ring.rotation.x = -Math.PI / 2;
   ring.position.set(825, 4, -200);
   ring.visible = false;
-  g.add(ring);
-  g.visible = false;
-  S.add(g);
-  // контровой свет: холодный сзади слева, теплый сзади справа; источники есть всегда, меняется только сила
-  const rl = [
+  return ring;
+}
+
+/* Контровой свет: холодный сзади слева, теплый сзади справа; источники есть всегда, меняется только сила */
+function rimLights(S) {
+  return [
     [0x9cc4ff, -4200, 3600, -5200],
     [0xffb067, 6500, 2600, -3800],
   ].map(q => {
@@ -55,6 +63,18 @@ export function studio(S, r) {
     S.add(d, d.target);
     return d;
   });
+}
+
+/* Темная студия: круглый пол с подсветкой, тень и кольцо */
+export function studio(S, r) {
+  const g = new THREE.Group(),
+    { fl, sh } = floorMeshes(floorTexture(), r || 9500);
+  g.add(fl, sh);
+  const ring = ringMesh();
+  g.add(ring);
+  g.visible = false;
+  S.add(g);
+  const rl = rimLights(S);
   return {
     g,
     glass(k) {

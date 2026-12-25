@@ -12,9 +12,9 @@
   gap: 6px;
   padding: 7px;
   border-radius: 16px;
-  background: #232427f2;
-  border: 1px solid #ffffff1f;
-  box-shadow: 0 14px 44px #000a;
+  background: var(--panel-95);
+  border: 1px solid var(--white-12);
+  box-shadow: 0 14px 44px var(--shade-67);
   transition:
     opacity 0.4s,
     translate 0.4s;
@@ -37,7 +37,7 @@
   border-radius: 10px;
 }
 #aDock button:hover {
-  background: #ffffff17;
+  background: var(--white-9);
 }
 #aDock button:disabled {
   opacity: 0.3;
@@ -45,8 +45,8 @@
   background: none;
 }
 #aDock button[aria-pressed='true'] {
-  background: #ffb765;
-  color: #221a12;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 #aDock svg {
   width: 22px;
@@ -61,18 +61,18 @@
   display: flex;
   gap: 9px;
   background: var(--van);
-  color: #2a2018;
+  color: var(--van-ink);
   padding: 0 15px 0 12px;
   font-weight: 500;
 }
 #aDock #aToc:hover {
-  background: #fff;
+  background: var(--white);
 }
 #aDock #aToc[aria-expanded='true'] {
-  background: #ffb765;
+  background: var(--accent);
 }
 #aDock .seg {
-  background: #ffffff12;
+  background: var(--white-7);
 }
 #aDock .seg button {
   min-height: 38px;

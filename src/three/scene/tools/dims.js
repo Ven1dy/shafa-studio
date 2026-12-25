@@ -3,6 +3,48 @@ import { wipe } from '../parts/place.js';
 import { S } from '../render/stage.js';
 import { state } from '../state.js';
 
+/* Подпись размера t посередине отрезка p-q: число на белой плашке */
+function label(p, q, t) {
+  const c = document.createElement('canvas'),
+    x = c.getContext('2d');
+  c.width = 256;
+  c.height = 96;
+  x.fillStyle = '#fff';
+  x.fillRect(0, 0, 256, 96);
+  x.fillStyle = '#a80f22';
+  x.font = '600 64px "Golos Text",sans-serif';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillText(String(t).replace('.', ','), 128, 52);
+  const tx = new THREE.CanvasTexture(c);
+  tx.encoding = THREE.sRGBEncoding;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false }));
+  s.scale.set(290, 109, 1);
+  s.position.set((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2);
+  s.renderOrder = 10;
+  return s;
+}
+
+/* Размер: отрезок p-q, точки на концах и подпись t. only - размер виден только в ракурсах сверху и сзади */
+function dimension(materials, p, q, t, only) {
+  const g = new THREE.Group();
+  g.userData.only = only;
+  const l = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...p), new THREE.Vector3(...q)]),
+    materials.line,
+  );
+  l.renderOrder = 9;
+  g.add(l);
+  for (const e of [p, q]) {
+    const k = new THREE.Mesh(new THREE.SphereGeometry(9, 8, 8), materials.dot);
+    k.position.set(...e);
+    k.renderOrder = 9;
+    g.add(k);
+  }
+  g.add(label(p, q, t));
+  return g;
+}
+
 export function mkDims() {
   if (state.dims) {
     wipe(state.dims, true);
@@ -12,43 +54,11 @@ export function mkDims() {
   const W = state.b.W,
     H = state.b.p.H,
     LP = state.b.LP,
-    lm = new THREE.LineBasicMaterial({ color: 0xc4142b, depthTest: false }),
-    dm = new THREE.MeshBasicMaterial({ color: 0xc4142b, depthTest: false });
-  const d = (p, q, t, only) => {
-    const g = new THREE.Group();
-    g.userData.only = only;
-    const l = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...p), new THREE.Vector3(...q)]),
-      lm,
-    );
-    l.renderOrder = 9;
-    g.add(l);
-    for (const e of [p, q]) {
-      const k = new THREE.Mesh(new THREE.SphereGeometry(9, 8, 8), dm);
-      k.position.set(...e);
-      k.renderOrder = 9;
-      g.add(k);
-    }
-    const c = document.createElement('canvas'),
-      x = c.getContext('2d');
-    c.width = 256;
-    c.height = 96;
-    x.fillStyle = '#fff';
-    x.fillRect(0, 0, 256, 96);
-    x.fillStyle = '#a80f22';
-    x.font = '600 64px "Golos Text",sans-serif';
-    x.textAlign = 'center';
-    x.textBaseline = 'middle';
-    x.fillText(String(t).replace('.', ','), 128, 52);
-    const tx = new THREE.CanvasTexture(c);
-    tx.encoding = THREE.sRGBEncoding;
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false }));
-    s.scale.set(290, 109, 1);
-    s.position.set((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2);
-    s.renderOrder = 10;
-    g.add(s);
-    state.dims.add(g);
-  };
+    materials = {
+      line: new THREE.LineBasicMaterial({ color: 0xc4142b, depthTest: false }),
+      dot: new THREE.MeshBasicMaterial({ color: 0xc4142b, depthTest: false }),
+    };
+  const d = (p, q, t, only) => state.dims.add(dimension(materials, p, q, t, only));
   d([0, H - 60, 30], [W, H - 60, 30], W);
   d([W + 90, 0, 30], [W + 90, 2100, 30], 2100);
   d([W + 90, 2100, 30], [W + 90, H, 30], H - 2100);

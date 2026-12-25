@@ -3,7 +3,7 @@
 .ck[aria-pressed='true'] {
   background: var(--good);
   border-color: var(--good);
-  color: #fff;
+  color: var(--white);
 }
 .ck {
   flex: none;

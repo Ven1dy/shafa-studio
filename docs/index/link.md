@@ -9,4 +9,4 @@
 | [offline.js](../../src/base/link/offline.js) | 31 | Работа без интернета: подключение sw.js | `saved`, `onSave`, `initOffline` |
 | [qr-steps.js](../../src/base/link/qr-steps.js) | 110 | QR-код: данные, служебные области, выбор маски | `qrBytes`, `qrVersion`, `qrFill`, `qrCost` |
 | [qr-tables.js](../../src/base/link/qr-tables.js) | 72 | QR-код: таблицы, коррекция ошибок, маски | `EC`, `raw`, `room`, `poly`, `rest`, `align`, `MASK` |
-| [qr.js](../../src/base/link/qr.js) | 97 | QR-код: матрица и SVG | `qr`, `svg` |
+| [qr.js](../../src/base/link/qr.js) | 116 | QR-код: матрица и SVG | `qr`, `svg` |

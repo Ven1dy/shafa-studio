@@ -50,66 +50,73 @@ export const picked = q => {
   if (a && innerWidth > 760) a.scrollIntoView({ block: 'nearest' });
 };
 
+/* Клавиши инструментов 3D и кнопок под окном: код клавиши - data-t инструмента или id кнопки */
+const TOOL_KEYS = {
+  KeyR: 'tape',
+  KeyS: 'cut',
+  KeyX: 'xray',
+  KeyV: 'things',
+  KeyL: 'eve',
+  KeyP: 'walk',
+  KeyI: 'led',
+  KeyK: 'shelf',
+  KeyG: 'load',
+};
+const BUTTON_KEYS = { KeyD: 'bDoors', KeyB: 'bDraw', KeyN: 'bTum', KeyM: 'bDim', KeyE: 'bBoom', KeyT: 'bTags' };
+
+async function toolClick(e) {
+  const x = e.target.closest('button');
+  if (!x) return;
+  const d = x.dataset;
+  if (d.t) {
+    const on = Scene.tool(d.t);
+    say3(
+      !on
+        ? ''
+        : d.t === 'led'
+          ? `Лента под полками, ${nf(Scene.led)} м.${state.b.p.doors ? ' Горит, когда двери открыты.' : ''} В закупку не входит.`
+          : (HINT[d.t] || '').replace('дверь или ', state.b.p.doors ? '$&' : ''),
+    );
+  } else if (d.do === 'help') $('help').showModal();
+  else if (d.do === 'ar') $('ar').showModal();
+  else if (d.do === 'full') full();
+  else if (d.do === 'photo') {
+    say3('Готовлю снимок...');
+    const f = await Scene.photo();
+    if (f) await save('garderob-3d.png', f);
+    say3($('msg').textContent);
+  }
+}
+
+/* Клавиши действуют только в разделе 3D, без открытого окна и не в поле ввода текста */
+function keyDown(e) {
+  if (
+    $('p-model').hidden ||
+    document.querySelector('dialog[open]') ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !/^(range|checkbox)$/.test(e.target.type))
+  )
+    return;
+  const c = e.code;
+  if (TOOL_KEYS[c]) $('tools').querySelector(`[data-t=${TOOL_KEYS[c]}]`).click();
+  else if (BUTTON_KEYS[c]) $(BUTTON_KEYS[c]).click();
+  else if (c === 'KeyF' && document.fullscreenEnabled) full();
+  else if (/^Digit[1-6]$/.test(c)) Scene.key(c[5]);
+  else if (c === 'Escape') {
+    Scene.key(c);
+  } else return;
+  e.preventDefault();
+}
+
 export function initModelTools() {
-  $('tools').onclick = async e => {
-    const x = e.target.closest('button');
-    if (!x) return;
-    const d = x.dataset;
-    if (d.t) {
-      const on = Scene.tool(d.t);
-      say3(
-        !on
-          ? ''
-          : d.t === 'led'
-            ? `Лента под полками, ${nf(Scene.led)} м.${state.b.p.doors ? ' Горит, когда двери открыты.' : ''} В закупку не входит.`
-            : (HINT[d.t] || '').replace('дверь или ', state.b.p.doors ? '$&' : ''),
-      );
-    } else if (d.do === 'help') $('help').showModal();
-    else if (d.do === 'ar') $('ar').showModal();
-    else if (d.do === 'full') full();
-    else if (d.do === 'photo') {
-      say3('Готовлю снимок...');
-      const f = await Scene.photo();
-      if (f) await save('garderob-3d.png', f);
-      say3($('msg').textContent);
-    }
-  };
+  $('tools').onclick = toolClick;
   if (!document.fullscreenEnabled) $('tools').querySelector('[data-do=full]').hidden = true;
   $('helpX').onclick = () => $('help').close();
   $('help').onclick = e => {
     if (e.target === $('help')) $('help').close();
   };
-  addEventListener('keydown', e => {
-    if (
-      $('p-model').hidden ||
-      document.querySelector('dialog[open]') ||
-      e.ctrlKey ||
-      e.metaKey ||
-      e.altKey ||
-      (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !/^(range|checkbox)$/.test(e.target.type))
-    )
-      return;
-    const c = e.code,
-      T1 = {
-        KeyR: 'tape',
-        KeyS: 'cut',
-        KeyX: 'xray',
-        KeyV: 'things',
-        KeyL: 'eve',
-        KeyP: 'walk',
-        KeyI: 'led',
-        KeyK: 'shelf',
-        KeyG: 'load',
-      },
-      B1 = { KeyD: 'bDoors', KeyB: 'bDraw', KeyN: 'bTum', KeyM: 'bDim', KeyE: 'bBoom', KeyT: 'bTags' };
-    if (T1[c]) $('tools').querySelector(`[data-t=${T1[c]}]`).click();
-    else if (B1[c]) $(B1[c]).click();
-    else if (c === 'KeyF' && document.fullscreenEnabled) full();
-    else if (/^Digit[1-6]$/.test(c)) Scene.key(c[5]);
-    else if (c === 'Escape') {
-      Scene.key(c);
-    } else return;
-    e.preventDefault();
-  });
+  addEventListener('keydown', keyDown);
   $('q2').oninput = groups2;
 }

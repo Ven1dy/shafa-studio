@@ -1,18 +1,16 @@
 /* Перелистывание мышью и пальцем */
 import { movie } from '../anim/movie.js';
-import { st, last, cl, real, right } from './base.js';
-import { liftCorner, turnModel } from './drag.js';
-import { finish, begin, pose } from './flip.js';
+import { st, last, real, right } from './base.js';
 import { fly, turn } from './fly.js';
-import { settle, unpeek } from './peek.js';
+import { settle } from './peek.js';
+import { pointerMove } from './pointer-move.js';
 import { stop } from '../tools/dock.js';
-import { inkDown, inkMove, inkUp } from '../ink/draw.js';
+import { inkDown, inkUp } from '../ink/draw.js';
 import { jump } from '../tools/jump.js';
-import { lensOn, lensMove, glass } from '../tools/lens.js';
+import { glass } from '../tools/lens.js';
 import { popped } from '../model3d.js';
 import { partAt, note, light, hover } from '../tools/notes.js';
 import { state } from '../state.js';
-import { $, calm } from '../../../base/lib/dom.js';
 import { Popup } from '../../../three/popup/index.js';
 
 export let dr = null;
@@ -70,77 +68,44 @@ const up = e => {
   );
 };
 
+/* Нажатие: запоминает точку и то, что под указателем, решение о действии принимается при отпускании */
+function down(e) {
+  if (!state.G || e.button || e.target.closest('button')) return;
+  stop();
+  if (state.pencil) return inkDown(e);
+  const p = spot(e),
+    on = q => (state.peek ? null : e.target.closest(q)); // под поднятым углом лежит уже следующая страница
+  dr = {
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    sx: st.scrollLeft,
+    sy: st.scrollTop,
+    p,
+    go: on('[data-go]'),
+    no: on('[data-n]:not(.pg)'),
+    spin: popped,
+    live: on('.live'),
+    t: e.timeStamp,
+    v: 0,
+    lx: e.clientX,
+  };
+}
+
+/* Указатель ушел с книги: угол опускается, подсказка и лупа скрываются */
+function leave() {
+  if (!dr) settle();
+  note('');
+  light(0);
+  glass.hidden = true;
+}
+
 export function initBookPointer() {
-  st.addEventListener('pointerdown', e => {
-    if (!state.G || e.button || e.target.closest('button')) return;
-    stop();
-    if (state.pencil) return inkDown(e);
-    const p = spot(e),
-      on = q => (state.peek ? null : e.target.closest(q)); // под поднятым углом лежит уже следующая страница
-    dr = {
-      id: e.pointerId,
-      x: e.clientX,
-      y: e.clientY,
-      sx: st.scrollLeft,
-      sy: st.scrollTop,
-      p,
-      go: on('[data-go]'),
-      no: on('[data-n]:not(.pg)'),
-      spin: popped,
-      live: on('.live'),
-      t: e.timeStamp,
-      v: 0,
-      lx: e.clientX,
-    };
-  });
-  addEventListener('pointermove', e => {
-    if (!state.G || $('p-album').hidden) return;
-    if (state.draws) return inkMove(e);
-    if (lensOn) lensMove(e);
-    if (!dr) {
-      return liftCorner(e);
-    }
-    if (e.pointerId !== dr.id) return;
-    const dx = e.clientX - dr.x,
-      dy = e.clientY - dr.y;
-    if (dr.spin) {
-      return turnModel(e, dx, dy);
-    }
-    dr.v = 0.7 * dr.v + (0.3 * (e.clientX - dr.lx)) / Math.max(1, e.timeStamp - dr.t);
-    dr.t = e.timeStamp;
-    dr.lx = e.clientX;
-    if (state.zoom) {
-      if (e.pointerType === 'mouse') {
-        st.scrollLeft = dr.sx - dx;
-        st.scrollTop = dr.sy - dy;
-      }
-      if (Math.abs(dx) + Math.abs(dy) > 6) dr.moved = true;
-      return;
-    }
-    if (!dr.F) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
-      dr.moved = true;
-      const f = dx < 0;
-      if (calm.matches || (f ? state.s >= last() : state.s <= 0)) return;
-      unpeek();
-      finish();
-      if (f ? state.s >= last() : state.s <= 0) return;
-      dr.F = begin(f ? state.s + 1 : state.s - 1, true);
-      dr.f = f;
-      try {
-        st.setPointerCapture(e.pointerId);
-      } catch (x) {}
-    }
-    if (state.fl === dr.F) pose(dr.F, [cl((dr.f ? -dx : dx) / (state.G.pw * (state.G.one ? 1 : 1.55)), 0, 1)]);
-  });
+  st.addEventListener('pointerdown', down);
+  addEventListener('pointermove', pointerMove);
   addEventListener('pointerup', up);
   addEventListener('pointercancel', up);
-  st.addEventListener('pointerleave', () => {
-    if (!dr) settle();
-    note('');
-    light(0);
-    glass.hidden = true;
-  });
+  st.addEventListener('pointerleave', leave);
   st.addEventListener('pointermove', hover);
   st.addEventListener('dragstart', e => e.preventDefault());
 }

@@ -7,7 +7,7 @@
   align-items: center;
   padding: 10px 20px;
   background: #454648;
-  color: #fff;
+  color: var(--white);
 }
 .abar button {
   border-color: #7d7f82;
@@ -15,7 +15,7 @@
 }
 .abar button[aria-pressed='true'] {
   background: var(--van);
-  color: #2a2018;
+  color: var(--van-ink);
 }
 .abar .seg {
   background: #5b5d60;
@@ -30,7 +30,7 @@
   text-align: center;
   border: 0;
   border-radius: 6px;
-  background: #fff;
+  background: var(--white);
   color: #222;
   font-size: 16px;
 }
@@ -54,20 +54,20 @@
   display: flex;
   flex: none;
   box-shadow:
-    0 0 0 1px #0002,
-    6px 6px 0 -2px #fff,
+    0 0 0 1px var(--shade-13),
+    6px 6px 0 -2px var(--white),
     7px 7px 0 -2px #bbb,
-    12px 12px 0 -4px #fff,
+    12px 12px 0 -4px var(--white),
     13px 13px 0 -4px #bbb,
-    0 14px 34px #0005;
+    0 14px 34px var(--shade-33);
 }
 .slot {
   overflow: hidden;
   position: relative;
-  background: #fff;
+  background: var(--white);
 }
 .slot + .slot {
-  border-left: 1px solid #c9c9c9;
+  border-left: 1px solid var(--sheet-line);
 }
 .slot::after {
   content: '';
@@ -76,10 +76,10 @@
   pointer-events: none;
 }
 .spread.two2 .slot:first-child::after {
-  background: linear-gradient(270deg, #0002, #0000 9%);
+  background: linear-gradient(270deg, var(--shade-13), var(--shade-0) 9%);
 }
 .spread.two2 .slot:last-child::after {
-  background: linear-gradient(90deg, #0002, #0000 9%);
+  background: linear-gradient(90deg, var(--shade-13), var(--shade-0) 9%);
 }
 #pages {
   position: absolute;

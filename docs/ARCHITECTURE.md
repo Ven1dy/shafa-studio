@@ -25,6 +25,10 @@ src/main.js      -> esbuild -> dist/app.js
 src/css/main.css -> esbuild -> dist/app.css
 ```
 
+Последний `<script type="module">` в `index.html` - единственный код страницы вне `src`. На claude.ai он через
+`claude.hot` запоминает значения полей ввода, которые изменил пользователь, и возвращает их после обновления страницы.
+Без `claude.hot` скрипт только отслеживает ввод и на страницу не влияет. В сборку и в `npm run check` он не входит.
+
 ## Поток данных
 
 ```
@@ -51,9 +55,9 @@ src/css/main.css -> esbuild -> dist/app.css
 | Уровень | Папка | Пакеты | От чего зависят |
 |---|---|---|---|
 | Основа | `base/` | `lib`, `store`, `fx`, `photo`, `link` | от `lib` |
-| Расчет | `core/` | `model`, `calc`, `verify`, `out`, `price` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
+| Расчет | `core/` | `model`, `calc`, `verify`, `out`, `price` | от `lib` и друг от друга, без доступа к странице: выполняются в Node (проверка) |
 | Вывод | `view/` | `mats`, `draw` | от расчета и основы |
-| 3D | `three/` | `scene`, `movie`, `film`, `popup` | от вывода и расчета |
+| 3D | `three/` | `scene`, `movie`, `film`, `popup` | от вывода, расчета и основы (`lib`, `fx`, `photo`) |
 | Разделы | `sections/` | `album`, `shop`, `side`, `portal` | от всех уровней выше |
 
 Состав каждого пакета - в [index/README.md](index/README.md).

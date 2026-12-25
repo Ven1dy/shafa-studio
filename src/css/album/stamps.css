@@ -15,7 +15,7 @@
   white-space: nowrap;
 }
 .pg h4 a {
-  color: #fff;
+  color: var(--white);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -39,15 +39,15 @@
   font-weight: 500;
   padding: 3px 9px 3px 7px;
   border-radius: 5px;
-  background: #fff;
-  color: #222325;
+  background: var(--white);
+  color: var(--paper-ink);
   cursor: pointer;
 }
 .mkb::before {
   content: '';
   width: 13px;
   height: 13px;
-  border: 2px solid #707070;
+  border: 2px solid var(--paper-grey);
   border-radius: 3px;
 }
 .mkb::after {
@@ -59,23 +59,23 @@
 }
 .mkb.done::before {
   border-color: #0d6f5f;
-  background: #0d6f5f linear-gradient(135deg, #fff0 45%, #fff 45% 60%, #fff0 60%);
+  background: #0d6f5f linear-gradient(135deg, var(--white-0) 45%, var(--white) 45% 60%, var(--white-0) 60%);
 }
 .mkb.done::after {
   content: 'Отмечено';
 }
 .mkb:hover {
-  box-shadow: 0 0 0 3px #ffb765;
+  box-shadow: 0 0 0 3px var(--accent);
 }
 .mkb:focus-visible {
-  outline: 3px solid #b8142a;
+  outline: 3px solid var(--red-fixed);
   outline-offset: 2px;
 }
 .steps .mkb {
   position: absolute;
   right: 8px;
   top: 8px;
-  box-shadow: 0 1px 6px #0006;
+  box-shadow: 0 1px 6px var(--shade-40);
 }
 .seal {
   position: absolute;
@@ -84,15 +84,15 @@
   display: none;
   transform: rotate(-11deg);
   pointer-events: none;
-  color: #b8142a;
+  color: var(--red-fixed);
   border: 5px solid;
   border-radius: 12px;
   padding: 3px;
   opacity: 0.86;
   mix-blend-mode: multiply;
   font-style: normal;
-  -webkit-mask: repeating-radial-gradient(circle at 30% 140%, #000 0 5px, #000c 6px 7px);
-  mask: repeating-radial-gradient(circle at 30% 140%, #000 0 5px, #000c 6px 7px);
+  -webkit-mask: repeating-radial-gradient(circle at 30% 140%, var(--black) 0 5px, var(--shade-80) 6px 7px);
+  mask: repeating-radial-gradient(circle at 30% 140%, var(--black) 0 5px, var(--shade-80) 6px 7px);
 }
 .seal.done {
   display: block;
@@ -112,7 +112,7 @@
   left: 16px;
   bottom: auto;
   top: 118px;
-  color: #fff;
+  color: var(--white);
   background: #b8142ad9;
   mix-blend-mode: normal;
 }

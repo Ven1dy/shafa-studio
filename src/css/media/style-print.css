@@ -9,7 +9,7 @@
     height: auto;
     overflow: visible;
     display: block;
-    background: #fff;
+    background: var(--white);
   }
   body > *:not(#pages) {
     display: none !important;

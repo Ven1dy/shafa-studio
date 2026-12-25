@@ -8,8 +8,8 @@
   padding: 10px 14px;
   border-radius: 10px;
   background: #232427f7;
-  color: #f4efe7;
-  border: 1px solid #ffffff2b;
+  color: var(--dark-ink);
+  border: 1px solid var(--white-17);
   box-shadow: 0 10px 34px #000b;
   font-size: 14px;
   line-height: 1.4;
@@ -21,13 +21,13 @@
 }
 #aTip i {
   font-style: normal;
-  color: #ffb765;
+  color: var(--accent);
 }
 #aTip .dot {
   width: 11px;
   height: 11px;
   margin-right: 7px;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px var(--white);
 }
 #aBack,
 #aMsg {
@@ -40,18 +40,18 @@
   border: 0;
   border-radius: 24px;
   min-height: 46px;
-  background: #ffb765;
-  color: #221a12;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 500;
-  box-shadow: 0 10px 34px #000a;
+  box-shadow: 0 10px 34px var(--shade-67);
   animation: msg 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 #aMsg {
   display: grid;
   place-items: center;
-  background: #232427;
-  color: #fff;
-  border: 1px solid #ffffff2b;
+  background: var(--panel);
+  color: var(--white);
+  border: 1px solid var(--white-17);
   pointer-events: none;
   bottom: calc(var(--foot) + 48px);
 }

@@ -18,17 +18,17 @@
   min-height: 44px;
   padding: 0 16px 0 14px;
   border-radius: 22px;
-  background: #26282b;
-  color: #fff;
+  background: var(--hud);
+  color: var(--white);
   font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 4px 18px #0005;
+  box-shadow: 0 4px 18px var(--shade-33);
 }
 #lTags input {
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: #ffb765;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 #lTags:hover {
@@ -48,9 +48,9 @@
   min-height: 30px;
   padding: 0 12px;
   font-size: 14px;
-  color: #fff;
-  background: #26282bd9;
-  border: 1px solid #ffffff2e;
+  color: var(--white);
+  background: var(--hud-85);
+  border: 1px solid var(--white-18);
   border-radius: 15px;
   animation: pop 0.45s both;
 }
@@ -61,12 +61,12 @@
   top: 100%;
   width: 1px;
   height: 26px;
-  background: linear-gradient(#ffb765, #ffb76500);
+  background: linear-gradient(var(--accent), #ffb76500);
 }
 #tags button:hover {
-  background: #ffb765;
-  color: #221a12;
-  border-color: #ffb765;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 @keyframes pop {
   from {
@@ -90,11 +90,11 @@
   min-height: 44px;
   padding: 0 18px 0 12px;
   border-radius: 22px;
-  background: #26282b;
-  color: #fff;
+  background: var(--hud);
+  color: var(--white);
   text-decoration: none;
   font-weight: 500;
-  box-shadow: 0 4px 18px #0005;
+  box-shadow: 0 4px 18px var(--shade-33);
   transition:
     background 0.2s,
     color 0.2s;
@@ -102,15 +102,15 @@
 #toFilm svg {
   width: 24px;
   height: 24px;
-  fill: #ffb765;
+  fill: var(--accent);
   transition: fill 0.2s;
 }
 #toFilm:hover {
-  background: #ffb765;
-  color: #221a12;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 #toFilm:hover svg {
-  fill: #221a12;
+  fill: var(--accent-ink);
 }
 #cutbar:not([hidden]) ~ #toFilm {
   display: none;

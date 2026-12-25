@@ -23,7 +23,7 @@
 | [base/layout.css](../../src/css/base/layout.css) | 80 | Шапка, вкладки, рабочая область и боковая панель |
 | [base/page.css](../../src/css/base/page.css) | 107 | Текст, кнопки, поля, фокус |
 | [base/tables.css](../../src/css/base/tables.css) | 133 | Таблицы, числа, материалы, параметры |
-| [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
+| [base/theme.css](../../src/css/base/theme.css) | 97 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
 | [film/film.css](../../src/css/film/film.css) | 107 | Анимация и фильм |
 | [main.css](../../src/css/main.css) | 60 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
 | [media/book-narrow.css](../../src/css/media/book-narrow.css) | 39 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
@@ -63,4 +63,4 @@
 | [shop/find.css](../../src/css/shop/find.css) | 77 | Поиск и ссылка |
 | [shop/shop-info.css](../../src/css/shop/shop-info.css) | 88 | Режим цеха: деталь, размеры, кнопки |
 | [shop/shop.css](../../src/css/shop/shop.css) | 70 | Режим цеха |
-| [side.css](../../src/css/side.css) | 93 | Боковая панель лежит поверх проекта: открытие и скрытие не меняют размер рабочей области. Кнопка на краю панели |
+| [side/side.css](../../src/css/side/side.css) | 93 | Боковая панель лежит поверх проекта: открытие и скрытие не меняют размер рабочей области. Кнопка на краю панели |

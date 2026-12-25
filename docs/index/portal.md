@@ -14,28 +14,29 @@
 | [compare/cases.js](../../src/sections/portal/compare/cases.js) | 56 | Сравнение вариантов: сохраненные размеры и стоимость каждого варианта | `cases`, `keepCase`, `count` |
 | [compare/view.js](../../src/sections/portal/compare/view.js) | 81 | Сравнение вариантов: таблица и кнопки в разделе "Закупка" | `compare`, `initCompare` |
 | [export/excel-buy.js](../../src/sections/portal/export/excel-buy.js) | 69 | Книга Excel: листы "Смета" и "Прайс Kronas" | `buySheets` |
-| [export/excel.js](../../src/sections/portal/export/excel.js) | 102 | Книга Excel | `book`, `xls`, `initExportExcel` |
+| [export/excel.js](../../src/sections/portal/export/excel.js) | 99 | Книга Excel | `book`, `xls`, `initExportExcel` |
 | [export/files.js](../../src/sections/portal/export/files.js) | 88 | CSV, JSON, DXF, 3D и текстовый список | `model3`, `initExportFiles` |
 | [export/order-print.js](../../src/sections/portal/export/order-print.js) | 76 | Бланк заказа для печати: отдельная страница HTML с таблицами и картами деталей | `orderPage` |
 | [export/order.js](../../src/sections/portal/export/order.js) | 106 | Заказ в цех: окно с проверкой и архив из книги Excel, бланка для печати и DXF | `initOrder` |
 | [export/save.js](../../src/sections/portal/export/save.js) | 34 | Сохранение файла | `say`, `save` |
 | [export/table.js](../../src/sections/portal/export/table.js) | 58 | Таблица деталировки | `table`, `loadExcel` |
 | [fittings/view.js](../../src/sections/portal/fittings/view.js) | 60 | Нагрузка на петли и направляющие: поля веса и таблица в разделе "Детализация" | `fittings`, `initFittings` |
-| [index.js](../../src/sections/portal/index.js) | 56 | Страница портала: порядок запуска разделов | `initPortal` |
+| [index.js](../../src/sections/portal/index.js) | 58 | Страница портала: порядок запуска разделов | `initPortal` |
 | [keep.js](../../src/sections/portal/keep.js) | 48 | Раскрой с кэшем. Если лист распилен по прежней раскладке, она сохраняется: отметка связана с координатами деталей | `nestOf`, `nest`, `isFirst`, `recut`, `stale` |
 | [links/guest.js](../../src/sections/portal/links/guest.js) | 72 | Чужой вариант: из ссылки или из списка сравнения | `about`, `banner`, `tab`, `good`, `keep`, `initGuest` |
 | [links/link.js](../../src/sections/portal/links/link.js) | 139 | Ссылка на текущее место и переход по ней | `follow`, `share`, `initLink` |
 | [links/part-card.js](../../src/sections/portal/links/part-card.js) | 125 | Карточка детали по QR-коду | `openCard`, `sheetOf`, `initPartCard` |
 | [links/route.js](../../src/sections/portal/links/route.js) | 50 | Переход между разделами | `route`, `go`, `sw`, `initRoute` |
-| [links/search.js](../../src/sections/portal/links/search.js) | 148 | Поиск: разделы, детали, листы, инструменты, фурнитура | `initSearch` |
+| [links/search-menu.js](../../src/sections/portal/links/search-menu.js) | 102 | Поиск: строки разделов, инструментов и файлов | `menuItems` |
+| [links/search.js](../../src/sections/portal/links/search.js) | 67 | Поиск: разделы, детали, листы, инструменты, фурнитура | `initSearch` |
 | [marks.js](../../src/sections/portal/marks.js) | 67 | Отметки работ и ход выполнения | `kS`, `kPart`, `kV`, `kA`, `press`, `chapKey`, `progress` |
 | [mix.js](../../src/sections/portal/mix.js) | 61 | Состав шкафа в настройках: запись, чтение, описание словами | `mixOf`, `packMix`, `unpackMix`, `readMix`, `saveMix`, `usual`, `mixText`, `mixLine` |
-| [model/card-events.js](../../src/sections/portal/model/card-events.js) | 86 | Кнопки карточки детали и загрузка фото | `initModelCardEvents` |
+| [model/card-events.js](../../src/sections/portal/model/card-events.js) | 105 | Кнопки карточки детали и загрузка фото | `initModelCardEvents` |
 | [model/card.js](../../src/sections/portal/model/card.js) | 23 | Карточка выбранной детали | `card` |
 | [model/groups.js](../../src/sections/portal/model/groups.js) | 57 | Список групп деталей | `groups2`, `show3d`, `initModelGroups` |
-| [model/tools.js](../../src/sections/portal/model/tools.js) | 115 | Панель инструментов 3D и клавиши | `say3`, `tools`, `picked`, `initModelTools` |
+| [model/tools.js](../../src/sections/portal/model/tools.js) | 122 | Панель инструментов 3D и клавиши | `say3`, `tools`, `picked`, `initModelTools` |
 | [model/tryon.js](../../src/sections/portal/model/tryon.js) | 62 | Примерка декоров: наборы и цвета | `TRY`, `SETS`, `trio`, `tn`, `setOn`, `wear` |
-| [sizes.js](../../src/sections/portal/sizes.js) | 143 | Размеры ниши: поля, хранение, полки | `DEF`, `PF`, `packS`, `inside`, `alike`, `own`, `fromStore`, `tagsIn`, `initSizes` |
+| [sizes.js](../../src/sections/portal/sizes.js) | 149 | Размеры ниши: поля, хранение, полки | `DEF`, `PF`, `packS`, `inside`, `alike`, `own`, `fromStore`, `tagsIn`, `initSizes` |
 | [start.js](../../src/sections/portal/start.js) | 48 | Запуск портала | `initStart` |
 | [state.js](../../src/sections/portal/state.js) | 17 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
 | [survey/dialog.js](../../src/sections/portal/survey/dialog.js) | 142 | Обмер ниши: окно, ввод замеров, пример, очистка | `showSurvey`, `openSurvey`, `initSurvey` |
@@ -58,7 +59,7 @@
 | [tabs/decor-wood.js](../../src/sections/portal/tabs/decor-wood.js) | 77 | Плиты на замену: древесные декоры, цены Kronas из поиска | `WOOD` |
 | [tabs/decor.js](../../src/sections/portal/tabs/decor.js) | 112 | Раздел "Сравнение материалов" в закупке: выбор замены, таблица, замена в проекте | `decors`, `openCompare`, `decorNote`, `initDecors` |
 | [tabs/film-control.js](../../src/sections/portal/tabs/film-control.js) | 81 | Управление показом анимации: ползунок, щелчок по кадру, клавиши | `initFilmControl` |
-| [tabs/film.js](../../src/sections/portal/tabs/film.js) | 115 | Раздел "Анимация" | `steps`, `initFilm` |
+| [tabs/film.js](../../src/sections/portal/tabs/film.js) | 137 | Раздел "Анимация" | `steps`, `initFilm` |
 | [tabs/hardware.js](../../src/sections/portal/tabs/hardware.js) | 80 | Фурнитура: список с количеством и постоянными кодами | `hardware`, `renameOld` |
 | [tabs/holes.js](../../src/sections/portal/tabs/holes.js) | 114 | Раздел "Отверстия" | `drawParts`, `where`, `xy`, `groups`, `drawPart`, `initHoles` |
 | [tabs/jobs-calc.js](../../src/sections/portal/tabs/jobs-calc.js) | 54 | Работы: объем по видам, строки сметы для цеха, готовые наборы. Без доступа к странице | `parseOwn`, `holeInShop`, `jobList`, `jobLines`, `PRESETS` |
@@ -78,4 +79,4 @@
 | [tabs/rest-why.js](../../src/sections/portal/tabs/rest-why.js) | 53 | Почему листов столько: расчет по площади и подтвержденный раскладкой перенос деталей на листы других плит | `why` |
 | [tabs/rest.js](../../src/sections/portal/tabs/rest.js) | 134 | Остатки листов в разделе "Раскрой": список, выбор применения, отметки другой раскладки | `restMarks`, `rest`, `initRest` |
 | [tabs/spec-data.js](../../src/sections/portal/tabs/spec-data.js) | 115 | Принятые решения и вопросы к проекту | `DEC`, `ASK` |
-| [tabs/spec.js](../../src/sections/portal/tabs/spec.js) | 81 | Раздел "Детализация" | `spec` |
+| [tabs/spec.js](../../src/sections/portal/tabs/spec.js) | 99 | Раздел "Детализация" | `spec` |

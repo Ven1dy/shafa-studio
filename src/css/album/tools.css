@@ -9,9 +9,9 @@
   gap: 4px;
   padding: 6px;
   border-radius: 16px;
-  background: #232427f2;
-  border: 1px solid #ffffff1f;
-  box-shadow: 0 14px 44px #000a;
+  background: var(--panel-95);
+  border: 1px solid var(--white-12);
+  box-shadow: 0 14px 44px var(--shade-67);
   transition:
     opacity 0.4s,
     translate 0.4s;
@@ -35,11 +35,11 @@
   color: #e9e3d9;
 }
 :is(#aTools, #aPen) button:hover {
-  background: #ffffff17;
+  background: var(--white-9);
 }
 :is(#aTools, #aPen) button[aria-pressed='true'] {
-  background: #ffb765;
-  color: #221a12;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 :is(#aTools, #aPen) button:disabled {
   opacity: 0.3;
@@ -65,9 +65,9 @@
   gap: 4px;
   padding: 6px;
   border-radius: 16px;
-  background: #232427;
-  border: 1px solid #ffffff2b;
-  box-shadow: 0 14px 44px #000a;
+  background: var(--panel);
+  border: 1px solid var(--white-17);
+  box-shadow: 0 14px 44px var(--shade-67);
   animation: flyout 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 #aPen[hidden] {
@@ -92,5 +92,5 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px #ffffffb0;
+  box-shadow: 0 0 0 2px var(--white-69);
 }

@@ -73,7 +73,7 @@ tr[data-n]:hover td {
 #mats .pic {
   height: 130px;
   border-radius: 10px;
-  box-shadow: inset 0 0 0 1px #0002;
+  box-shadow: inset 0 0 0 1px var(--shade-13);
   background-size: cover;
   margin-bottom: 10px;
 }

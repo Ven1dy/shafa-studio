@@ -2,11 +2,11 @@
 #p-album {
   position: relative;
   grid-template-columns: minmax(0, 1fr);
-  background: #151617;
-  color: #f4efe7;
+  background: var(--dark-bg);
+  color: var(--dark-ink);
   color-scheme: dark;
   --line: #ffffff26;
-  --red: #ffb765;
+  --red: var(--accent);
   overflow: hidden;
 }
 #p-album > .work {
@@ -25,7 +25,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(ellipse 70% 60% at 50% 44%, #4a4c50, #2b2c2f 45%, #151617 82%);
+  background: radial-gradient(ellipse 70% 60% at 50% 44%, #4a4c50, var(--dark-mid) 45%, var(--dark-bg) 82%);
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;

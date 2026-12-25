@@ -13,7 +13,7 @@
     inset: 0 0 0 auto;
     width: var(--side);
     background: var(--bg);
-    box-shadow: 0 0 28px #0003;
+    box-shadow: 0 0 28px var(--shade-20);
     transition:
       translate 0.28s cubic-bezier(0.2, 0.8, 0.3, 1),
       visibility 0.28s;

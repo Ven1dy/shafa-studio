@@ -11,14 +11,15 @@
 | [frame/motion.js](../../src/three/movie/frame/motion.js) | 106 | Положение каждой детали в момент времени | `prog`, `opened`, `p0`, `qa`, `pose`, `initMotion` |
 | [frame/sparks.js](../../src/three/movie/frame/sparks.js) | 34 | Искры и опилки | `sparks` |
 | [index.js](../../src/three/movie/index.js) | 6 | Фильм "от листа до шкафа": сцены, звук, время | `Movie` |
-| [load/load-parts.js](../../src/three/movie/load/load-parts.js) | 96 | Подготовка деталей, кромки и отверстий для фильма | `loadParts`, `orderHoles` |
+| [load/load-parts.js](../../src/three/movie/load/load-parts.js) | 117 | Подготовка деталей, кромки и отверстий для фильма | `loadParts`, `orderHoles` |
 | [load/load.js](../../src/three/movie/load/load.js) | 141 | Подготовка фильма из расчета | `load` |
 | [make.js](../../src/three/movie/make.js) | 27 | Создание фильма: порядок запуска модулей | `make` |
 | [scene.js](../../src/three/movie/scene.js) | 62 | Общие объекты фильма: векторы, группы, материалы, экземпляры | `K`, `M`, `P`, `V`, `v1`, `v2`, `v3`, `m4`, `m5`, `q1`, `q2`, `e1`, `ZERO`, `UP`, `col`, `lab`, `one`, `thk`, `dark`, `hot`, `line`, `unit`, `inst`, `fin`, `initScene` |
 | [single/axes.js](../../src/three/movie/single/axes.js) | 36 | Оси детали и место отверстия | `axes`, `basis`, `spot`, `kindOf` |
-| [single/board.js](../../src/three/movie/single/board.js) | 126 | Лист на столе: плита, вынутые детали, линии реза, пила | `board` |
-| [single/cut-frame.js](../../src/three/movie/single/cut-frame.js) | 74 | Подробный раскрой одного листа | `cutFrame` |
-| [single/drill-build.js](../../src/three/movie/single/drill-build.js) | 79 | Деталь и инструмент для подробного сверления | `buildDrillPart` |
+| [single/board-set.js](../../src/three/movie/single/board-set.js) | 73 | Лист на столе на заданном резе: вынутые детали, линии реза, пила | `setBoard` |
+| [single/board.js](../../src/three/movie/single/board.js) | 94 | Лист на столе: плита, вынутые детали, линии реза, пила | `board` |
+| [single/cut-frame.js](../../src/three/movie/single/cut-frame.js) | 85 | Подробный раскрой одного листа | `cutFrame` |
+| [single/drill-build.js](../../src/three/movie/single/drill-build.js) | 96 | Деталь и инструмент для подробного сверления | `buildDrillPart` |
 | [single/drill-frame.js](../../src/three/movie/single/drill-frame.js) | 45 | Подробное сверление одной детали | `drillFrame` |
 | [single/drill-tool.js](../../src/three/movie/single/drill-tool.js) | 65 | Движение сверла и стружка | `moveDrill`, `followDrill` |
 | [single/saw.js](../../src/three/movie/single/saw.js) | 43 | Пила | `mkSaw`, `initSaw` |

@@ -5,7 +5,7 @@
   gap: 7px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: #cfc8bd;
+  color: var(--dark-mut);
 }
 #aNum {
   width: 76px;
@@ -13,8 +13,8 @@
   text-align: center;
   border: 0;
   border-radius: 8px;
-  background: #ffffff14;
-  color: #fff;
+  background: var(--white-8);
+  color: var(--white);
   font-size: 16px;
 }
 #aBar {
@@ -29,7 +29,7 @@
 #aBar::-webkit-slider-runnable-track {
   height: 5px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #ffb765 var(--p, 0%), #ffffff2b 0);
+  background: linear-gradient(90deg, var(--accent) var(--p, 0%), var(--white-17) 0);
 }
 #aBar::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -37,25 +37,25 @@
   height: 18px;
   margin-top: -6.5px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--white);
   box-shadow: 0 0 0 4px #ffb76540;
 }
 #aBar::-moz-range-track {
   height: 5px;
   border-radius: 3px;
-  background: #ffffff2b;
+  background: var(--white-17);
 }
 #aBar::-moz-range-progress {
   height: 5px;
   border-radius: 3px;
-  background: #ffb765;
+  background: var(--accent);
 }
 #aBar::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: var(--white);
 }
 #aPeek {
   position: absolute;
@@ -64,9 +64,9 @@
   z-index: 4;
   padding: 8px;
   border-radius: 12px;
-  background: #232427;
-  border: 1px solid #ffffff2b;
-  box-shadow: 0 12px 40px #000c;
+  background: var(--panel);
+  border: 1px solid var(--white-17);
+  box-shadow: 0 12px 40px var(--shade-80);
   pointer-events: none;
 }
 #aPeek b {
@@ -81,7 +81,7 @@
   display: block;
   position: relative;
   overflow: hidden;
-  background: #fff;
+  background: var(--white);
   border-radius: 3px;
   pointer-events: none;
 }
@@ -90,7 +90,7 @@
   z-index: 5;
   transform-origin: 0 0;
   border-radius: 0;
-  box-shadow: 0 20px 60px #000a;
+  box-shadow: 0 20px 60px var(--shade-67);
 }
 #aSay {
   position: absolute;

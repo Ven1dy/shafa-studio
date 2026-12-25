@@ -11,8 +11,8 @@
   z-index: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #fff;
-  background: linear-gradient(90deg, #8c0f1f, #c4142b 30%, #d8364a 50%, #b8142a 75%, #8c0f1f);
+  color: var(--white);
+  background: linear-gradient(90deg, #8c0f1f, #c4142b 30%, #d8364a 50%, var(--red-fixed) 75%, #8c0f1f);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
   transform-origin: 50% -200px;
   cursor: pointer;

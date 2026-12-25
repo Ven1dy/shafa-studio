@@ -13,14 +13,14 @@
   font-size: 14px;
 }
 #fstage.dark {
-  background: #151617;
+  background: var(--dark-bg);
 }
 #fstage.dark #f3d::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, #0000 55%, #0009);
+  background: radial-gradient(ellipse at center, var(--shade-0) 55%, var(--shade-60));
 }
 #fbig {
   position: absolute;
@@ -29,8 +29,8 @@
   bottom: 0;
   padding: 64px 28px 24px;
   pointer-events: none;
-  color: #fff;
-  background: linear-gradient(#0000, #000a);
+  color: var(--white);
+  background: linear-gradient(var(--shade-0), var(--shade-67));
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -60,7 +60,7 @@
   font-size: clamp(34px, 6vw, 84px);
   line-height: 0.95;
   font-weight: 600;
-  color: #ffb765;
+  color: var(--accent);
 }
 #fbig output i {
   font-style: normal;
@@ -83,13 +83,13 @@
   padding: 0;
   border-radius: 50%;
   border: 0;
-  background: #ffb765;
-  color: #221a12;
+  background: var(--accent);
+  color: var(--accent-ink);
   display: grid;
   place-items: center;
   box-shadow:
     0 0 0 14px #ffb76530,
-    0 12px 50px #000a;
+    0 12px 50px var(--shade-67);
   transition: scale 0.2s;
 }
 #fStart:hover {

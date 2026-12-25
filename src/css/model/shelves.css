@@ -21,11 +21,11 @@
   padding: 0 11px 0 6px;
   border: 0;
   border-radius: 14px;
-  background: #26282b;
-  color: #fff;
+  background: var(--hud);
+  color: var(--white);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 2px 10px #0005;
+  box-shadow: 0 2px 10px var(--shade-33);
 }
 .grip::before {
   content: '';
@@ -36,7 +36,7 @@
   width: 17px;
   height: 17px;
   fill: none;
-  stroke: #ffb765;
+  stroke: var(--accent);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -48,11 +48,11 @@
   background: #3a3d41;
 }
 .grip.on {
-  background: #ffb765;
-  color: #221a12;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .grip.on svg {
-  stroke: #221a12;
+  stroke: var(--accent-ink);
 }
 .gap {
   width: 0;
@@ -66,12 +66,12 @@
   top: 15px;
   bottom: 15px;
   width: 1px;
-  background: #ffffffb0;
+  background: var(--white-69);
 }
 .gap b {
   position: relative;
-  background: #fff;
-  color: #222325;
+  background: var(--white);
+  color: var(--paper-ink);
   border-radius: 5px;
   padding: 0 6px;
   font-size: 13px;
@@ -95,13 +95,13 @@
   border: 0;
   border-radius: 50%;
   background: #26282bcc;
-  color: #fff;
+  color: var(--white);
   font-size: 20px;
   line-height: 1;
 }
 .gap .plus:hover {
-  background: #ffb765;
-  color: #221a12;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .zone {
   z-index: 0;
@@ -113,7 +113,7 @@
   font-style: normal;
   font-size: 11px;
   line-height: 1;
-  color: #fff;
+  color: var(--white);
   background: repeating-linear-gradient(-45deg, #c4142b8c 0 6px, #c4142b40 6px 12px);
 }
 #shv.drag .zone {
