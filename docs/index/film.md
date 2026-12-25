@@ -8,8 +8,8 @@
 | [config.js](../../src/three/film/config.js) | 11 | Цвета крепежа в анимации | `HEX` |
 | [flat/flat-drill.js](../../src/three/film/flat/flat-drill.js) | 77 | Плоская анимация сверления | `drillFrame`, `drillText` |
 | [flat/flat.js](../../src/three/film/flat/flat.js) | 85 | Плоская анимация распила | `svg`, `cap`, `cutFrame`, `cutText` |
-| [index.js](../../src/three/film/index.js) | 107 | Анимация: раскрой, сверление, сборка, фильм | `Film` |
-| [load.js](../../src/three/film/load.js) | 125 | Детали и крепеж анимации из расчета | `load` |
+| [index.js](../../src/three/film/index.js) | 108 | Анимация: раскрой, сверление, сборка, фильм | `Film` |
+| [load.js](../../src/three/film/load.js) | 126 | Детали и крепеж анимации из расчета | `load` |
 | [play.js](../../src/three/film/play.js) | 45 | Пуск, пауза, перемотка | `play`, `seek` |
 | [player.js](../../src/three/film/player.js) | 82 | Вывод кадра и подписей | `render` |
 | [sound.js](../../src/three/film/sound.js) | 40 | Звук фильма | `snd`, `mute`, `tune`, `sound` |
@@ -19,5 +19,5 @@
 | [stage/shot.js](../../src/three/film/stage/shot.js) | 61 | Размер, фон и снимок шага для альбома | `size`, `ro`, `shot`, `initShot` |
 | [stage/stage.js](../../src/three/film/stage/stage.js) | 99 | Рендер, свет и материалы анимации | `R`, `S`, `C`, `O`, `M`, `DS`, `SD`, `P`, `kd`, `mood`, `shadow`, `ln`, `FM`, `root`, `pins`, `initStage` |
 | [state.js](../../src/three/film/state.js) | 30 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
-| [steps.js](../../src/three/film/steps.js) | 189 | Шаги сборки: детали, направления, камера | `STEPS` |
+| [steps.js](../../src/three/film/steps.js) | 255 | Шаги сборки: детали, направления, камера | `STEPS`, `setSteps` |
 | [timeline.js](../../src/three/film/timeline.js) | 84 | Отрезки и главы анимации по времени | `build`, `can`, `inMv`, `rng`, `segAt` |

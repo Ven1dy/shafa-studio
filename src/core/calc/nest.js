@@ -1,81 +1,54 @@
-/* Раскрой: гильотинный, с записью каждого реза */
-import { MAT, TRIM, KERF } from './constants.js';
+/* Раскрой: гильотинный, с записью каждого реза. Меньше листов, затем крупнее остаток последнего, затем короче резы */
+import { KERF, MAT, TRIM } from './constants.js';
+import { order, pack } from './nest-pack.js';
+import { biggest, tail, usable } from './nest-tail.js';
 
-/* Раскрой: гильотинный, с записью каждого реза */
-export function nest(rows, key, tries) {
-  const m = MAT[key],
-    SL = m.L - 2 * TRIM,
-    SW = m.W - 2 * TRIM,
+const TAILS = 8; // сколько разных наборов деталей последнего листа уплотняется
+const TAIL_TRIES = 480; // порядков укладки на все наборы
+const DEEP = 40000; // деталей, укладываемых при дополнительном поиске
+
+const sum = (l, f) => l.reduce((a, x) => a + f(x), 0);
+const placed = s => sum(s.put, q => q.w * q.h);
+const count = sheets => sum(sheets, s => s.cuts.length);
+
+/* Материал, рабочее поле листа, детали и генератор с постоянным началом: одинаковый вход - одинаковый результат */
+function setup(rows, key, board) {
+  const m = Object.assign({}, MAT[key], board),
     items = [];
   for (const r of rows) if (r.mat === key) for (let i = 0; i < r.qty; i++) items.push({ n: r.n, L: r.cL, W: r.cW });
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  let best = null;
+  return { m, items, rnd, F: { x: TRIM, y: TRIM, w: m.L - 2 * TRIM, h: m.W - 2 * TRIM } };
+}
+
+/* Варианты раскладки: четыре правила порядка, три правила резов, с 13-го варианта порядок меняется случайно */
+function variants({ m, items, rnd, F }, tries) {
+  const list = [];
   for (let t = 0; t < (tries || 300); t++) {
-    const rule = t % 4,
-      split = (t >> 2) % 3,
-      jit = t < 12 ? 0 : 0.35,
-      kf = {};
-    const big = i =>
-      [
-        Math.max(i.L, i.W) * 10 + Math.min(i.L, i.W),
-        (i.L * i.W) / 100,
-        Math.min(i.L, i.W) * 10 + Math.max(i.L, i.W) / 10,
-        i.L + i.W,
-      ][rule];
-    const ord = items
-        .map(i => {
-          kf[i.n] = kf[i.n] || 1 + (rnd() - 0.5) * jit;
-          return [big(i) * kf[i.n], i];
-        })
-        .sort((a, b) => b[0] - a[0])
-        .map(a => a[1]),
-      sheets = [];
-    for (const it of ord) {
-      let c = null;
-      for (let s = 0; s < sheets.length && !(c && split !== 2 && c.s < s); s++)
-        sheets[s].free.forEach((F, f) => {
-          for (const ro of m.grain ? [0] : [0, 1]) {
-            const w = ro ? it.W : it.L,
-              h = ro ? it.L : it.W;
-            if (w <= F.w + 0.01 && h <= F.h + 0.01) {
-              const sc = Math.min(F.w - w, F.h - h);
-              if (!c || sc < c.sc) c = { s, f, w, h, sc };
-            }
-          }
-        });
-      if (!c) {
-        sheets.push({ free: [{ x: TRIM, y: TRIM, w: SL, h: SW }], put: [], cuts: [] });
-        const ro = !m.grain && it.W > it.L;
-        c = { s: sheets.length - 1, f: 0, w: ro ? it.W : it.L, h: ro ? it.L : it.W };
-      }
-      const S = sheets[c.s],
-        F = S.free.splice(c.f, 1)[0],
-        dw = F.w - c.w,
-        dh = F.h - c.h,
-        rw = dw - KERF,
-        rh = dh - KERF,
-        hz = split === 0 ? rw < rh : split === 1 ? rw >= rh : c.w * rh > c.h * rw;
-      const cutH = () => dh > 0.05 && S.cuts.push({ x: F.x, y: F.y + c.h, len: hz ? F.w : c.w, v: 0 }),
-        cutV = () => dw > 0.05 && S.cuts.push({ x: F.x + c.w, y: F.y, len: hz ? c.h : F.h, v: 1 });
-      if (hz) {
-        cutH();
-        cutV();
-      } else {
-        cutV();
-        cutH();
-      }
-      S.put.push({ n: it.n, x: F.x, y: F.y, w: c.w, h: c.h, done: S.cuts.length });
-      if (rw > 0) S.free.push({ x: F.x + c.w + KERF, y: F.y, w: rw, h: hz ? c.h : F.h });
-      if (rh > 0) S.free.push({ x: F.x, y: F.y + c.h + KERF, w: hz ? F.w : c.w, h: rh });
-    }
-    const last = sheets[sheets.length - 1].put.reduce((a, b) => a + b.w * b.h, 0),
-      nc = sheets.reduce((a, s) => a + s.cuts.length, 0),
-      score = sheets.length * 1e8 + last + nc * 2e4;
-    if (!best || score < best.score) best = { score, sheets };
+    const sheets = pack(order(items, t % 4, t < 12 ? 0 : 0.35, rnd), m.grain, (t >> 2) % 3, F);
+    list.push({ sheets, last: placed(sheets[sheets.length - 1]) });
   }
-  for (const s of best.sheets) {
-    s.used = s.put.reduce((a, b) => a + b.w * b.h, 0) / (m.L * m.W);
+  return list;
+}
+
+/* Сколько листов нужно по площади: к каждой детали и к рабочему полю добавлен один пропил. Меньше ceil листов не бывает */
+const byArea = ({ items, F }) => sum(items, i => (i.L + KERF) * (i.W + KERF)) / ((F.w + KERF) * (F.h + KERF));
+export const need = (rows, key, board) => byArea(setup(rows, key, board));
+
+/* Дополнительный поиск на limit листов: направление резов случайно для каждой детали. null - раскладка не нашлась */
+function squeeze({ m, items, rnd, F }, limit) {
+  for (let t = 0; t < DEEP / items.length; t++) {
+    const ord = order(items, (t >> 2) % 4, 0.2 + 0.4 * (t % 3), rnd, true),
+      sheets = pack(ord, m.grain, t & 1 ? 3 : (t >> 1) & 1, F, limit, rnd);
+    if (sheets) return { sheets, last: placed(sheets[sheets.length - 1]) };
+  }
+  return null;
+}
+
+/* Обрезка края, доля площади, длина резов в метрах, пригодные остатки */
+function finish(sheets, m) {
+  for (const s of sheets) {
+    s.used = placed(s) / (m.L * m.W);
     s.cuts = [
       { x: 0, y: TRIM, len: m.L, v: 0, trim: 1 },
       { x: 0, y: m.W - TRIM, len: m.L, v: 0, trim: 1 },
@@ -84,8 +57,63 @@ export function nest(rows, key, tries) {
       ...s.cuts,
     ];
     s.put.forEach(q => (q.done += 4));
-    s.len = s.cuts.reduce((a, c) => a + c.len, 0) / 1000;
-    s.rest = s.free.filter(f => f.w > 250 && f.h > 250).sort((a, b) => b.w * b.h - a.w * a.h);
+    s.len = sum(s.cuts, c => c.len) / 1000;
+    s.rest = s.free.filter(usable).sort((a, b) => b.w * b.h - a.w * a.h);
   }
-  return best.sheets;
+  return sheets;
+}
+
+const least = (list, rate) =>
+  list.reduce((best, x) => {
+    const r = rate(x),
+      i = best ? r.findIndex((v, j) => v !== best.r[j]) : 0;
+    return i >= 0 && (!best || r[i] < best.r[i]) ? { x, r } : best;
+  }, null).x;
+
+/* Варианты с наименьшим числом листов. Дополнительный поиск выполняется, только если площадь допускает меньше листов */
+function fewest(task, tries) {
+  const all = variants(task, tries),
+    floor = Math.ceil(byArea(task) - 1e-9);
+  let min = Math.min(...all.map(x => x.sheets.length));
+  for (let x; min > floor && (x = squeeze(task, min - 1)); min = x.sheets.length) all.push(x);
+  return all.filter(x => x.sheets.length === min);
+}
+
+/* Только число листов, без выбора остатка: для проверки переноса деталей */
+export const sheetCount = (rows, key, tries) => fewest(setup(rows, key), tries)[0].sheets.length;
+
+/* board: другой размер листа { L, W } для сравнения материалов */
+export function nest(rows, key, tries, board) {
+  const task = setup(rows, key, board),
+    { m, F, rnd } = task,
+    list = fewest(task, tries),
+    min = list[0].sheets.length,
+    sets = new Map();
+  for (const x of [...list].sort((a, b) => a.last - b.last)) {
+    const set = x.sheets[min - 1].put
+      .map(q => q.n)
+      .sort((a, b) => a - b)
+      .join();
+    if (!sets.has(set)) sets.set(set, x);
+    if (sets.size === TAILS) break;
+  }
+  for (const { sheets } of sets.values()) {
+    const last = sheets[min - 1].put.map(q => ({ n: q.n, L: q.w, W: q.h })),
+      s = tail(last, m.grain, F, Math.ceil(TAIL_TRIES / sets.size / 2), rnd);
+    if (s) list.push({ sheets: [...sheets.slice(0, -1), s] });
+  }
+  // остатки сравниваются с шагом 1 % листа: меньшая разница не стоит лишних резов
+  const best = least(list, ({ sheets }) => [
+    -Math.floor((biggest(sheets[min - 1]) / (m.L * m.W)) * 100),
+    Math.round(sum(sheets, s => sum(s.cuts, c => c.len))),
+    count(sheets),
+  ]);
+  return finish(best.sheets, m);
+}
+
+/* Раскладка по прежнему правилу. Нужна, когда по ней уже распилен лист: ключ отметки связан с координатами деталей */
+export function nestFirst(rows, key, tries, board) {
+  const task = setup(rows, key, board),
+    best = least(variants(task, tries), ({ sheets, last }) => [sheets.length * 1e8 + last + count(sheets) * 2e4]);
+  return finish(best.sheets, task.m);
 }

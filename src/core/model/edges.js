@@ -1,4 +1,5 @@
 /* Метраж кромки по видам */
+import { ceil } from '../../base/lib/format.js';
 import { EDGE } from './materials.js';
 
 export function edges(rows) {
@@ -9,5 +10,5 @@ export function edges(rows) {
     });
   return Object.keys(EDGE)
     .filter(k => a[k])
-    .map(k => ({ k, name: EDGE[k].name, m: Math.ceil(a[k] * 10) / 10, buy: Math.ceil(a[k] * 1.1) }));
+    .map(k => ({ k, name: EDGE[k].name, m: ceil(a[k] * 10) / 10, buy: ceil(a[k] * 1.1) }));
 }

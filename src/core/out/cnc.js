@@ -5,7 +5,7 @@ import { dxf } from './dxf.js';
 const num = v => String(WC.r1(v)).replace('.', '_');
 const LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd' };
 const key = v => v.key.replace(/[а-д]/, c => LAT[c]).replace(/^(\d)(?!\d)/, '0$1');
-const thick = m => (m === 'H' ? 3 : 18);
+export const thick = m => (m === 'H' ? 3 : 18);
 export const layer = h =>
   h.f ? `DRILL_D${num(h.d)}_${h.thru ? 'THRU' : 'T' + num(h.t)}` : `EDGE_D${num(h.d)}_T${num(h.t)}_Z9`;
 
@@ -85,16 +85,22 @@ export function sheet(s, k) {
   });
 }
 
+/* Стороны, на которых есть сверление: 1 - A, 2 - B. Файл на каждую сторону */
+export const faces = v => (v.holes.some(h => h.f === 2) ? [1, 2] : [1]);
+export const partFile = (v, f) =>
+  `N${key(v)}_${num(v.L)}x${num(v.W)}_${v.qty}sht${faces(v).length > 1 ? (f === 1 ? '_A' : '_B') : ''}.dxf`;
+
+const HOME_FILE = { F: 'vanil', B: 'antracit', D: 'dub', H: 'hdf' };
+
 export function cnc(b, sheets) {
   const F = [],
     T = [];
   for (const v of b.variants) {
-    const two = v.holes.some(h => h.f === 2);
-    for (const f of two ? [1, 2] : [1]) {
-      const n = `detali/N${key(v)}_${num(v.L)}x${num(v.W)}_${v.qty}sht${two ? (f === 1 ? '_A' : '_B') : ''}.dxf`;
-      F.push([n, part(v, f)]);
+    for (const f of faces(v)) {
+      const n = partFile(v, f);
+      F.push(['detali/' + n, part(v, f)]);
       T.push([
-        n.slice(7),
+        n,
         v.key,
         v.name + (v.tag ? ', ' + v.tag : ''),
         WC.MAT[v.mat].short,
@@ -105,7 +111,9 @@ export function cnc(b, sheets) {
   }
   for (const k of WC.MK)
     sheets[k].forEach((s, i) => {
-      const n = `raskroy/${{ F: 'vanil', B: 'antracit', D: 'dub', H: 'hdf' }[k]}_${i + 1}.dxf`;
+      const d = WC.MAT[k].decor,
+        plate = d ? `${{ F: 'fasad', B: 'korpus', D: 'panel' }[k]}_${d.id}` : HOME_FILE[k],
+        n = `raskroy/${plate}_${i + 1}.dxf`;
       F.push([n, sheet(s, k)]);
     });
   F.push([

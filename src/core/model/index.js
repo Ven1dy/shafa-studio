@@ -3,5 +3,6 @@ import { r1 } from '../../base/lib/format.js';
 import { build } from './build.js';
 import { edges } from './edges.js';
 import { T, MAT, EDGE, DEF, SH0 } from './materials.js';
+import { MIX, LOW, wallsAt } from './mix.js';
 
-export const WM = { T, MAT, EDGE, DEF, SH0, build, edges, r1 };
+export const WM = { T, MAT, EDGE, DEF, SH0, MIX, LOW, wallsAt, build, edges, r1 };

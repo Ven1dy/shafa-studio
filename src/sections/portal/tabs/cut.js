@@ -8,6 +8,7 @@ import { kS, press } from '../marks.js';
 import { show3d } from '../model/groups.js';
 import { go } from '../links/route.js';
 import { state } from '../state.js';
+import { initRest, rest, restMarks } from './rest.js';
 import { Shop } from '../../shop/index.js';
 import { Store } from '../../../base/store/index.js';
 
@@ -21,7 +22,7 @@ export function drawSheet() {
       `<button data-s="${n}" aria-pressed="${n === state.curS}"><i class="sw m-${q.k}"></i><span>${esc(WC.MAT[q.k].short)}, лист ${q.i + 1}<small>${WC.MAT[q.k].L} x ${WC.MAT[q.k].W} мм, ${pl(q.s.cuts.length, 'рез', 'реза', 'резов')}</small></span><i>${Store.has(kS(q)) ? 'распилен' : Math.round(q.s.used * 100) + ' %'}</i></button>`,
   ).join('');
   $('sheet').innerHTML =
-    `<svg viewBox="-6 -6 ${m.L + 12} ${m.W + 12}" preserveAspectRatio="xMinYMin" role="img" aria-label="Раскрой ${esc(m.short)}, лист ${i + 1}">${Draw.sheet(s, k, { order: state.order, hot: state.hot })}</svg>`;
+    `<svg viewBox="-6 -6 ${m.L + 12} ${m.W + 12}" preserveAspectRatio="xMinYMin" role="img" aria-label="Раскрой ${esc(m.short)}, лист ${i + 1}">${Draw.sheet(s, k, { order: state.order, hot: state.hot, under: restMarks(s) })}</svg>`;
   $('sheetT').textContent = `${m.short}, лист ${i + 1}`;
   $('sheetI').textContent =
     `${m.name}, ${m.L} x ${m.W} мм. Занято ${Math.round(s.used * 100)} %, ${pl(s.cuts.length, 'рез', 'реза', 'резов')} (${nf(s.len)} м), из них 4 на обрезку края.` +
@@ -36,9 +37,11 @@ export function drawSheet() {
       return `<button data-n="${n}" aria-pressed="${+n === state.hot}"><b>${n}</b><span>${esc(r.name)}<small>${f1(r.cL)} x ${f1(r.cW)}</small></span><i>${c[n]} шт.</i></button>`;
     })
     .join('');
+  rest();
 }
 
 export function initCut() {
+  initRest(drawSheet);
   $('sheets').onclick = e => {
     const x = e.target.closest('[data-s]');
     if (x) {

@@ -25,15 +25,16 @@
 | [ink/draw.js](../../src/sections/album/ink/draw.js) | 104 | Пометки: рисование и ластик | `inkDown`, `inkMove`, `inkUp`, `pen`, `initInkDraw` |
 | [ink/ink.js](../../src/sections/album/ink/ink.js) | 101 | Пометки: хранение и вывод | `inkKey`, `inkOf`, `inkPut`, `inks`, `inkAt`, `inkSave` |
 | [model3d.js](../../src/sections/album/model3d.js) | 103 | Модель над книгой | `popped`, `popRaf`, `stance`, `scene3`, `pop`, `flat` |
+| [pages/band.js](../../src/sections/album/pages/band.js) | 19 | Полосы материалов на обложке альбома | `band` |
 | [pages/blocks.js](../../src/sections/album/pages/blocks.js) | 41 | Блоки страниц: таблицы, отметки, раскладка по высоте | `tb`, `tbn`, `mkb`, `seal`, `bk`, `add`, `measure` |
-| [pages/hardware.js](../../src/sections/album/pages/hardware.js) | 86 | Страницы: петли и направляющие | `schemes` |
+| [pages/hardware.js](../../src/sections/album/pages/hardware.js) | 94 | Страницы: петли и направляющие | `schemes` |
 | [pages/labels.js](../../src/sections/album/pages/labels.js) | 55 | Бирки: 24 на лист, 70 x 37 мм, в порядке раскроя | `labels` |
 | [pages/make.js](../../src/sections/album/pages/make.js) | 41 | Сборка альбома: порядок страниц и содержание | `make` |
 | [pages/part.js](../../src/sections/album/pages/part.js) | 39 | Страницы: деталь с картой отверстий | `partBlock` |
-| [pages/sections.js](../../src/sections/album/pages/sections.js) | 143 | Страницы: обложка, материалы, раскрой, детали | `firstPages`, `materialPages`, `sheetPages`, `partPages` |
+| [pages/sections.js](../../src/sections/album/pages/sections.js) | 146 | Страницы: обложка, материалы, раскрой, детали | `firstPages`, `materialPages`, `sheetPages`, `partPages` |
 | [pages/steps.js](../../src/sections/album/pages/steps.js) | 56 | Страницы: фурнитура, шаги сборки, проверка, содержание | `stepPages`, `checkPages` |
 | [pages/svg.js](../../src/sections/album/pages/svg.js) | 65 | Чертежи для страниц: проекции, размеры, место детали в шкафу | `dimH`, `dimV`, `elev`, `svg`, `inRoom`, `locDefs`, `loc` |
-| [pages/views.js](../../src/sections/album/pages/views.js) | 105 | Страницы: виды и план | `views` |
+| [pages/views.js](../../src/sections/album/pages/views.js) | 114 | Страницы: виды и план | `views` |
 | [show.js](../../src/sections/album/show.js) | 72 | Показ раздела и изменение размера окна | `show`, `initShow` |
 | [sound.js](../../src/sections/album/sound.js) | 37 | Звук страниц | `rustle` |
 | [state.js](../../src/sections/album/state.js) | 34 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |

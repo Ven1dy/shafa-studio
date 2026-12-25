@@ -20,6 +20,7 @@ export function set(b) {
   });
   state.X.items = [];
   state.X.b = b;
+  Mats.dress(state.X.M);
   const put = (q, mt) => {
     const { g, c } = Mats.geo(q),
       m = new THREE.Mesh(g, mt);

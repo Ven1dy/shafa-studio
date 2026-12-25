@@ -1,4 +1,5 @@
 /* Материалы three.js и отражения комнаты */
+import { keepHome } from './dress.js';
 import { canvas, TILE, got, img } from './images.js';
 import { reflections } from './light.js';
 
@@ -79,5 +80,6 @@ export function make(R, redraw) {
   M.steel.envMapIntensity = 0.9;
   M.ceil.envMapIntensity = 0.8;
   reflections(R, M);
+  keepHome(M, redraw);
   return M;
 }

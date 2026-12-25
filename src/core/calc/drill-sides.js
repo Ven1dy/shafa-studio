@@ -2,7 +2,7 @@
 import { HINGE, NOTCH, RUN } from './constants.js';
 
 /* Модули 1 и 3 */
-export function drillSides({ W, parts, by, drill, J, conf, mini, dow, screw }) {
+export function drillSides({ p, W, parts, by, drill, J, conf, mini, dow, screw }) {
   for (const s of [0, 1]) {
     const X = x => (s ? W - x : x),
       sg = s ? -1 : 1,
@@ -25,12 +25,23 @@ export function drillSides({ W, parts, by, drill, J, conf, mini, dow, screw }) {
       dow(st, q, [X(200), y, 572], 'd', -1);
     }
     for (const x of [40, 300]) for (const y of [40, 396, 740, 980]) screw(nak, fix, [X(x), y, 36], 'd', -1);
-    for (const y of [31, 81]) {
+    // полки под полкой 1010 держатся на боковине ящиков и стойке
+    for (const q of on('sn')) {
+      const y = q.box[1] + 9;
+      for (const [side, d, dr] of [
+        [nak, 36, 1],
+        [st, 572, -1],
+      ]) {
+        for (const x of [60, 340]) mini(side, q, [X(x), y, d], 'd', dr, 'y', -1);
+        dow(side, q, [X(200), y, d], 'd', dr);
+      }
+    }
+    for (const y of cz ? [31, 81] : []) {
       mini(nak, cz, [X(19), y, 36], 'd', 1, 'x', sg);
       mini(st, cz, [X(19), y, 572], 'd', -1, 'x', sg);
     }
     // петли
-    for (const y of HINGE.y) {
+    for (const y of door ? HINGE.y : []) {
       const e = X(403),
         cx = e + sg * (HINGE.TB + 17.5);
       drill(door, [cx, y, 18], 'd', -1, 'hc');
@@ -42,7 +53,7 @@ export function drillSides({ W, parts, by, drill, J, conf, mini, dow, screw }) {
       if (y < 1010) nak.cutouts.push({ u: y - NOTCH.h / 2 - 6, v: s ? 0 : 400 - NOTCH.w, w: NOTCH.h, h: NOTCH.w });
     }
     // ящики
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < p.drawers[s]; i++) {
       const D = parts.filter(q => q.move && q.move.id === 's' + s + i),
         c = 90 + 200 * i,
         y0 = 20 + 200 * i,

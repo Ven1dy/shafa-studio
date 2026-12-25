@@ -61,8 +61,8 @@ export function initModelTools() {
         !on
           ? ''
           : d.t === 'led'
-            ? `Лента под полками, ${nf(Scene.led)} м. Горит, когда двери открыты. В закупку не входит.`
-            : HINT[d.t] || '',
+            ? `Лента под полками, ${nf(Scene.led)} м.${state.b.p.doors ? ' Горит, когда двери открыты.' : ''} В закупку не входит.`
+            : (HINT[d.t] || '').replace('дверь или ', state.b.p.doors ? '$&' : ''),
       );
     } else if (d.do === 'help') $('help').showModal();
     else if (d.do === 'ar') $('ar').showModal();

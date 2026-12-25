@@ -1,12 +1,16 @@
 /* Сборка сцены из расчета */
 import { FX } from '../../../base/fx/index.js';
+import { $ } from '../../../base/lib/dom.js';
 import { Mats } from '../../../view/mats/index.js';
+import { FAST } from '../config.js';
+import { doorButtons } from './doors.js';
 import { mkDims } from '../tools/dims.js';
 import { strips } from '../render/light.js';
 import { bendShelves } from '../load/view.js';
 import { draw } from '../render/loop.js';
 import { root, ln, M, DS, FM } from '../render/materials.js';
 import { wipe, mats } from './place.js';
+import { rebase } from '../tools/paint.js';
 import { shell } from '../render/quality.js';
 import { apply } from '../input/select.js';
 import { shM, edBuild } from '../shelves/view.js';
@@ -21,6 +25,7 @@ export function rebuild() {
   });
   state.items = [];
   state.sel = null;
+  rebase();
   const put = (q, mt) => {
     const { g, c } = Mats.geo(q),
       m = new THREE.Mesh(g, mt);
@@ -66,6 +71,7 @@ export function rebuild() {
   S.add(state.rm.all);
   shell();
   strips();
+  doorButtons();
   mkDims();
   apply();
   if (state.edit) edBuild();
@@ -106,6 +112,10 @@ function fasten() {
     k.visible = false;
     m.add(k);
   }
+  $('legend').innerHTML = Object.keys(FAST)
+    .filter(kind => state.b.joints.some(j => j.kind === kind))
+    .map(kind => `<span><i class="dot" style="background:var(--k-${FAST[kind][2]})"></i>${FAST[kind][0]}</span>`)
+    .join('');
 }
 
 export function fill(on) {

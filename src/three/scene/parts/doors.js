@@ -9,14 +9,26 @@ const DR = () => [
   ...new Set(state.b.parts.filter(q => q.move && q.move.t === 'drawer' && q.move.id !== 'n').map(q => q.move.id)),
 ];
 
+// шкаф без дверей всегда открыт
+export const doorsOpen = () => !state.b.p.doors || !!(open.dl && open.dr);
+
+/* Кнопки видны, только если в шкафу есть двери и ящики */
+export function doorButtons() {
+  const D = DR();
+  $('bDoors').hidden = !state.b.p.doors;
+  $('bDraw').hidden = !D.length;
+  for (const id in open) if (/^s/.test(id) && !D.includes(id)) delete open[id];
+  sync();
+}
+
 // ящик тумбы и левая дверь мешают друг другу
 export function sync() {
-  if (open.n && open.dl) {
+  if (state.b.p.doors && open.n && open.dl) {
     if (state.was.n) open.n = false;
     else open.dl = false;
   }
   state.was = { n: open.n, dl: open.dl };
-  $('bDoors').setAttribute('aria-pressed', !!(open.dl && open.dr));
+  $('bDoors').setAttribute('aria-pressed', doorsOpen());
   $('bDraw').setAttribute(
     'aria-pressed',
     DR().every(i => open[i]),
@@ -26,7 +38,7 @@ export function sync() {
 
 export function initDoors() {
   $('bDoors').onclick = () => {
-    const t = !(open.dl && open.dr);
+    const t = !doorsOpen();
     open.dl = open.dr = t;
     sync();
     draw();

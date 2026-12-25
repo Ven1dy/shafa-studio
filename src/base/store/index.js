@@ -1,4 +1,5 @@
 /* Хранение отметок, цен и размеров: база портала на claude.ai или localStorage браузера */
+import { TEXT } from './text.js';
 
 const KEY = 'garderob-v1';
 const subs = [];
@@ -55,17 +56,23 @@ async function flush(k) {
   flush(k);
 }
 
-function set(k, v) {
-  if (v === false || v === '' || v === undefined) v = null;
-  if ((m[k] === undefined ? null : m[k]) === v) return;
-  if (v === null) delete m[k];
-  else m[k] = v;
-  if (mode === 'local' || mode === 'off') saveLocal();
-  else {
+/* Записывает несколько значений сразу, null удаляет запись. why - причина для подписчиков */
+function put(map, why) {
+  let changed = false;
+  const local = mode === 'local' || mode === 'off';
+  for (const k of Object.keys(map)) {
+    const v = map[k] === false || map[k] === '' || map[k] === undefined ? null : map[k];
+    if ((m[k] === undefined ? null : m[k]) === v) continue;
+    changed = true;
+    if (v === null) delete m[k];
+    else m[k] = v;
+    if (local) continue;
     queue.set(k, v);
     flush(k);
   }
-  emit('own');
+  if (!changed) return;
+  if (local) saveLocal();
+  emit(why);
 }
 
 async function start() {
@@ -119,20 +126,14 @@ async function start() {
   [...queue.keys()].forEach(flush);
 }
 
-const TEXT = {
-  wait: 'Загружаю отметки...',
-  slow: 'База отметок пока не отвечает.',
-  db: 'Отметки и цены сохраняются в портале и видны на телефоне и компьютере.',
-  local: 'Отметки и цены сохраняются в этом браузере.',
-  off: 'Браузер запретил хранение: отметки исчезнут после закрытия страницы.',
-  fail: 'Последние отметки не сохранились. Проверьте интернет и обновите страницу.',
-};
-
 export const Store = {
   get: k => m[k],
   has: k => m[k] === true,
   num: (k, d) => (typeof m[k] === 'number' && isFinite(m[k]) ? m[k] : d),
-  set,
+  all: () => ({ ...m }),
+  set: (k, v) => put({ [k]: v }, 'own'),
+  // запись из файла или переноса ключей: подписчики перечитывают и размеры
+  put: map => put(map, 'remote'),
   on: f => subs.push(f),
   start,
   get text() {

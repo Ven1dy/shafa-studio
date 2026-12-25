@@ -9,7 +9,7 @@ import { state } from '../state.js';
 // двери закрывают полки, плоские полки и царга заменены изогнутыми
 const off = q =>
   ((state.edit || state.load) && ['glux', 'doors'].includes(q.layer)) ||
-  (state.load && ['sh', 'p2', 'cf', 'handle'].includes(q.code));
+  (state.load && ['sh', 'sn', 'p2', 'cf', 'handle'].includes(q.code));
 
 export function apply() {
   state.kOn = state.bs > 0.02 && !state.lin;

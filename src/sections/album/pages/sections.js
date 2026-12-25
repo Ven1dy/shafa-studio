@@ -1,12 +1,13 @@
 /* Страницы: обложка, материалы, раскрой, детали */
 import { add, bk, tb, mkb, seal, tbn, measure } from './blocks.js';
+import { band } from './band.js';
 import { partBlock } from './part.js';
 import { state } from '../state.js';
 import { svg } from './svg.js';
 import { WC } from '../../../core/calc/index.js';
 import { col } from '../../../view/draw/colors.js';
 import { Draw } from '../../../view/draw/index.js';
-import { esc, nf, f1 } from '../../../base/lib/format.js';
+import { esc, nf, f1, pl } from '../../../base/lib/format.js';
 import { Scene } from '../../../three/scene/index.js';
 
 /* Обложка, содержание и общий вид */
@@ -14,7 +15,7 @@ export function firstPages(b, T, S, im) {
   add(
     '',
     'Обложка',
-    `<img src="${Scene.shot('room', 794, 760, { furn: 1, cam: [3700, 1750, 4900], at: [980, 1230, 500] })}" alt=""><div class="ct"><h2>Гардероб в нишу</h2><p>Альбом чертежей: ${T.pcs} деталей, ${S.length} листов, ${T.drilled} отверстий. Ниша ${b.p.niche} мм.</p></div><div class="bandm"><div style="background:#ecddc8;color:#222325">1301 Ваниль</div><div style="background:#707070;color:#fff">SwissPan Антрацит</div><div style="background-image:url(${TEX.D});color:#fff">K537 Дуб Барокко Ристретто</div></div>`,
+    `<img src="${Scene.shot('room', 794, 760, { furn: 1, cam: [3700, 1750, 4900], at: [980, 1230, 500] })}" alt=""><div class="ct"><h2>Гардероб в нишу</h2><p>Альбом чертежей: ${pl(T.pcs, 'деталь', 'детали', 'деталей')}, ${pl(S.length, 'лист', 'листа', 'листов')}, ${pl(T.drilled, 'отверстие', 'отверстия', 'отверстий')}. Ниша ${b.p.niche} мм.</p></div><div class="bandm">${band()}</div>`,
     { cover: 1 },
   );
   add('', 'Содержание', '');
@@ -22,11 +23,13 @@ export function firstPages(b, T, S, im) {
   const vD = { cam: [1500, 1900, 4600], at: [826, 1330, 0] },
     vB = { cam: [4700, 2500, 7600], at: [700, 1350, 100] },
     live = (k, h) => `<div class="live" data-live="${k}">${h}</div>`;
+  const { doors, drawers } = b.p,
+    parts = [doors ? 'Двери' : '', drawers.some(Boolean) ? 'ящики' : ''].filter(Boolean).join(' и ');
   add(
     'Проект',
     'Общий вид',
     bk(
-      'Двери и ящики открыты',
+      parts ? `${parts[0].toUpperCase() + parts.slice(1)} открыты` : 'Вид спереди',
       live('doors', im(Scene.shot('front', 1396, 900, Object.assign({ open: all }, vD)), 440)),
     ) +
       bk('Разборка на детали', live('boom', im(Scene.shot('front', 1396, 900, Object.assign({ boom: 0.8 }, vB)), 420))),

@@ -5,6 +5,7 @@ import { Film } from '../../../three/film/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { Link } from '../../../base/link/index.js';
 import { TABS } from '../base.js';
+import { compare } from '../compare/view.js';
 import { banner } from './guest.js';
 import { follow } from './link.js';
 import { progress } from '../marks.js';
@@ -28,6 +29,7 @@ export function route() {
   if (raw === 'labels') Album.doc('l');
   else if (t === 'album') Album.show();
   if (t === 'spec') progress();
+  if (t === 'buy') compare();
 }
 
 export const go = t => {

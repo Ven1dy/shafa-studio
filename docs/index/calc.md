@@ -4,20 +4,25 @@
 
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
-| [added.js](../../src/core/calc/added.js) | 48 | Детали, которых нет на чертеже: нижние царги, задние стенки, царга под длинной полкой | `addParts` |
+| [added.js](../../src/core/calc/added.js) | 83 | Детали, которых нет на чертеже: нижние царги, задние стенки, царга под длинной полкой, полки под полкой 1010 | `addParts` |
 | [boxes.js](../../src/core/calc/boxes.js) | 31 | Коробки детали с учетом вырезов | `boxes` |
-| [build.js](../../src/core/calc/build.js) | 42 | Расчет: детали, строки, отверстия, вырезы, проверка | `build` |
-| [checks.js](../../src/core/calc/checks.js) | 38 | Проверка: отверстия не пересекаются и не попадают в вырезы | `checkHoles` |
-| [constants.js](../../src/core/calc/constants.js) | 28 | Припуски, материалы с ХДФ, разметка петель и направляющих | `T`, `KERF`, `TRIM`, `MAT`, `MK`, `HINGE`, `RUN`, `NOTCH` |
-| [drill-center.js](../../src/core/calc/drill-center.js) | 66 | Отверстия заднего модуля и фальшпанели | `drillBack`, `drillFrontFrame` |
+| [build.js](../../src/core/calc/build.js) | 44 | Расчет: детали, строки, отверстия, вырезы, проверка | `build` |
+| [checks.js](../../src/core/calc/checks.js) | 50 | Проверка: отверстия не пересекаются и не попадают в вырезы | `checkHoles` |
+| [constants.js](../../src/core/calc/constants.js) | 30 | Припуски, материалы с ХДФ, разметка петель и направляющих | `T`, `KERF`, `TRIM`, `MAT`, `MK`, `DENSITY`, `HINGE`, `RUN`, `NOTCH` |
+| [drill-center.js](../../src/core/calc/drill-center.js) | 69 | Отверстия заднего модуля и фальшпанели | `drillBack`, `drillFrontFrame` |
 | [drill-nightstand.js](../../src/core/calc/drill-nightstand.js) | 47 | Отверстия тумбы | `drillNightstand` |
-| [drill-sides.js](../../src/core/calc/drill-sides.js) | 85 | Отверстия боковых модулей: полки, петли, ящики | `drillSides` |
+| [drill-sides.js](../../src/core/calc/drill-sides.js) | 96 | Отверстия боковых модулей: полки, петли, ящики | `drillSides` |
 | [drill.js](../../src/core/calc/drill.js) | 72 | Сверление: проверка точки и набор соединений (конфирмат, эксцентрик, шкант, саморез, анкер) | `makeDrill` |
-| [index.js](../../src/core/calc/index.js) | 32 | Расчет проекта: детали, отверстия, раскрой, итоги | `WC` |
+| [index.js](../../src/core/calc/index.js) | 46 | Расчет проекта: детали, отверстия, раскрой, итоги | `WC` |
 | [json.js](../../src/core/calc/json.js) | 45 | Выгрузка model.json | `DEEP`, `json` |
 | [kinds.js](../../src/core/calc/kinds.js) | 20 | Виды отверстий: диаметр, глубина, крепеж | `KIND` |
-| [nest.js](../../src/core/calc/nest.js) | 91 | Раскрой: гильотинный, с записью каждого реза | `nest` |
-| [rows.js](../../src/core/calc/rows.js) | 36 | Строки деталировки и привязка деталей к ним | `listRows` |
+| [nest-move.js](../../src/core/calc/nest-move.js) | 75 | Можно ли убрать лист: перенос скрытых деталей на свободное место листов другого цвета той же толщины | `fewer` |
+| [nest-pack.js](../../src/core/calc/nest-pack.js) | 106 | Раскладка деталей по порядку: деталь ставится в самый тесный свободный прямоугольник, остаток делят два реза | `order`, `pack`, `fill` |
+| [nest-tail.js](../../src/core/calc/nest-tail.js) | 58 | Последний лист: детали сдвигаются к одному краю, первый рез отделяет цельный остаток | `usable`, `biggest`, `tail` |
+| [nest.js](../../src/core/calc/nest.js) | 119 | Раскрой: гильотинный, с записью каждого реза. Меньше листов, затем крупнее остаток последнего, затем короче резы | `need`, `sheetCount`, `nest`, `nestFirst` |
+| [rows.js](../../src/core/calc/rows.js) | 38 | Строки деталировки и привязка деталей к ним | `listRows` |
 | [shelf.js](../../src/core/calc/shelf.js) | 48 | Правила для подвижных полок: границы, шаг, запрещенные зоны | `SHELF` |
-| [totals.js](../../src/core/calc/totals.js) | 43 | Итоги: отверстия, крепеж, резы, вес, кромка, скобы | `staples`, `totals` |
+| [spare.js](../../src/core/calc/spare.js) | 96 | Применение остатков листа: запасные детали проекта и простые вещи. Каждый вариант проверен укладкой с пропилом | `spares` |
+| [swap.js](../../src/core/calc/swap.js) | 38 | Замена декоров плит: единственное место, где меняются свойства MAT и EDGE | `TONED`, `HOME`, `HOME_EDGE`, `swap`, `tooBig` |
+| [totals.js](../../src/core/calc/totals.js) | 48 | Итоги: отверстия, крепеж, резы, вес, кромка, скобы | `staples`, `totals` |
 | [variants.js](../../src/core/calc/variants.js) | 129 | Исполнения деталей: одинаковые карты отверстий объединяются | `variants` |

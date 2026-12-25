@@ -10,29 +10,31 @@ import { variants } from './variants.js';
 import { WM } from '../model/index.js';
 
 export function build(p) {
-  p = Object.assign({ niche: 1650, H: 2697, P: 694, S: [WM.SH0, WM.SH0] }, p);
+  p = Object.assign({ niche: 1650, H: 2697, P: 694, S: [WM.SH0, WM.SH0], ...WM.MIX }, p);
   const W = p.niche - 2,
-    m = WM.build({ W, Wb: W, H: p.H, P: p.P, S: p.S }),
+    m = WM.build(Object.assign({}, p, { W, Wb: W })),
     parts = m.parts.map(q => Object.assign({}, q, { box: q.box.slice(), holes: [], cutouts: [] }));
   const by = c => parts.filter(q => q.code === c);
   const sideOf = q => (q.box[0] + q.box[3] / 2 > W / 2 ? 1 : 0);
 
   // фасады ящиков: лицо петли доходит до d = 18 + 23 = 41, фасад начинаем с 45
-  for (const q of by('df')) {
-    q.box[2] = 45;
-    q.box[5] = 525;
-    q.L = 525;
-    q.note = 'на 7 мм уже чертежа: место под петлю двери';
+  if (p.doors) {
+    for (const q of by('df')) {
+      q.box[2] = 45;
+      q.box[5] = 525;
+      q.L = 525;
+      q.note = 'на 7 мм уже чертежа: место под петлю двери';
+    }
+    for (const q of by('nak')) q.note = '2 выреза 75 x 80 мм под петли; 2 мм - к проходу';
   }
-  for (const q of by('nak')) q.note = '2 выреза 75 x 80 мм под петли; 2 мм - к проходу';
-  addParts(W, parts);
+  addParts(p, W, parts);
 
   const rows = listRows(parts, sideOf);
 
   const { joints, errs, drill, J, conf, mini, dow, screw, anchor } = makeDrill();
 
-  drillSides({ W, parts, by, drill, J, conf, mini, dow, screw });
-  const mid = drillBack(W, by, conf, anchor);
+  drillSides({ p, W, parts, by, drill, J, conf, mini, dow, screw });
+  const mid = drillBack(p, W, by, conf, anchor);
   drillFrontFrame({ p, W, by, conf, screw, anchor, mid });
   drillNightstand({ by, J, conf, mini, dow, screw, anchor });
 

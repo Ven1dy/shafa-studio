@@ -14,6 +14,8 @@ export function initShelvesPointer() {
       if (e.target === cv) {
         const h = hitAt(e),
           q = h && h.object.userData.q;
+        if (q && q.code === 'sn')
+          $('edT').innerHTML = '<b>Полка вместо ящиков</b><span>Ее высота зависит от числа ящиков.</span>';
         if (!q || q.code !== 'sh') return;
         const i = shM(q.side).indexOf(h.object) - 1;
         if (i >= 0) grab(q.side, i, e, cv);

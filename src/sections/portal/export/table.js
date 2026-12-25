@@ -41,7 +41,7 @@ export const table = () => [
   ),
 ];
 
-export const lib = u =>
+const lib = u =>
   new Promise((y, n) => {
     const s = document.createElement('script');
     s.src = u;
@@ -49,3 +49,10 @@ export const lib = u =>
     s.onerror = n;
     document.head.append(s);
   });
+
+/* Библиотека Excel загружается при первом обращении */
+export const loadExcel = async () =>
+  window.XLSX ||
+  lib(
+    window.claude ? 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js' : 'vendor/xlsx.full.min.js',
+  );

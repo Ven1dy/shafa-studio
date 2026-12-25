@@ -1,0 +1,65 @@
+/* Остатки листов */
+#cRest {
+  margin-top: 28px;
+  max-width: 900px;
+}
+#cRest:empty {
+  display: none;
+}
+#cRest h3:not(:first-child) {
+  margin: 28px 0 10px;
+}
+#cRest .list {
+  margin-bottom: 14px;
+}
+#cRest .list > button {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+#cRest ul {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+#cRest .seg button {
+  display: block;
+  width: auto;
+  text-align: center;
+}
+.ruse {
+  padding: 12px 10px 6px;
+  background: var(--soft);
+}
+.ruse .seg {
+  flex-wrap: wrap;
+  background: var(--bg);
+}
+#cRest .ruse .row > button {
+  width: auto;
+  align-self: stretch;
+  align-items: center;
+  border: 1px solid var(--line);
+}
+.ruse p,
+#cRest .row + p {
+  margin-top: 8px;
+}
+.rnote {
+  max-width: none;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--red);
+  background: var(--soft);
+}
+.rnote p {
+  margin: 0 0 10px;
+}
+#cRest summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+#cRest figure {
+  margin: 0 0 16px;
+}
+#cRest button {
+  white-space: normal;
+}

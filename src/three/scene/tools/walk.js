@@ -27,7 +27,12 @@ const free1 = (x, z) => {
     hit = (x0, x1, z0, z1) => x > x0 - r && x < x1 + r && z > z0 - r && z < z1 + r;
   if (x < r || x > W + 1250 - r || z > state.b.LP - r) return false;
   if (z < r)
-    return (state.cur.dl || 0) > 0.8 && (state.cur.dr || 0) > 0.8 && x > 410 + r && x < W - 410 - r && z > -520;
+    return (
+      (!state.b.p.doors || ((state.cur.dl || 0) > 0.8 && (state.cur.dr || 0) > 0.8)) &&
+      x > 410 + r &&
+      x < W - 410 - r &&
+      z > -520
+    );
   return !hit(0, 340, 0, 727) && !(state.showFurn && hit(0, 2160, 787, 2387));
 };
 

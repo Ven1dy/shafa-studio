@@ -1,0 +1,148 @@
+/* Загрузка прайса файлом: выбор колонок, таблица сравнения цен */
+#bPrice {
+  margin: 18px 0 26px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#bPrice.drag {
+  outline: 2px dashed var(--on);
+  background: var(--soft);
+}
+#bPrice h3 {
+  margin: 0 0 8px;
+}
+#pfMsg {
+  margin: 10px 0 0;
+}
+#pfMsg:empty {
+  display: none;
+}
+#bPrice summary {
+  min-height: 44px;
+  padding-top: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-cols fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px 16px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+.pf-cols legend {
+  padding: 0 0 4px;
+  font-weight: 500;
+}
+.pf-cols label {
+  font-size: 13px;
+  color: var(--mut);
+}
+.pf-cols select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.pf-board {
+  display: block;
+  max-width: 300px;
+}
+.pf-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.5fr) 130px;
+  gap: 6px 16px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pf-row > input {
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+  accent-color: var(--on);
+}
+.pf-row small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+}
+.pf-row .pf-w {
+  color: var(--red);
+}
+.pf-row [data-find] {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.pf-p {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pf-p b {
+  display: block;
+  font-weight: 600;
+}
+.pf-s {
+  grid-column: 2 / -1;
+}
+.pf-s input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 16px;
+}
+.pf-s > div {
+  max-height: 320px;
+  margin-top: 6px;
+  overflow-y: auto;
+}
+.pf-s button {
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  text-align: left;
+  white-space: normal;
+}
+#pfBar {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0;
+  background: var(--bg);
+}
+@media (max-width: 760px) {
+  #bPrice {
+    padding: 14px;
+  }
+  .pf-hint {
+    display: none;
+  }
+  #pfBar button {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .pf-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .pf-row > div:not(.pf-s) {
+    grid-column: 2;
+  }
+  .pf-p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    align-items: baseline;
+    text-align: left;
+  }
+}

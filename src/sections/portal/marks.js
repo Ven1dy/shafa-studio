@@ -1,8 +1,10 @@
 /* Отметки работ и ход выполнения */
+import { WC } from '../../core/calc/index.js';
 import { Film } from '../../three/film/index.js';
 import { $ } from '../../base/lib/dom.js';
 import { countFacts } from './accept/facts.js';
 import { SH } from './base.js';
+import { usual } from './mix.js';
 import { state } from './state.js';
 import { Store } from '../../base/store/index.js';
 
@@ -13,12 +15,19 @@ const sig = s => {
   return h.toString(36);
 };
 
-// ключ зависит от раскладки: после смены размеров старая отметка не переносится на другой лист
+// ключ зависит от раскладки и декора: после смены размеров или плиты старая отметка не переносится на другой лист
 export const kS = q =>
-  `cut-${q.k}${q.i + 1}-${sig(q.s.put.map(p => [p.n, p.x, p.y, p.w, p.h].map(Math.round).join()).join(';'))}`;
+  `cut-${q.k}${q.i + 1}-${sig(q.s.put.map(p => [p.n, p.x, p.y, p.w, p.h].map(Math.round).join()).join(';'))}${WC.MAT[q.k].decor ? '-' + WC.MAT[q.k].decor.id : ''}`;
 
-export const kV = v => `drill-${v.n}-${sig([v.key, v.L, v.W, ...v.holes.map(h => [h.kind, h.u, h.v])].join())}`;
-export const kA = i => `step-${i + 1}`;
+/* Ключ исполнения без количества: им пользуется приемка, где у каждой штуки своя запись */
+export const kPart = v => `drill-${v.n}-${sig([v.key, v.L, v.W, ...v.holes.map(h => [h.kind, h.u, h.v])].join())}`;
+
+// если состав изменил число таких деталей, добавленные еще не просверлены: отметка начинается заново
+export const kV = v => {
+  const was = usual(state.b.p).variants.find(x => x.n === v.n && kPart(x) === kPart(v));
+  return kPart(v) + (was && was.qty === v.qty ? '' : '-q' + v.qty);
+};
+export const kA = i => Film.STEPS[i].mark;
 
 const marks = () => ({
   cut: SH().map(kS),

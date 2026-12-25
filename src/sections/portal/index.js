@@ -1,7 +1,12 @@
 /* Страница портала: порядок запуска разделов */
 import { initAcceptBoard } from './accept/board.js';
 import { initAcceptCard } from './accept/card.js';
+import { initBackup } from './backup/dialog.js';
+import { initCompare } from './compare/view.js';
+import { initFittings } from './fittings/view.js';
 import { initBuy } from './tabs/buy.js';
+import { initCons } from './tabs/cons.js';
+import { initDecors } from './tabs/decor.js';
 import { initCut } from './tabs/cut.js';
 import { initExportExcel } from './export/excel.js';
 import { initExportFiles } from './export/files.js';
@@ -12,6 +17,8 @@ import { initLink } from './links/link.js';
 import { initModelCardEvents } from './model/card-events.js';
 import { initModelGroups } from './model/groups.js';
 import { initModelTools } from './model/tools.js';
+import { initOrder } from './export/order.js';
+import { initPriceLoad } from './tabs/price-load.js';
 import { initPartCard } from './links/part-card.js';
 import { initRoute } from './links/route.js';
 import { initSearch } from './links/search.js';
@@ -29,7 +36,10 @@ export function initPortal() {
   initHoles();
   initFilm();
   initBuy();
+  initDecors();
+  initPriceLoad();
   initSizes();
+  initCons();
   initGuest();
   initLink();
   initPartCard();
@@ -38,5 +48,9 @@ export function initPortal() {
   initAcceptBoard();
   initExportExcel();
   initExportFiles();
+  initOrder();
+  initBackup();
+  initCompare();
+  initFittings();
   initStart();
 }

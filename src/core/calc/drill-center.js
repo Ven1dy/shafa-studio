@@ -1,11 +1,12 @@
 /* Отверстия заднего модуля и фальшпанели */
+import { T } from './constants.js';
+import { WM } from '../model/index.js';
 
 /* Модуль 2 */
-export function drillBack(W, by, conf, anchor) {
+export function drillBack(p, W, by, conf, anchor) {
   // модуль 2
   const t2 = by('t2')[0],
     p2 = by('p2')[0],
-    per = by('per')[0],
     [c1, c2] = by('ca'),
     front = by('cf')[0],
     bL = by('b2')[0],
@@ -24,10 +25,12 @@ export function drillBack(W, by, conf, anchor) {
       for (const y of ys) conf(q, c, [o, y, 1111], 'x', dr);
     for (const y of [1764, 1804]) conf(q, front, [o, y, 599], 'x', dr);
   }
-  for (const d of [690, 1000]) {
-    conf(t2, per, [mid, 2100, d], 'y', -1);
-    conf(p2, per, [mid, 1824, d], 'y', 1);
-  }
+  WM.wallsAt(W, p.walls, T).forEach((x, i) => {
+    for (const d of [690, 1000]) {
+      conf(t2, by('per')[i], [x, 2100, d], 'y', -1);
+      conf(p2, by('per')[i], [x, 1824, d], 'y', 1);
+    }
+  });
   for (const x of [300, W - 300]) {
     conf(t2, c1, [x, 2100, 1111], 'y', -1);
     conf(p2, c2, [x, 1842, 1111], 'y', -1);

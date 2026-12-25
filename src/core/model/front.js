@@ -2,23 +2,25 @@
 import { T } from './materials.js';
 
 /* Глухие фасады, двери и фальшпанели */
-export function addFronts({ W, add, mir, pass, dw, fh, PUR }) {
+export function addFronts({ p, W, add, mir, pass, dw, fh, PUR }) {
   // --- фасады
   for (const s of [0, 1])
     add('fix', 'Фасад глухой', 'F', 'yx', PUR, [mir(s, 0, 400), 6, 0, 400, 2092, T], {
       layer: 'glux',
       note: '6 мм от пола',
     });
-  add('door', 'Дверь', 'F', 'yx', PUR, [403, 8, 0, dw, 2089, T], {
-    layer: 'doors',
-    move: { t: 'door', id: 'dl', px: 403, dir: 1 },
-    note: '8 мм от пола; зазоры 3/2/3 мм',
-  });
-  add('door', 'Дверь', 'F', 'yx', PUR, [403 + dw + 2, 8, 0, dw, 2089, T], {
-    layer: 'doors',
-    move: { t: 'door', id: 'dr', px: W - 403, dir: -1 },
-    note: '8 мм от пола; зазоры 3/2/3 мм',
-  });
+  if (p.doors) {
+    add('door', 'Дверь', 'F', 'yx', PUR, [403, 8, 0, dw, 2089, T], {
+      layer: 'doors',
+      move: { t: 'door', id: 'dl', px: 403, dir: 1 },
+      note: '8 мм от пола; зазоры 3/2/3 мм',
+    });
+    add('door', 'Дверь', 'F', 'yx', PUR, [403 + dw + 2, 8, 0, dw, 2089, T], {
+      layer: 'doors',
+      move: { t: 'door', id: 'dr', px: W - 403, dir: -1 },
+      note: '8 мм от пола; зазоры 3/2/3 мм',
+    });
+  }
   add('fal1', 'Фальшпанель крайняя', 'F', 'yx', PUR, [0, 2100, 0, 400, fh, T], { layer: 'falsh' });
   add('fal1', 'Фальшпанель крайняя', 'F', 'yx', PUR, [W - 400, 2100, 0, 400, fh, T], { layer: 'falsh' });
   add('fal2', 'Фальшпанель средняя', 'F', 'yx', PUR, [400, 2100, 0, pass / 2, fh, T], { layer: 'falsh' });

@@ -28,13 +28,17 @@ src/css/main.css -> esbuild -> dist/app.css
 ## Поток данных
 
 ```
-размеры (portal/sizes.js, адрес страницы, localStorage)
+размеры и состав (portal/sizes.js, portal/mix.js, адрес страницы, localStorage)
   -> WM.build   model/   список деталей с координатами
   -> WC.build   calc/    строки деталировки, отверстия, соединения, исполнения, ошибки
   -> WC.nest    calc/    листы раскроя с порядком резов
   -> WC.totals  calc/    отверстия, крепеж, кромка
   -> portal/calc.js передает результат разделам: Scene.set, Film.set, Album.set
 ```
+
+Перед расчетом `portal/calc.js` передает параметр `M` (декоры плит, взятые в проект) в `WC.swap`: это единственное место,
+где меняются свойства `WC.MAT` и `WC.EDGE`. `M` хранится, передается по ссылке и сравнивается так же, как размеры ниши.
+Без `M` действуют исходные материалы из `model/materials.js`, их копия - `WC.HOME`.
 
 Разделы читают результат и не меняют его. При изменении размера `portal/calc.js` выполняет расчет заново.
 
@@ -47,7 +51,7 @@ src/css/main.css -> esbuild -> dist/app.css
 | Уровень | Папка | Пакеты | От чего зависят |
 |---|---|---|---|
 | Основа | `base/` | `lib`, `store`, `fx`, `photo`, `link` | от `lib` |
-| Расчет | `core/` | `model`, `calc`, `verify`, `out` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
+| Расчет | `core/` | `model`, `calc`, `verify`, `out`, `price` | от `lib` и друг от друга, без доступа к странице: выполняются в Node |
 | Вывод | `view/` | `mats`, `draw` | от расчета и основы |
 | 3D | `three/` | `scene`, `movie`, `film`, `popup` | от вывода и расчета |
 | Разделы | `sections/` | `album`, `shop`, `side`, `portal` | от всех уровней выше |
@@ -79,13 +83,21 @@ src/css/main.css -> esbuild -> dist/app.css
 |---|---|
 | Размеры, состав корпуса, материалы | `model/build.js`, `model/body.js`, `model/front.js`, `model/room.js`, `model/materials.js` |
 | Детали, которых нет на чертеже | `calc/added.js` |
+| Состав шкафа: исходный состав, высоты полок вместо ящиков, места перегородок | `model/mix.js` |
+| Допустимые сочетания ящиков, перегородок и дверей, причины отказа | `verify/mix.js` |
+| Состав шкафа: выбор и разница с исходным, запись в `Store` | `portal/tabs/cons.js`, `portal/mix.js` |
 | Допустимые высоты полок | `calc/shelf.js` |
 | Отверстия и крепеж | `calc/drill*.js`, виды отверстий - `calc/kinds.js` |
-| Раскрой: пропил, обрезка, порядок резов | `calc/constants.js`, `calc/nest.js` |
+| Раскрой: пропил, обрезка, порядок резов | `calc/constants.js`, `calc/nest.js`, укладка `calc/nest-pack.js`, последний лист `calc/nest-tail.js` |
+| Остатки листов: применение, перенос деталей | `calc/spare.js`, `calc/nest-move.js`, вывод - `portal/tabs/rest*.js` |
+| Прежняя раскладка для распиленных листов | `portal/keep.js`, `nestFirst` в `calc/nest.js` |
 | Материалы и свет в 3D, комната, вещи | `mats/` |
 | Инструмент 3D (рулетка, разрез, прогулка) | файл инструмента в `scene/tools/`, включение - `scene/tools/tools.js`, кнопка - `index.html` |
 | Нагрузка на полки: расчет прогиба и вид в 3D | `verify/beam.js`, `verify/plate.js`, `verify/shelves.js`, `scene/load/` |
 | Обмер ниши: расчет, чертеж и поля | `verify/survey.js`, `portal/survey/` |
+| Нагрузка на петли и направляющие | `verify/fittings.js`, `portal/fittings/` |
+| Копия данных: формат файла, окно загрузки | `portal/backup/` |
+| Сравнение вариантов | `portal/compare/` |
 | Приемка деталей: допуски, карточка, сводка | `verify/accept.js`, `portal/accept/` |
 | Ракурсы и группы деталей | `scene/config.js` |
 | Шаги сборки в анимации и альбоме | `film/steps.js` |
@@ -93,12 +105,21 @@ src/css/main.css -> esbuild -> dist/app.css
 | Чертеж листа или карта отверстий | `draw/sheet.js`, `draw/part.js` |
 | Страница альбома | `album/pages/`, порядок страниц - `album/pages/make.js` |
 | Перелистывание, лупа, пометки, штампы | `album/book/`, `album/tools/lens.js`, `album/ink/`, `album/tools/stamps.js` |
-| Фурнитура, решения, вопросы | `portal/tabs/spec-data.js` |
+| Фурнитура: список, количество, коды | `portal/tabs/hardware.js`. Код строки входит в ключи цен и отметок, у существующих строк его не менять |
+| Решения и вопросы | `portal/tabs/spec-data.js` |
 | Цены поставщика и прайс для справки | `portal/tabs/prices.js` |
+| Плиты на замену: названия, цены, артикулы, цвета | `portal/tabs/decor-solid.js`, `portal/tabs/decor-wood.js`, кромка в тон - `portal/tabs/decor-edges.js` |
+| Сравнение материалов: расчет разницы и вывод | `portal/tabs/decor-cost.js`, `portal/tabs/decor-compare.js`, `portal/tabs/decor.js`, `portal/tabs/decor-view.js` |
+| Замена материалов в проекте | `calc/swap.js`, вид в 3D - `mats/dress.js`, на чертежах - `portal/tabs/decor-look.js`, `draw/colors.js` |
+| Цены из файла: чтение таблиц, колонки, сопоставление со сметой | `price/`, слова и виды товаров - `price/kinds.js`, `price/text.js`, правила совпадения - `price/judge.js` |
+| Цены из файла: загрузка, таблица сравнения, хранение | `portal/tabs/price-load.js`, `portal/tabs/price-view.js`, `portal/tabs/price-file.js` |
 | Список закупки и количество | `portal/tabs/buy-list.js`, вывод - `portal/tabs/buy.js` |
+| Работы "цех или сам": виды, пояснения, инструмент | `portal/tabs/jobs-kinds.js`, `jobs-holes.js`, `jobs-tools.js`, суммы и наборы - `jobs-calc.js`, вывод - `jobs-view.js` |
 | Новый раздел страницы | `TABS` в `portal/base.js`, `<main id="p-...">` в `index.html`, модуль в `portal/tabs/` |
 | Формат ссылок и QR-код | `link/address.js`, `link/qr.js` |
 | Файлы для станка, GLB, USDZ, Excel | `out/`, `portal/export/` |
+| Заказ в цех: строки, стороны кромки, проверка перед выгрузкой | `out/order.js`, листы книги - `out/order-sheets.js` и `out/order-title.js` |
+| Заказ в цех: окно, состав архива, бланк для печати | `portal/export/order.js`, `portal/export/order-print.js` |
 | Стили | `css/`, порядок - `css/main.css` |
 
 ## Прочие файлы
@@ -111,5 +132,12 @@ src/css/main.css -> esbuild -> dist/app.css
 | `tools/source.mjs` | разбор исходников для индекса и проверки |
 | `tests/calc.js` | расчет для ниш 1600, 1650 и 1700 мм, запись `exports/model.json` |
 | `tests/files.js` | GLB, USDZ, DXF, ссылки, QR-код |
-| `tests/verify.js` | обмер ниши, прогиб полок, допуски приемки |
+| `tests/order.js`, `tests/order-read.js` | заказ в цех для ниш 1600, 1650 и 1700 мм и трех других составов: книга Excel читается заново и сверяется с расчетом и DXF |
+| `tests/nest.js`, `tests/nest-rest.js` | раскрой: резы насквозь, число листов не больше прежнего; остатки и перенос деталей. Общие функции - `tests/saw.js` |
+| `tests/jobs.js` | работы: отверстия по видам, готовые наборы, сумма цеха и снятая сумма |
+| `tests/decors.js` | замена материалов: разница в цене, раскрой под другой лист, ссылка, возврат |
+| `tests/price.js`, `tests/price-rules.js` | прайс из файла: чтение, сопоставление, хранение; составленные примеры в `tests/price-made.js` |
+| `tests/verify.js` | обмер ниши, прогиб полок, нагрузка на фурнитуру, допуски приемки |
+| `tests/mix.js`, `tests/checks.js` | состав шкафа: отпечаток исходного расчета, 1008 сочетаний ящиков, перегородок и дверей для четырех ниш |
+| `tests/data.js` | копия данных, коды фурнитуры и замена прежних ключей |
 | `sw.js` | копия страницы для работы без интернета |

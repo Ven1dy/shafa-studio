@@ -1,6 +1,6 @@
 /* Режим цеха: экран текущего реза */
 import { WC } from '../../core/calc/index.js';
-import { ink } from '../../view/draw/colors.js';
+import { fill, ink } from '../../view/draw/colors.js';
 import { $ } from '../../base/lib/dom.js';
 import { f1, esc } from '../../base/lib/format.js';
 import { state } from './state.js';
@@ -50,8 +50,7 @@ export function draw() {
         .join('');
     };
   let h = `<rect width="${m.L}" height="${m.W}" fill="#3a3c3f"/>`;
-  if (p)
-    h += `<rect x="${p.r.x}" y="${p.r.y}" width="${p.r.w}" height="${p.r.h}" fill="${k === 'D' ? 'url(#txD)' : `var(--${k})`}"/>`;
+  if (p) h += `<rect x="${p.r.x}" y="${p.r.y}" width="${p.r.w}" height="${p.r.h}" fill="${fill(k)}"/>`;
   s.put.forEach(q => {
     const on = q.done <= state.n,
       v = q.h > q.w,

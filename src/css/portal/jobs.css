@@ -1,0 +1,97 @@
+/* Работы: цех или своими силами */
+#jSet {
+  margin-bottom: 12px;
+}
+#jSum {
+  margin: 12px 0;
+}
+#jSum b {
+  font-variant-numeric: tabular-nums;
+}
+#jAll summary {
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.jb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px auto 116px;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.jb small,
+.jt small {
+  display: block;
+  max-width: 100ch;
+  color: var(--mut);
+  font-size: 14px;
+}
+.jb .seg button {
+  min-width: 60px;
+}
+.jq,
+.js {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.jb.own .js {
+  color: var(--mut);
+  text-decoration: line-through;
+}
+.jl {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.jl::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--k-dow);
+}
+.jl.yes::before {
+  background: var(--good);
+}
+.jl.no::before {
+  background: var(--red);
+}
+#jMore h4 {
+  margin: 18px 0 4px;
+  font-weight: 600;
+}
+#jMore > p {
+  margin: 8px 0;
+}
+.jt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 8px 24px;
+  margin-bottom: 14px;
+}
+.jt > div {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  line-height: 1.35;
+}
+@media (max-width: 760px) {
+  .jb {
+    grid-template-columns: 72px 1fr auto;
+  }
+  .jn {
+    grid-column: 1 / -1;
+  }
+  .jq {
+    text-align: left;
+  }
+  .jb .seg {
+    justify-self: start;
+  }
+}

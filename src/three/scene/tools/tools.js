@@ -1,10 +1,9 @@
 /* Переключение инструментов 3D */
-import { $ } from '../../../base/lib/dom.js';
 import { boomTo } from '../parts/boom.js';
 import { cmpUI } from './compare.js';
-import { FAST, VIEWS } from '../config.js';
+import { VIEWS } from '../config.js';
 import { setCut, lookCut } from './cut.js';
-import { sync } from '../parts/doors.js';
+import { doorsOpen, sync } from '../parts/doors.js';
 import { tip } from '../input/hover.js';
 import { loadOn } from '../load/mode.js';
 import { draw } from '../render/loop.js';
@@ -48,9 +47,6 @@ export const tool = (k, on) => {
 };
 
 export function initTools() {
-  $('legend').innerHTML = Object.values(FAST)
-    .map(f => `<span><i class="dot" style="background:var(--k-${f[2]})"></i>${f[0]}</span>`)
-    .join('');
   TOOL = {
     shelf: shelfOn,
     load: loadOn,
@@ -80,7 +76,7 @@ export function initTools() {
     },
     things: on => {
       fill(on);
-      if (on && !(open.dl && open.dr)) {
+      if (on && !doorsOpen()) {
         open.dl = open.dr = true;
         sync();
       }
@@ -93,7 +89,7 @@ export function initTools() {
     },
     led: on => {
       state.led = on;
-      if (on && !(open.dl && open.dr)) {
+      if (on && !doorsOpen()) {
         open.dl = open.dr = true;
         sync();
       }

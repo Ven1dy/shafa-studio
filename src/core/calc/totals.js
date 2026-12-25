@@ -1,5 +1,5 @@
 /* Итоги: отверстия, крепеж, резы, вес, кромка, скобы */
-import { MK } from './constants.js';
+import { DENSITY, MK } from './constants.js';
 import { KIND } from './kinds.js';
 import { WM } from '../model/index.js';
 
@@ -7,8 +7,11 @@ import { WM } from '../model/index.js';
 const row = (l, step) => Math.floor((l - 40) / (step || 100)) + 1;
 
 export function staples(b) {
-  const w = b.W;
-  return b.parts.filter(q => q.code === 'sh').length * row(552) + 2 * row(w - 4) + 2 * row(472) + 2 * row(w - 36);
+  const w = b.W,
+    count = f => b.parts.filter(f).length,
+    // нижняя задняя стенка: нижние полки и вторая половина торца полки 1010
+    low = count(q => q.code === 'sn') + count(q => /^h[34]$/.test(q.code));
+  return low * row(534) + count(q => q.code === 'sh') * row(552) + 2 * row(w - 4) + 2 * row(472) + 2 * row(w - 36);
 }
 
 export function totals(b, sheets) {
@@ -28,7 +31,7 @@ export function totals(b, sheets) {
     len: sheets[k].reduce((a, s) => a + s.len, 0),
     used: sheets[k].reduce((a, s) => a + s.used, 0) / sheets[k].length,
     area: area[k],
-    kg: area[k] * (k === 'H' ? 0.003 * 850 : 0.018 * 680),
+    kg: area[k] * (k === 'H' ? 0.003 : 0.018) * DENSITY[k],
   }));
   return {
     holes,
@@ -38,6 +41,8 @@ export function totals(b, sheets) {
     staples: staples(b),
     notches: b.parts.reduce((a, q) => a + q.cutouts.length, 0),
     pcs: b.parts.length,
+    doors: b.parts.filter(q => q.code === 'door').length,
+    drawers: b.parts.filter(q => q.code === 'df').length,
     edges: WM.edges(b.rows),
   };
 }

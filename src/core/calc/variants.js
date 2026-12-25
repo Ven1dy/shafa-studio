@@ -9,7 +9,7 @@ function ends(q, dirs) {
     x:
       q.layer === 'tumba'
         ? ['к стене', 'в комнату']
-        : ['fix', 'st', 'nak', 'mt', 'sh', 'ds', 'db'].includes(q.code)
+        : ['fix', 'st', 'nak', 'mt', 'sh', 'sn', 'ds', 'db'].includes(q.code)
           ? q.side
             ? ['к проходу', 'к стене']
             : ['к стене', 'к проходу']

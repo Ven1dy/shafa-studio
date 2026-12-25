@@ -4,12 +4,15 @@
 
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
-| [cnc.js](../../src/core/out/cnc.js) | 135 | DXF деталей и листов для станка | `layer`, `outline`, `part`, `sheet`, `cnc` |
+| [cnc.js](../../src/core/out/cnc.js) | 143 | DXF деталей и листов для станка | `thick`, `layer`, `outline`, `part`, `sheet`, `faces`, `partFile`, `cnc` |
 | [dxf.js](../../src/core/out/dxf.js) | 107 | DXF R12: LINE, CIRCLE, POLYLINE, TEXT | `dxf` |
-| [glb-pack.js](../../src/core/out/glb-pack.js) | 52 | GLB: движение дверей и запись файла | `glbMotion`, `glbPack` |
+| [glb-pack.js](../../src/core/out/glb-pack.js) | 57 | GLB: движение дверей и запись файла | `glbMotion`, `glbPack` |
 | [glb.js](../../src/core/out/glb.js) | 108 | Модель GLB | `glb` |
-| [index.js](../../src/core/out/index.js) | 8 | Выгрузка файлов: DXF, GLB, USDZ, ZIP | `Out` |
-| [model3.js](../../src/core/out/model3.js) | 125 | Сетки, материалы и движение для 3D-файлов | `END`, `phase`, `parts3`, `MATS`, `NM`, `TT`, `gname` |
+| [index.js](../../src/core/out/index.js) | 25 | Выгрузка файлов: DXF, GLB, USDZ, ZIP, заказ в цех | `Out` |
+| [model3.js](../../src/core/out/model3.js) | 130 | Сетки, материалы и движение для 3D-файлов | `END`, `phase`, `parts3`, `MATS`, `matName`, `TT`, `gname` |
+| [order-sheets.js](../../src/core/out/order-sheets.js) | 105 | Листы книги заказа: титул, детали, присадка, вырезы, раскрой | `orderSheets` |
+| [order-title.js](../../src/core/out/order-title.js) | 111 | Титул заказа: правила чтения размеров, схема сторон, плиты, кромка, состав работ, вопросы | `edge`, `title` |
+| [order.js](../../src/core/out/order.js) | 94 | Заказ в цех: строки раскроя, кромка по сторонам, отверстия, вырезы и проверка перед выгрузкой | `order`, `orderCheck` |
 | [units.js](../../src/core/out/units.js) | 5 | Округление и кодировка для файлов | `utf`, `r2`, `r5` |
 | [usdz.js](../../src/core/out/usdz.js) | 48 | Модель USDZ | `usdz` |
 | [zip.js](../../src/core/out/zip.js) | 102 | ZIP без сжатия | `crc`, `zip` |

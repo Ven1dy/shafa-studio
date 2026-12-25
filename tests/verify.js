@@ -1,4 +1,4 @@
-/* Проверка обмера ниши, прогиба полок и допусков приемки. Код выхода 1, если есть ошибки */
+/* Проверка обмера ниши, прогиба полок, нагрузки на фурнитуру и допусков приемки. Код выхода 1, если есть ошибки */
 import assert from 'node:assert/strict';
 import { WC } from '../src/core/calc/index.js';
 import { Verify } from '../src/core/verify/index.js';
@@ -57,9 +57,21 @@ assert.equal(Verify.survey(p, { ...flat, t: [1690, 1700] }).ok, false, 'низк
 assert.equal(Verify.survey(p, { ...flat, d: [1122, 1130, 1130] }).ok, false, 'мало глубины');
 assert.deepEqual(Verify.survey(p, { a: [1, null] }).notes, [], 'неполный обмер');
 
+/* Дверь 420 x 2089 x 18 мм при 680 кг/м3 весит 10,74 кг, пять петель держат 22 кг */
+const load = (door, drawer, b = WC.build({})) => Verify.fittings(b, { door, drawer }),
+  [door, drawer, night] = load(1, 10);
+near('вес двери', door.own, 10.7, 0.05);
+assert.deepEqual([door.qty, door.hinges, door.limit, door.need, door.ok], [2, 5, 22, 4, true], 'петли');
+assert.deepEqual([drawer.qty, drawer.limit, drawer.ok], [10, 30, true], 'направляющие');
+assert.deepEqual([night.qty, night.limit, night.ok], [1, null, null], 'тумба без каталожной нагрузки');
+assert.equal(load(12, 10)[0].ok, false, 'перегрузка двери');
+assert.equal(load(1, drawer.free + 10)[1].ok, true, 'ящик на пределе');
+assert.equal(load(1, drawer.free + 10.2)[1].ok, false, 'перегрузка ящика');
+assert.equal(load(1, 10, WC.build({ niche: 1900 }))[0].ok, true, 'широкая дверь');
+
 const part = { L: 1000, W: 400 };
 assert.equal(Verify.accept(part, { L: 1000.5, W: 399.5, D: 1 }).ok, true, 'в допуске');
 assert.equal(Verify.accept(part, { L: 1000.6 }).ok, false, 'длина вне допуска');
 assert.equal(Verify.accept(part, { D: -1.1 }).ok, false, 'диагонали вне допуска');
 
-console.log('верно  обмер, прогиб, приемка');
+console.log('верно  обмер, прогиб, нагрузка на фурнитуру, приемка');

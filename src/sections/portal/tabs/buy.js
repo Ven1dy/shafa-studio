@@ -3,20 +3,26 @@ import { $ } from '../../../base/lib/dom.js';
 import { esc, pl } from '../../../base/lib/format.js';
 import { xls } from '../export/excel.js';
 import { state } from '../state.js';
+import { compare } from '../compare/view.js';
 import { buyList } from './buy-list.js';
+import { ownKey } from './jobs.js';
+import { initJobs, showJobs } from './jobs-view.js';
 import { MORE, SEEN } from './prices.js';
 import { Store } from '../../../base/store/index.js';
 
 const pend = {};
+let built = ''; // выбор работ, по которому собраны строки
 export const price = x => (x.id in pend ? pend[x.id] || 0 : Store.num('price-' + x.id, x.from ? x.from.p : 0));
-const mon = v => Math.round(v).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' грн';
+export const mon = v => Math.round(v).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' грн';
 
 const num = v => String(v).replace('.', ',');
 const shop = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
-const source = f =>
-  f
-    ? `. ${shop(f.url, 'Kronas')}: ${num(f.p)} грн, ${esc(f.as)}${f.also ? `. В поиске есть и ${esc(f.also)}` : ''}`
-    : '';
+export const source = f =>
+  f?.file
+    ? `. ${num(f.p)} грн ${esc(f.as)}`
+    : f
+      ? `. ${shop(f.url, 'Kronas')}: ${num(f.p)} грн, ${esc(f.as)}${f.also ? `. В поиске есть и ${esc(f.also)}` : ''}`
+      : '';
 
 /* Прайс для справки под сметой */
 function more() {
@@ -30,7 +36,8 @@ function more() {
 
 export function buy() {
   let g = '';
-  state.BUY = buyList();
+  built = ownKey();
+  state.BUY = buyList(state.T, state.HARD);
   $('blist').innerHTML = state.BUY.map(
     x =>
       `${x.g !== g ? `<h3>${(g = x.g)}</h3>` : ''}<div class="by" data-id="${x.id}">${/^job/.test(x.id) ? '<span></span>' : `<button class="ck" data-b="${x.id}" aria-label="${esc(x.n)}: куплено"></button>`}<div class="bn"><span>${esc(x.n)}</span><small>${esc(x.w)}${source(x.from)}</small></div><b class="bq">${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : x.q + ' ' + x.u}</b><label>Цена за ${{ шт: 'штуку', компл: 'комплект', упак: 'упаковку', туб: 'тубу', м: 'метр', отв: 'отверстие', лист: 'лист' }[x.u.replace('.', '')]}<input data-pr="${x.id}" inputmode="decimal" autocomplete="off" placeholder="0"></label><span class="bs"></span></div>`,
@@ -39,6 +46,7 @@ export function buy() {
 }
 
 export function money(all) {
+  if (built !== ownKey()) return buy();
   let sum = 0,
     no = 0,
     got = 0;
@@ -59,11 +67,14 @@ export function money(all) {
     if (c) c.setAttribute('aria-pressed', on);
     r.classList.toggle('got', on);
   }
+  const own = showJobs(price, mon);
   $('bnums').innerHTML =
     `<div><b>${mon(sum)}</b>${no ? `пока без ${pl(no, 'позиции', 'позиций', 'позиций')}` : 'всего'}</div><div><b>${got}</b>из ${state.BUY.filter(x => !/^job/.test(x.id)).length} куплено</div>` +
     Object.keys(G)
       .map(g => `<div><b>${mon(G[g])}</b>${g.split(',')[0].toLowerCase()}</div>`)
-      .join('');
+      .join('') +
+    (own ? `<div><b>${mon(own)}</b>снято: делаю сам</div>` : '');
+  compare();
 }
 
 let prT = {};
@@ -74,6 +85,7 @@ const say2 = t => {
 
 export function initBuy() {
   more();
+  initJobs();
   $('blist').addEventListener('input', e => {
     const id = e.target.dataset.pr;
     if (!id) return;

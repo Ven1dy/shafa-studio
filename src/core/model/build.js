@@ -27,19 +27,19 @@ export function build(p) {
     off = (W - Wb) / 2;
   const PUR = 'P2,P2,P2,P2';
 
-  addFronts({ W, add, mir, pass, dw, fh, PUR });
+  addFronts({ p, W, add, mir, pass, dw, fh, PUR });
 
   addFrontFrame(W, H, add, fh);
 
   addSideModules({ p, extra, add, mir, PUR });
 
-  addBackModule(W, Wb, add, off);
+  addBackModule(p, add, off);
 
   const LP = addWallPanel(P, extra, add);
 
   addNightstand(add);
 
-  addExtras({ W, Wb, extra, dw, off });
+  addExtras({ p, extra, dw, off });
 
   const rows = listRows(parts);
   return { p, parts, extra, rows, LP };
