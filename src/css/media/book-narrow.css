@@ -1,29 +1,42 @@
-/* Книга и панели на экранах от 761 и до 960 пикселей */
+/* Скрытая боковая панель на экранах от 761 пикселя, книга на экранах до 960 пикселей */
 @media (min-width: 761px) {
   .app.wide {
     grid-template-columns: minmax(0, 1fr);
   }
   .app.wide > .side {
-    display: none;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 372px;
+    visibility: hidden;
   }
-  .app.wide > .fold,
-  .app:not(.wide) > .ribn {
-    display: none;
+  .app.wide > .fold {
+    right: 0;
+    translate: 0 -50%;
+    width: 36px;
+    height: auto;
+    padding: 14px 0;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+  }
+  .app.wide > .fold::before {
+    right: 0;
+  }
+  .app.wide > .fold svg {
+    rotate: 180deg;
+  }
+  .app.wide > .fold span {
+    display: block;
   }
   .app.wide .pad {
-    padding-right: 74px;
+    padding-right: 64px;
   }
   .app.wide #tools {
-    right: 60px;
+    right: 50px;
   }
 }
 @media (max-width: 960px) {
   .fold {
     right: 320px;
-  }
-  .acc,
-  .acc .side {
-    width: 320px;
   }
   #aDock {
     flex-wrap: wrap;

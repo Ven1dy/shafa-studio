@@ -25,10 +25,10 @@
 | [base/tables.css](../../src/css/base/tables.css) | 133 | Таблицы, числа, материалы, параметры |
 | [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы |
 | [film/film.css](../../src/css/film/film.css) | 103 | Анимация и фильм |
-| [main.css](../../src/css/main.css) | 49 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
-| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 35 | Книга и панели на экранах от 761 и до 960 пикселей |
+| [main.css](../../src/css/main.css) | 48 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
+| [media/book-narrow.css](../../src/css/media/book-narrow.css) | 48 | Скрытая боковая панель на экранах от 761 пикселя, книга на экранах до 960 пикселей |
 | [media/book-phone-dock.css](../../src/css/media/book-phone-dock.css) | 86 | Телефон: панель альбома и содержание |
-| [media/book-phone.css](../../src/css/media/book-phone.css) | 62 | Телефон: книга и инструменты |
+| [media/book-phone.css](../../src/css/media/book-phone.css) | 60 | Телефон: книга и инструменты |
 | [media/book-print.css](../../src/css/media/book-print.css) | 10 | Печать книги |
 | [media/narrow-header.css](../../src/css/media/narrow-header.css) | 37 | Экраны до 1180 и 960 пикселей: шапка и колонки |
 | [media/phone-dialogs.css](../../src/css/media/phone-dialogs.css) | 102 | Телефон: карточка детали, режим цеха, поиск |
@@ -51,5 +51,4 @@
 | [shop/find.css](../../src/css/shop/find.css) | 77 | Поиск и ссылка |
 | [shop/shop-info.css](../../src/css/shop/shop-info.css) | 88 | Режим цеха: деталь, размеры, кнопки |
 | [shop/shop.css](../../src/css/shop/shop.css) | 70 | Режим цеха |
-| [side-strips.css](../../src/css/side-strips.css) | 39 | Полосы складываемой панели |
-| [side.css](../../src/css/side.css) | 118 | Боковая панель складывается в ленту |
+| [side.css](../../src/css/side.css) | 53 | Кнопка на краю боковой панели |

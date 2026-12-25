@@ -1,8 +1,6 @@
 /* Телефон: книга и инструменты */
 @media (max-width: 760px) {
-  .fold,
-  .ribn,
-  .acc {
+  .fold {
     display: none !important;
   }
   #aTools {
