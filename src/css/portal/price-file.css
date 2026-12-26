@@ -1,24 +1,27 @@
-/* Загрузка прайса файлом: выбор колонок, таблица сравнения цен */
+/* Загрузка прайса файлом: выбор колонок, таблица сравнения цен. #bPrice - цены из файла в закупке */
+#ctgFile,
 #bPrice {
   margin: 18px 0 26px;
   padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-#bPrice.drag {
+#ctgFile.drag {
   outline: 2px dashed var(--on);
   background: var(--soft);
 }
+#ctgFile h3,
 #bPrice h3 {
   margin: 0 0 8px;
 }
 #pfMsg {
   margin: 10px 0 0;
 }
-#pfMsg:empty {
+#pfMsg:empty,
+#bPrice:empty {
   display: none;
 }
-#bPrice summary {
+#ctgFile summary {
   min-height: 44px;
   padding-top: 10px;
   font-weight: 600;
@@ -43,8 +46,11 @@
 .pf-cols select {
   display: block;
   width: 100%;
-  min-height: 44px;
   padding: 0 8px;
+}
+.pf-cols select,
+.pf-s input {
+  min-height: 44px;
   border: 1px solid var(--mut);
   border-radius: 8px;
   background: var(--bg);
@@ -95,12 +101,7 @@
 }
 .pf-s input {
   width: 100%;
-  min-height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--mut);
-  border-radius: 8px;
-  background: var(--bg);
-  font-size: 16px;
 }
 .pf-s > div {
   max-height: 320px;
@@ -122,6 +123,7 @@
   background: var(--bg);
 }
 @media (max-width: 760px) {
+  #ctgFile,
   #bPrice {
     padding: 14px;
   }

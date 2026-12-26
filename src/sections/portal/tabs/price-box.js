@@ -1,51 +1,43 @@
-/* Раздел "Закупка": блок "Цены из файла" - разметка, выбор и перетаскивание файла, строка состояния */
+/* Раздел "Закупка": цены из файла, загруженного в проект до появления каталога, и их удаление */
 import { $ } from '../../../base/lib/dom.js';
 import { esc, pl } from '../../../base/lib/format.js';
-import { loaded } from './price-file.js';
+import { Store } from '../../../base/store/index.js';
+import { current } from '../projects/list.js';
+import { state } from '../state.js';
+import { buy } from './buy.js';
+import { dropPrices, loaded, stamp } from './price-file.js';
 
-const HTML = `<h3>Цены из файла</h3><p class="mut" id="pfNow"></p>
-<div class="row"><button id="pfPick"></button><button id="pfDrop">Убрать цены из файла</button><input type="file" id="pfFile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt" hidden><span class="mut small pf-hint">или перетащите файл сюда</span></div>
-<p id="pfMsg" role="status"></p>
-<div id="pfWork" hidden><div id="pfCols"></div><div id="pfList"></div><div class="row" id="pfBar"><button id="pfGo" class="go"></button><button id="pfNo">Не переносить</button></div></div>`;
+let shown = '', // проект, его состояние и записи, по которым построен блок
+  seen = ''; // записи, по которым построена смета
 
-/* busy - файл открыт, цены еще не перенесены */
-export function drawHead(busy) {
-  const now = loaded();
-  $('pfNow').innerHTML = now
-    ? `В смете ${pl(now.count, 'цена', 'цены', 'цен')} из файла: ${now.files.map(f => `<b>${esc(f[0])}</b>, загружен ${esc(f[1])}`).join('; ')}.`
-    : 'Скачайте прайс поставщика и загрузите его сюда: XLSX, XLS или CSV. Цены попадут в смету после вашей проверки. Файл не отправляется в интернет.';
-  $('pfPick').textContent = now || busy ? 'Загрузить другой файл' : 'Выбрать файл';
-  $('pfPick').classList.toggle('go', !now && !busy);
-  $('pfDrop').hidden = !now;
+/* Закрытый проект цен не меняет, поэтому кнопки в нем нет */
+function draw() {
+  const now = loaded(),
+    files = now?.files.map(f => `<b>${esc(f[0])}</b>, загружен ${esc(f[1])}`).join('; ');
+  $('bPrice').innerHTML = now
+    ? `<h3>Цены из файла</h3><p class="mut">В смете ${pl(now.count, 'цена', 'цены', 'цен')} из файла${files ? `: ${files}` : ''}. Они действуют вместо цен проекта. Новые прайсы загружаются в <a href="#prices">каталог цен</a>.</p>${current().closed ? '' : '<div class="row"><button id="pfDrop">Убрать цены из файла</button></div>'}`
+    : '';
 }
 
-/* Файл принимается на всей странице раздела: иначе браузер откроет его вместо сайта */
-function initDrag(box, page, open) {
-  const files = e => [...(e.dataTransfer?.types || [])].includes('Files');
-  page.addEventListener('dragover', e => {
-    if (!files(e)) return;
-    e.preventDefault();
-    box.classList.add('drag');
-  });
-  page.addEventListener('dragleave', e => {
-    if (!page.contains(e.relatedTarget)) box.classList.remove('drag');
-  });
-  page.addEventListener('drop', e => {
-    if (!files(e)) return;
-    e.preventDefault();
-    box.classList.remove('drag');
-    open(e.dataTransfer.files[0]);
-  });
+/* Блок и смета обновляются, если цены файла изменились здесь, на другом устройстве или открыт другой проект */
+export function syncPrice() {
+  const file = stamp(),
+    now = [Store.project, current().closed, file].join();
+  if (seen !== file) {
+    seen = file;
+    buy();
+  }
+  if (shown === now) return;
+  shown = now;
+  draw();
 }
 
-export function initBox(open) {
-  const box = $('bPrice');
-  box.innerHTML = HTML;
-  $('pfPick').onclick = () => $('pfFile').click();
-  $('pfFile').onchange = e => {
-    open(e.target.files[0]);
-    e.target.value = ''; // тот же файл можно выбрать повторно
-  };
-  initDrag(box, $('p-buy'), open);
-  return box;
+export function initPriceBox() {
+  $('bPrice').addEventListener('click', e => {
+    if (e.target.id !== 'pfDrop') return;
+    dropPrices(state.BUY);
+    $('msg2').textContent = 'Цены из файла удалены, действуют ваши цены и цены проекта.';
+  });
+  Store.on(syncPrice);
+  draw();
 }

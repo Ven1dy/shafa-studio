@@ -1,0 +1,129 @@
+/* Страница "Каталог цен": поиск, строки товаров, поле цены */
+.ct-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+#ctMsg:empty,
+#ctgFile:empty {
+  display: none;
+}
+#ctMsg {
+  color: var(--red);
+}
+#ctNums {
+  grid-template-columns: repeat(3, minmax(0, 200px));
+}
+#ctNums b {
+  font-size: 28px;
+}
+.ct-bar {
+  display: flex;
+  gap: 8px;
+  max-width: 620px;
+  margin: 18px 0 0;
+}
+.ct-bar input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 16px;
+}
+#ctEmpty {
+  margin-top: 24px;
+}
+#ctList h3 {
+  margin: 30px 0 6px;
+}
+.ct-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px 240px 200px;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 8px 0 8px 12px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+}
+.ct-row.none {
+  border-left-color: var(--red);
+}
+.ct-row small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+}
+.ct-row a {
+  color: inherit;
+}
+.ct-n span {
+  overflow-wrap: anywhere;
+}
+.ct-p {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--mut);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ct-p input {
+  width: 116px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ct-p input:disabled {
+  background: var(--soft);
+  color: var(--mut);
+}
+.ct-p input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.ct-s {
+  font-size: 15px;
+}
+.ct-s b {
+  font-weight: 500;
+  color: var(--red);
+}
+.ct-s span {
+  overflow-wrap: anywhere;
+}
+.ct-row button {
+  padding: 0 10px;
+  font-size: 14px;
+}
+.ct-row .ct-e {
+  grid-column: 2 / -1;
+  color: var(--red);
+}
+.ct-e:empty {
+  display: none;
+}
+@media (max-width: 980px) {
+  .ct-row {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 4px 14px;
+  }
+  .ct-p input {
+    flex: 1;
+  }
+  .ct-n,
+  .ct-row .ct-e {
+    grid-column: 1 / -1;
+  }
+  .ct-row button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

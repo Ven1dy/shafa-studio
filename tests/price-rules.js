@@ -1,4 +1,4 @@
-/* Прайс из файла: числа, единицы, похожие товары, хранение цен. Строки прайса составлены для теста */
+/* Прайс из файла: числа, единицы, похожие товары, прежние записи проекта. Строки прайса составлены для теста */
 import assert from 'node:assert/strict';
 import { MADE_TRAPS, MADE_WANT } from './price-made.js';
 import { Price } from '../src/core/price/index.js';
@@ -52,94 +52,84 @@ for (const [id, name, unit, price, mark] of MADE_TRAPS) {
   assert.equal(found?.sure ?? null, mark, `${id}: ${name}, ${unit}`);
 }
 
-/* Хранение: цена пользователя заменяется только явно и возвращается после удаления файла */
+/* Записи прежнего формата: цены файла, загруженного в проект до появления каталога, читаются и удаляются */
 globalThis.window = {};
 const { Store } = await import('../src/base/store/index.js');
-const { dropPrices, filePrice, fileSource, loaded, savePrices } =
-  await import('../src/sections/portal/tabs/price-file.js');
-const pick = (id, name, p) => ({ id, name, p, text: name });
-assert.equal(filePrice('137867'), null);
-Store.set('price-mat-F', 2000);
-Store.set('price-mat-B', 2100);
-savePrices('a.csv', [pick('mat-F', 'Плита F', 1500), pick('hw-1', 'Петля', 150)], { 137867: 1500, 5: 10 });
-savePrices('b.csv', [pick('mat-F', 'Плита F', 1600)], { 137867: 1600 });
-assert.deepEqual([filePrice('137867'), filePrice(137867), filePrice('0005'), filePrice('1')], [1600, 1600, 10, null]);
-assert.deepEqual(
-  [fileSource('Плита F').p, fileSource('Плита F').file, fileSource('Петля').file],
-  [1600, 'b.csv', 'a.csv'],
-);
-assert.equal(fileSource('Другая позиция'), null);
-assert.deepEqual([loaded().count, loaded().files.length], [2, 2]);
-assert.deepEqual([Store.num('price-mat-F', null), Store.num('price-mat-B', null)], [null, 2100]);
-dropPrices([{ id: 'mat-F', n: 'Плита F' }]);
-assert.deepEqual([Store.num('price-mat-F', null), filePrice('137867'), loaded()], [2000, null, null]);
-Store.set('pfile', '{"files":');
-assert.equal(fileSource('Плита F'), null, 'поврежденная запись');
-
-/* Запись из копии данных с другими типами значений не дает исключения */
-for (const bad of ['{"files":5}', '{"files":[5,null],"lines":{"Петля":null,"Плита F":{"p":10,"f":1}}}', '5', '[]']) {
-  Store.set('pfile', bad);
-  Store.set('pfile-arts', bad);
-  assert.doesNotThrow(() => [loaded(), fileSource('Плита F'), fileSource('Петля'), filePrice('5')], bad);
-  assert.doesNotThrow(() => savePrices('c.csv', [pick('hw-1', 'Петля', 1)], { 5: 10 }), bad);
-  assert.deepEqual([fileSource('Петля').p, fileSource('Петля').file, filePrice('5')], [1, 'c.csv', 10], bad);
-  dropPrices([]);
-}
-assert.equal(loaded(), null);
-
-/* Цена пользователя возвращается и для позиции, которой нет в текущей смете */
+const { dropPrices, filePrice, fileSource, loaded } = await import('../src/sections/portal/tabs/price-file.js');
 const prices = (...ids) => ids.map(id => Store.num('price-' + id, null));
 const clear = (...ids) => ids.forEach(id => Store.set('price-' + id, null));
-Store.set('price-mat-F-k003', 1500);
-Store.set('price-hw-hinge', 90);
-savePrices('d.csv', [pick('mat-F-k003', 'Плита K003', 1700), pick('hw-hinge', 'Петля', 80)], {});
+const keep = (data, arts) => {
+  Store.set('pfile', JSON.stringify(data));
+  if (arts) Store.set('pfile-arts', JSON.stringify(arts));
+};
+const FILES = [
+  ['a.csv', '25.12.2026'],
+  ['b.csv', '26.12.2026'],
+];
+assert.deepEqual([filePrice('137867'), loaded()], [null, null]);
+keep(
+  {
+    files: FILES,
+    lines: { 'Плита F': { p: 1600, f: 1, t: 'Плита F' }, Петля: { p: 150, f: 0, t: 'Петля Blum' } },
+    own: { 'mat-F': 2000 },
+  },
+  { 137867: 1600, 5: 10 },
+);
+Store.set('price-mat-B', 2100);
+assert.deepEqual([filePrice('137867'), filePrice(137867), filePrice('0005'), filePrice('1')], [1600, 1600, 10, null]);
+assert.deepEqual(fileSource('Плита F'), { p: 1600, file: 'b.csv', as: 'из файла b.csv, 26.12.2026: Плита F' });
+assert.equal(fileSource('Петля').file, 'a.csv');
+assert.equal(fileSource('Другая позиция'), null);
+assert.deepEqual(loaded(), { files: FILES, count: 2 });
+
+/* Цены файла относятся только к своему проекту */
+Store.open('p1');
+assert.deepEqual([loaded(), fileSource('Плита F'), filePrice('137867')], [null, null, null], 'другой проект');
+Store.open(Store.first);
+dropPrices([{ id: 'mat-F', n: 'Плита F' }]);
+assert.deepEqual([...prices('mat-F', 'mat-B'), filePrice('137867'), loaded()], [2000, 2100, null, null]);
+clear('mat-F', 'mat-B');
+
+/* Поврежденная запись и другие типы значений из копии данных не дают исключения */
+for (const bad of [
+  '{"files":',
+  '{"files":5}',
+  '{"files":[5,null],"lines":{"Петля":null,"Плита F":{"p":-1,"f":1}},"own":{"hw-1":"5"}}',
+  '5',
+  '[]',
+]) {
+  Store.set('pfile', bad);
+  Store.set('pfile-arts', bad);
+  assert.doesNotThrow(() => loaded(), bad);
+  assert.deepEqual([fileSource('Плита F'), fileSource('Петля'), filePrice('5')], [null, null, null], bad);
+  assert.doesNotThrow(() => dropPrices([{ id: 'hw-1', n: 'Петля' }]), bad);
+  assert.deepEqual([...prices('hw-1'), loaded()], [null, null], bad);
+}
+
+/* Возвращается цена и той позиции, которой нет в смете, в том числе 0 (очищенное поле). Вписанная позже не меняется */
+keep({
+  files: FILES,
+  lines: { 'Плита K003': { p: 1700, f: 0, t: '' }, Петля: { p: 80, f: 0, t: '' }, Конфирмат: { p: 0.9, f: 0, t: '' } },
+  own: { 'mat-F-k003': 1500, 'hw-hinge': 90, 'hw-conf': 0 },
+});
 Store.set('price-hw-hinge', 95);
 dropPrices([{ id: 'hw-hinge', n: 'Петля' }]);
-assert.deepEqual(prices('mat-F-k003', 'hw-hinge'), [1500, 95]);
-clear('mat-F-k003', 'hw-hinge');
-
-/* Цена 0 (очищенное поле) возвращается как 0 */
-Store.set('price-hw-conf', 0);
-savePrices('e.csv', [pick('hw-conf', 'Конфирмат', 0.9)], {});
-assert.equal(Store.num('price-hw-conf', null), null);
-dropPrices([{ id: 'hw-conf', n: 'Конфирмат' }]);
-assert.equal(Store.num('price-hw-conf', null), 0);
-clear('hw-conf');
-
-/* Одна строка сметы под двумя названиями: возвращается цена, вписанная последней */
-Store.set('price-mat-H', 1000);
-savePrices('f.csv', [pick('mat-H', 'ХДФ в тон антрацита', 900)], {});
-Store.set('price-mat-H', 1200);
-savePrices('g.csv', [pick('mat-H', 'ХДФ, антрацит', 950)], {});
-savePrices('h.csv', [pick('mat-H', 'ХДФ, антрацит', 960)], {});
-dropPrices([{ id: 'mat-H', n: 'ХДФ, антрацит' }]);
-assert.deepEqual(prices('mat-H'), [1200]);
-clear('mat-H');
+assert.deepEqual(prices('mat-F-k003', 'hw-hinge', 'hw-conf'), [1500, 95, 0]);
+clear('mat-F-k003', 'hw-hinge', 'hw-conf');
 
 /* Две строки сметы с одним названием: цена возвращается только той, у которой была */
-Store.set('price-mat-F-w908', 2500);
-savePrices('i.csv', [pick('mat-F-w908', 'Плита W908', 2000), pick('mat-B-w908', 'Плита W908', 2000)], {});
-dropPrices([]);
+keep({ files: FILES, lines: { 'Плита W908': { p: 2000, f: 0, t: '' } }, own: { 'mat-F-w908': 2500 } });
+dropPrices([
+  { id: 'mat-F-w908', n: 'Плита W908' },
+  { id: 'mat-B-w908', n: 'Плита W908' },
+]);
 assert.deepEqual(prices('mat-F-w908', 'mat-B-w908'), [2500, null]);
 clear('mat-F-w908');
 
 /* Запись первой версии: цена пользователя лежит числом в строке и возвращается по названию */
-const first = { files: [['a.csv', '25.12.2026']], lines: { Петля: { p: 80, f: 0, t: 'Петля', own: 90 } } };
-Store.set('pfile', JSON.stringify(first));
+keep({ files: [FILES[0]], lines: { Петля: { p: 80, f: 0, t: 'Петля', own: 90 } } });
+assert.equal(fileSource('Петля').p, 80);
 dropPrices([{ id: 'hw-hinge', n: 'Петля' }]);
 assert.deepEqual(prices('hw-hinge'), [90]);
-Store.set('pfile', JSON.stringify(first));
-savePrices('j.csv', [pick('hw-hinge', 'Петля', 85)], {});
-dropPrices([]);
-assert.deepEqual(prices('hw-hinge'), [90], 'число из первой версии переносится при новой загрузке');
 clear('hw-hinge');
-
-/* Предел числа артикулов: остаются артикулы нового файла, в том числе с большими номерами */
-const many = (from, n, p) => Object.fromEntries(Array.from({ length: n }, (_, i) => [from + i, p]));
-savePrices('old.csv', [], many(100000, 500, 1));
-savePrices('new.csv', [], many(200000, 4000, 2));
-assert.deepEqual([filePrice(203999), filePrice(200000), filePrice(100000)], [2, 2, null], 'предел артикулов');
-savePrices('next.csv', [], many(100000, 10, 3));
-assert.deepEqual([filePrice(100009), filePrice(200000), filePrice(203999)], [3, 2, null], 'новый файл поверх прежних');
-dropPrices([]);
-console.log('верно  прайс из файла: числа, похожие товары, хранение');
+console.log('верно  прайс из файла: числа, похожие товары, чтение прежних записей');

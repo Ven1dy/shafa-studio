@@ -1,0 +1,111 @@
+/* Страница "Проекты" и название проекта в шапке */
+.prj {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 200px;
+}
+.prj > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header #prjN {
+  flex: 0 1 auto;
+  width: auto;
+  padding: 14px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#prjA {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 14px 0 8px;
+  border: 1px solid var(--white-25);
+  border-radius: 8px;
+  color: var(--bar-ink);
+  text-decoration: none;
+}
+#prjA:hover {
+  border-color: var(--bar-mut);
+}
+#prjA svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#prjS {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--white-17);
+  font-size: 14px;
+}
+.lobby :is(#nav, #bLink, #bFind, #guest) {
+  display: none;
+}
+#pjM:empty {
+  display: none;
+}
+#pjL > h3 {
+  margin-top: 22px;
+}
+#pjA:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* Место для названия проекта: у кнопок шапки остаются значки, подпись - во всплывающей подсказке */
+@media (min-width: 1181px) and (max-width: 1500px) {
+  :is(#bLink, #bFind) span {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  /* вкладки прокручиваются, название остается читаемым */
+  .prj {
+    flex: 1 0 240px;
+  }
+}
+@media (max-width: 760px) {
+  .prj {
+    flex: 1 1 100%;
+    gap: 10px;
+    min-height: 52px;
+    /* место для кнопок "Поиск" и "На телефон" */
+    padding-right: 92px;
+  }
+  .lobby .prj {
+    padding-right: 0;
+  }
+  .prj > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  header #prjN {
+    max-width: 100%;
+    padding: 0;
+  }
+  #prjA {
+    gap: 2px;
+    padding: 0 10px 0 4px;
+  }
+  #prjS {
+    padding: 0;
+    background: none;
+    color: var(--bar-mut);
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+#prj {
+  padding-bottom: 0;
+}

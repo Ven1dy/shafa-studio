@@ -81,6 +81,15 @@ function sync() {
   show();
 }
 
+/* Открыт другой проект: у его шагов такие же отметки, взятые детали прежнего проекта к ним не относятся */
+function forget() {
+  if (D().open) D().close();
+  list = [];
+  past = [];
+  taken.clear();
+  clearShots();
+}
+
 export function initBuild() {
   $('bsNext').onclick = () => step(1);
   $('bsBack').onclick = () => step(-1);
@@ -122,5 +131,8 @@ export function initBuild() {
     if (!document.hidden && D().open) awake(true);
   });
   // portal пересчитывает проект в своем обработчике, список читается после него
-  Store.on(why => why === 'remote' && Promise.resolve().then(sync));
+  Store.on(why => {
+    if (why === 'remote') Promise.resolve().then(sync);
+    if (why === 'open') forget();
+  });
 }

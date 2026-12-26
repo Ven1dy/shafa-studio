@@ -1,8 +1,7 @@
 /* Загрузка прайса: разметка выбора колонок и таблицы сравнения цен */
 import { esc, pl } from '../../../base/lib/format.js';
 import { Price } from '../../../core/price/index.js';
-import { price } from './buy.js';
-import { ownPrice } from './price-work.js';
+import { catalogPrice } from './rates.js';
 
 const num = v => v.toLocaleString('ru-RU', { maximumFractionDigits: 4 }).replace(/\s/g, ' ');
 const FIELDS = [
@@ -44,11 +43,11 @@ ${work.tabs
 ${noUnit ? `<label class="pf-board">Цена плит без единицы указана за<select id="pfBoard">${['', 'лист', 'м2'].map(v => `<option value="${v}"${v === work.board ? ' selected' : ''}>${v || 'не знаю'}</option>`).join('')}</select></label>` : ''}</details>`;
 }
 
-const notes = ({ x, r }) => {
-  const own = ownPrice(x),
-    vague = r && !r.sure && r.by !== 'выбор' && !r.no.length && !r.ask.length;
+const notes = ({ x, r, own }) => {
+  const vague = r && !r.sure && r.by !== 'выбор' && !r.no.length && !r.ask.length;
   return [
-    ...(own === null ? [] : [`сейчас ваша цена ${num(own)}: отметьте, чтобы заменить ее`]),
+    ...(own === null ? [] : [`цена ${num(own)} вписана вручную: отметьте, чтобы заменить ее`]),
+    ...(r && x.art && r.by === 'название' ? [`артикул другой, у товара каталога ${x.art}`] : []),
     ...(r ? [...r.no, ...r.ask] : []),
     ...(vague ? ['сверьте название: совпадение неполное'] : []),
   ];
@@ -66,13 +65,13 @@ function search(pair, list) {
 
 function pairRow(pair, i, list) {
   const { x, r, on } = pair,
-    old = price(x),
-    warn = notes(pair),
+    old = catalogPrice(x.key),
+    warn = r || pair.own !== null ? notes(pair) : [],
     ready = r && r.p > 0;
-  return `<div class="pf-row" data-i="${i}">${ready ? `<input type="checkbox" data-on aria-label="${esc(x.n)}: взять цену из файла"${on ? ' checked' : ''}>` : '<span></span>'}
-<div><span>${esc(x.n)}</span><small>${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : esc(`${x.q} ${x.u}`)}</small></div>
+  return `<div class="pf-row" data-i="${i}">${ready ? `<input type="checkbox" data-on aria-label="${esc(x.name)}: взять цену из файла"${on ? ' checked' : ''}>` : '<span></span>'}
+<div><span>${esc(x.name)}</span><small>${esc(x.group)}</small></div>
 <div>${r ? `<span>${esc(r.item.name)}</span><small>${esc([r.item.art && 'арт. ' + r.item.art, r.item.where, r.by === 'выбор' ? '' : 'найдено по ' + (r.by === 'артикул' ? 'артикулу' : 'названию')].filter(Boolean).join(', '))}</small>` : '<span class="mut">Подходящей строки нет</span>'}${warn.length ? `<small class="pf-w">${esc(warn.join('; '))}</small>` : ''}<button data-find aria-expanded="${pair.search !== null}">${r ? 'Другая строка' : 'Найти в прайсе'}</button></div>
-<div class="pf-p">${old ? `<small>было ${num(old)}</small>` : '<small>цены не было</small>'}${ready ? `<b>${num(r.p)} грн</b><small>за ${esc(x.u)}</small>` : ''}</div>
+<div class="pf-p"><small>${old ? `в каталоге ${num(old)}` : 'в каталоге цены нет'}</small>${ready ? `<b>${num(r.p)} грн</b><small>за ${esc(x.unit)}</small>` : ''}</div>
 ${pair.search === null ? '' : search(pair, list)}</div>`;
 }
 

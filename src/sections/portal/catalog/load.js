@@ -1,18 +1,13 @@
-/* Раздел "Закупка": загрузка прайса файлом, проверка совпадений, перенос цен в смету */
+/* Каталог цен: загрузка прайса файлом, проверка совпадений, перенос цен в каталог */
 import { $ } from '../../../base/lib/dom.js';
 import { pl } from '../../../base/lib/format.js';
-import { Price } from '../../../core/price/index.js';
 import { Store } from '../../../base/store/index.js';
-import { state } from '../state.js';
-import { buy } from './buy.js';
-import { drawHead, initBox } from './price-box.js';
-import { dropPrices, savePrices, stamp } from './price-file.js';
-import { columns, pairs } from './price-view.js';
-import { choose, match, picks, readFile } from './price-work.js';
+import { drawHead, initBox } from './load-box.js';
+import { columns, pairs } from './load-view.js';
+import { choose, match, readFile, recheck, transfer } from './load-work.js';
 
 let work = null, // открытый файл до переноса цен
-  turn = 0, // номер последней загрузки: ответ более ранней не используется
-  seen = '';
+  turn = 0; // номер последней загрузки: ответ более ранней не используется
 
 const say = t => {
   $('pfMsg').textContent = t;
@@ -20,7 +15,7 @@ const say = t => {
 
 function count() {
   const n = work.pairs.filter(p => p.on).length;
-  $('pfGo').textContent = n ? `Перенести в смету: ${n}` : 'Ничего не отмечено';
+  $('pfGo').textContent = n ? `Перенести в каталог: ${n}` : 'Ничего не отмечено';
   $('pfGo').disabled = !n;
 }
 
@@ -40,7 +35,7 @@ function run() {
   draw();
   say(
     work.list.length
-      ? `${work.name}: ${pl(work.list.length, 'строка', 'строки', 'строк')} с ценой, найдено ${found} из ${work.pairs.length} позиций сметы. Неуверенные совпадения не отмечены: проверьте их.`
+      ? `${work.name}: ${pl(work.list.length, 'строка', 'строки', 'строк')} с ценой, товаров каталога найдено: ${found} из ${work.pairs.length}. Неуверенные совпадения не отмечены: проверьте их.`
       : `${work.name}: колонки не определились. Укажите их ниже.`,
   );
 }
@@ -64,19 +59,17 @@ function close(text) {
 }
 
 function apply() {
-  const list = picks(work),
-    { name, list: rows } = work;
-  work = null;
-  savePrices(name, list, Price.byArticle(rows));
-  close(`Перенесено в смету: ${pl(list.length, 'цена', 'цены', 'цен')}.`);
+  const done = work;
+  work = null; // до записи: подписчик хранилища не должен проверять закрытый файл
+  const { count, other } = transfer(done);
+  close(
+    `Перенесено в каталог: ${pl(count, 'цена', 'цены', 'цен')}, изменились: ${other}. ${other ? 'Чтобы взять новые цены в проект, обновите цены в этом проекте.' : ''}`,
+  );
 }
 
-/* Перерисовка сметы, если цены файла изменились здесь или на другом устройстве */
-export function syncPrice() {
-  if (seen === stamp()) return;
-  seen = stamp();
-  buy();
-  if (!work) draw();
+/* Каталог изменился, пока файл открыт: таблица сравнения показывает новые цены, фокус остается в той же строке */
+function sync() {
+  if (work && recheck(work)) drawPairs(document.activeElement?.closest('#pfList [data-i]')?.dataset.i);
 }
 
 const pairAt = t => {
@@ -136,15 +129,11 @@ function onClick(e) {
 
 export function initPriceLoad() {
   const box = initBox(open);
-  $('pfDrop').onclick = () => {
-    dropPrices(state.BUY);
-    close('Цены из файла удалены, в смете прежние цены.');
-  };
   $('pfGo').onclick = apply;
-  $('pfNo').onclick = () => close('Смета не изменена.');
+  $('pfNo').onclick = () => close('Каталог не изменен.');
   box.addEventListener('input', onInput);
   box.addEventListener('change', onChange);
   box.addEventListener('click', onClick);
-  Store.on(syncPrice);
+  Store.on(sync);
   draw();
 }

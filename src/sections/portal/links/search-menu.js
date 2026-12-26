@@ -1,9 +1,11 @@
 /* Поиск: строки разделов, инструментов и файлов */
 import { $ } from '../../../base/lib/dom.js';
 import { share } from './link.js';
+import { openProject, projects } from '../projects/list.js';
 import { go, inModel } from './route.js';
 import { openSurvey } from '../survey/dialog.js';
 import { Scene } from '../../../three/scene/index.js';
+import { Store } from '../../../base/store/index.js';
 
 // инструмент 3D-модели: кнопка нажимается, только если инструмент выключен
 const toolItem = (k, t) => ({
@@ -95,6 +97,21 @@ const fileItems = () => [
     },
   },
   { g: 'Файл', t: '3D-модель и AR', d: 'USDZ для iPhone, GLB', f: () => $('ar').showModal() },
+];
+
+/* Страницы вне проекта и список проектов: доступны в любом месте */
+export const lobbyItems = () => [
+  { g: 'Раздел', t: 'Список проектов', d: 'открыть или создать проект', f: () => go('projects') },
+  { g: 'Раздел', t: 'Каталог цен', d: 'общие цены для всех проектов', f: () => go('prices') },
+  ...projects().map(p => ({
+    g: 'Проект',
+    t: p.name,
+    d: [p.id === Store.project && 'открыт сейчас', p.closed && 'закрыт', p.note].filter(Boolean).join(', '),
+    f() {
+      openProject(p.id);
+      go('model');
+    },
+  })),
 ];
 
 // строки, которые не зависят от расчета; порядок групп задает порядок в списке поиска

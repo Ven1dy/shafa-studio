@@ -1,0 +1,101 @@
+/* Блок цен проекта в разделе "Закупка" */
+#bFix {
+  margin: 18px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#bFix:has(#fxBox:empty) {
+  display: none;
+}
+#bFix h3 {
+  margin: 0 0 8px;
+}
+#bFix summary {
+  min-height: 44px;
+  padding-top: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#bFix table {
+  margin-bottom: 12px;
+}
+#bFix .r {
+  text-align: right;
+}
+#bFix td:last-child,
+#bFix th:last-child {
+  padding-right: 0;
+}
+#bFix td small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+}
+#bFix td .fx-own {
+  color: var(--ink);
+}
+#bFix input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--on);
+}
+.fx-rest {
+  margin-top: 14px;
+}
+.fx-end {
+  margin-top: 16px;
+}
+.fx-ask {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+#fxMsg {
+  margin: 12px 0 0;
+}
+#fxMsg:empty {
+  display: none;
+}
+.by input:read-only {
+  border-color: var(--line);
+  background: var(--soft);
+}
+@media (max-width: 760px) {
+  #bFix {
+    padding: 14px;
+  }
+  #bFix thead {
+    display: none;
+  }
+  #bFix tr {
+    display: grid;
+    grid-template-columns: 36px repeat(3, minmax(0, 1fr));
+    gap: 6px 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #bFix td {
+    padding: 0;
+    border: 0;
+  }
+  #bFix td:nth-child(2) {
+    grid-column: 2 / -1;
+  }
+  #bFix td:nth-child(3) {
+    grid-column: 2;
+  }
+  #bFix td.r {
+    font-size: 14px;
+    text-align: left;
+    white-space: normal;
+  }
+  #bFix td.r::before {
+    content: attr(data-t);
+    display: block;
+    color: var(--mut);
+    font-size: 13px;
+  }
+}

@@ -42,6 +42,12 @@ export function decors() {
   if (/^dv-/.test(focus)) $(focus).focus({ preventScroll: true });
 }
 
+/* Открыт другой проект: выбранные замены относились к прежнему */
+export function forgetPicks() {
+  for (const k of KEYS) pick[k] = '';
+  note = '';
+}
+
 /* Открывает сравнение из карточки примерки */
 export function openCompare(k, id) {
   pick[k] = id;
@@ -77,8 +83,10 @@ function take(o) {
 }
 
 async function tryOn() {
-  const o = {};
+  const o = {},
+    id = Store.project;
   for (const k of KEYS) if (pick[k]) o[k] = await decorTint(chosen(k) || DECORS.find(d => d.home === k));
+  if (Store.project !== id) return; // пока рисунок плиты загружался, открыт другой проект
   go('model');
   Scene.clear();
   Scene.wear(o);
@@ -108,5 +116,6 @@ export function initDecors() {
     }
   };
   new ResizeObserver(() => stale && decors()).observe($('bVar'));
-  Store.on(why => why !== 'mode' && decors());
+  // при смене проекта таблицу обновляет calc()
+  Store.on(why => ['mode', 'open'].includes(why) || decors());
 }

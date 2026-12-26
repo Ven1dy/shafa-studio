@@ -4,11 +4,13 @@ import { MK } from '../../../core/calc/constants.js';
 import { Film } from '../../../three/film/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { Link } from '../../../base/link/index.js';
-import { TABS } from '../base.js';
+import { PAGES, TABS } from '../base.js';
+import { showCatalog } from '../catalog/page.js';
 import { compare } from '../compare/view.js';
-import { banner } from './guest.js';
-import { follow } from './link.js';
+import { notice } from './guest.js';
+import { follow } from './follow.js';
 import { progress } from '../marks.js';
+import { showProjects } from '../projects/page.js';
 
 export function route() {
   const raw = location.hash.slice(1),
@@ -17,9 +19,11 @@ export function route() {
     follow(ln);
     return;
   }
-  if ($('guest').classList.contains('bad')) banner();
-  const t = raw === 'labels' ? 'album' : TABS.includes(raw) ? raw : 'model';
-  for (const x of TABS) $('p-' + x).hidden = x !== t;
+  notice(''); // сообщение о ссылке относится к прежнему месту
+  // адрес без раздела открывает список проектов
+  const t = raw === 'labels' ? 'album' : !raw ? 'projects' : [...TABS, ...PAGES].includes(raw) ? raw : 'model';
+  for (const x of [...TABS, ...PAGES]) $('p-' + x).hidden = x !== t;
+  document.body.classList.toggle('lobby', PAGES.includes(t));
   document.querySelectorAll('#nav a').forEach(a => {
     const on = a.hash === '#' + t;
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
@@ -30,6 +34,8 @@ export function route() {
   else if (t === 'album') Album.show();
   if (t === 'spec') progress();
   if (t === 'buy') compare();
+  if (t === 'projects') showProjects();
+  if (t === 'prices') showCatalog();
 }
 
 export const go = t => {

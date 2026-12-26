@@ -26,6 +26,7 @@ import { initShelvesPointer } from './shelves/pointer.js';
 import { initShelvesView } from './shelves/view.js';
 import { shot } from './render/shot-album.js';
 import { photo } from './render/shot.js';
+import { reset } from './tools/reset.js';
 import { initStage, tint, hidden, open, vis } from './render/stage.js';
 import { initStart } from './start.js';
 import { initSunBar } from './sun/bar.js';
@@ -106,6 +107,7 @@ function commands() {
       return state.acc;
     },
     rebuild,
+    reset,
     toPlace,
     mark,
     apply,

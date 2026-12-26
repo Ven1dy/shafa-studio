@@ -1,141 +1,131 @@
-/* Хранение отметок, цен и размеров: база портала на claude.ai или localStorage браузера */
+/* Хранение отметок, цен и размеров по проектам: база портала на claude.ai или localStorage браузера */
+import { apply, load, save, watch } from './local.js';
+import { forget, listen, push } from './remote.js';
+import { FIRST, isId, isKey, part, prefix, SHARED_PREFIX } from './scope.js';
 import { TEXT } from './text.js';
 
-const KEY = 'garderob-v1';
 const subs = [];
-const queue = new Map();
-const busy = new Set();
-let m = {};
-let col = null;
+let m = {}; // записи всех проектов и общие, ключи с приставками
+let project = FIRST; // открытый проект
 let mode = window.claude ? 'wait' : 'local';
+let loaded = !window.claude; // записи прочитаны полностью
 const emit = why => subs.forEach(f => f(why));
 
-const readLocal = () => {
-  try {
-    m = Object.assign(JSON.parse(localStorage.getItem(KEY)) || {}, m);
-  } catch (e) {
-    mode = 'off';
-  }
+const setMode = next => {
+  mode = next;
+  emit('mode');
 };
 
-const saveLocal = () => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(m));
-  } catch (e) {
-    mode = 'off';
-  }
+const saveLocal = change => {
+  if (!save(change)) mode = 'off';
 };
 
-// одна запись на документ за раз, последнее значение побеждает
-async function flush(k) {
-  if (!col || busy.has(k) || !queue.has(k)) return;
-  busy.add(k);
-  const v = queue.get(k);
-  let bad = false;
-  try {
-    await col.doc(k).set({ v });
-  } catch (e) {
-    bad = true;
-    if (e && e.code === 'unavailable') {
-      await new Promise(r => setTimeout(r, 800 + Math.random() * 800));
-      try {
-        await col.doc(k).set({ v });
-        bad = false;
-      } catch (x) {}
-    }
+/* Записывает несколько значений сразу, null удаляет запись. why - причина для подписчиков, pre - приставка области */
+function put(map, why, pre = prefix(project)) {
+  const change = {};
+  for (const key of Object.keys(map).filter(isKey)) {
+    const k = pre + key,
+      v = map[key] === false || map[key] === '' || map[key] === undefined ? null : map[key];
+    if ((m[k] === undefined ? null : m[k]) !== v) change[k] = v;
   }
-  busy.delete(k);
-  if (queue.get(k) === v) queue.delete(k);
-  if (bad) {
-    mode = 'fail';
-    emit('mode');
-  } else if (mode === 'fail') {
-    mode = 'db';
-    emit('mode');
-  }
-  flush(k);
-}
-
-/* Записывает несколько значений сразу, null удаляет запись. why - причина для подписчиков */
-function put(map, why) {
-  let changed = false;
-  const local = mode === 'local' || mode === 'off';
-  for (const k of Object.keys(map)) {
-    const v = map[k] === false || map[k] === '' || map[k] === undefined ? null : map[k];
-    if ((m[k] === undefined ? null : m[k]) === v) continue;
-    changed = true;
-    if (v === null) delete m[k];
-    else m[k] = v;
-    if (local) continue;
-    queue.set(k, v);
-    flush(k);
-  }
-  if (!changed) return;
-  if (local) saveLocal();
+  if (!Object.keys(change).length) return;
+  apply(m, change);
+  if (mode === 'local' || mode === 'off') saveLocal(change);
+  else for (const k of Object.keys(change)) push(k, change[k]);
   emit(why);
 }
 
-async function start() {
-  if (mode === 'local') {
-    readLocal();
-    return;
+function startLocal() {
+  const early = { ...m }; // записано до ответа базы
+  mode = 'local';
+  loaded = true;
+  try {
+    m = Object.assign(load(), early);
+  } catch (e) {
+    mode = 'off';
   }
-  const slow = setTimeout(() => {
-    if (mode === 'wait') {
-      mode = 'slow';
-      emit('mode');
+  if (Object.keys(early).length) saveLocal(early);
+  watch(() => {
+    try {
+      m = load(m);
+    } catch (e) {
+      return;
     }
-  }, 10000);
+    emit('remote');
+  });
+}
+
+async function start() {
+  if (mode === 'local') return startLocal();
+  const slow = setTimeout(() => mode === 'wait' && setMode('slow'), 10000);
   let db = null;
   try {
     db = await claude.use('db');
   } catch (e) {}
   if (!db) {
     clearTimeout(slow);
-    mode = 'local';
-    queue.clear();
-    readLocal();
-    emit('remote');
-    return;
+    forget();
+    startLocal();
+    return emit('remote');
   }
-  col = db.collection('marks');
-  col.onSnapshot(
-    s => {
-      const n = {};
-      s.docs.forEach(d => {
-        const v = (d.data() || {}).v;
-        if (['boolean', 'number', 'string'].includes(typeof v)) n[d.id] = v;
-      });
-      queue.forEach((v, k) => {
-        if (v === null) delete n[k];
-        else n[k] = v;
-      });
-      m = n;
-      if (!s.metadata.fromCache) {
+  listen(db, {
+    onData(all, cached) {
+      m = all;
+      if (!cached) {
         clearTimeout(slow);
         mode = 'db';
+        loaded = true;
       }
       emit('remote');
     },
-    () => {
+    onFail() {
       clearTimeout(slow);
-      mode = 'fail';
-      emit('mode');
+      loaded = false; // изменения больше не приходят, записи могли устареть
+      setMode('fail');
     },
-  );
-  [...queue.keys()].forEach(flush);
+    onWrite(ok) {
+      if (!ok) setMode('fail');
+      else if (mode === 'fail') setMode('db');
+    },
+  });
 }
 
-export const Store = {
-  get: k => m[k],
-  has: k => m[k] === true,
-  num: (k, d) => (typeof m[k] === 'number' && isFinite(m[k]) ? m[k] : d),
-  all: () => ({ ...m }),
-  set: (k, v) => put({ [k]: v }, 'own'),
+/* Чтение и запись одной области. pre - функция: приставка открытого проекта меняется */
+const area = pre => ({
+  get: k => m[pre() + k],
+  has: k => m[pre() + k] === true,
+  num: (k, d) => (typeof m[pre() + k] === 'number' && isFinite(m[pre() + k]) ? m[pre() + k] : d),
+  all: () => part(m, pre()),
+  set: (k, v) => put({ [k]: v }, 'own', pre()),
   // запись из файла или переноса ключей: подписчики перечитывают и размеры
-  put: map => put(map, 'remote'),
-  on: f => subs.push(f),
+  put: map => put(map, 'remote', pre()),
+});
+
+export const Store = {
+  ...area(() => prefix(project)),
+  /* Общие записи: список проектов и каталог цен */
+  shared: area(() => SHARED_PREFIX),
+  /* Записи другого проекта */
+  of: id => area(() => prefix(id)),
+  /* Открывает проект. Подписчики получают 'open' и заменяют все, что относилось к прежнему проекту */
+  open(id) {
+    if (!isId(id) || id === project) return;
+    project = id;
+    emit('open');
+  },
+  /* first - вызывать раньше остальных: при смене проекта расчет выполняется до вывода разделов */
+  on: (f, first) => (first ? subs.unshift(f) : subs.push(f)),
+  first: FIRST,
+  isId,
   start,
+  /* Данные прочитаны полностью: до этого нельзя судить, что записи нет. Режим db этого не означает:
+     он включается и после удачной записи, когда чтение не удалось */
+  get ready() {
+    return loaded;
+  },
+  get project() {
+    return project;
+  },
   get text() {
     return TEXT[mode];
   },

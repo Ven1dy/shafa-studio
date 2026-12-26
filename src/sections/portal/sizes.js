@@ -1,4 +1,4 @@
-/* Размеры ниши: поля, хранение, полки */
+/* Размеры ниши и полки: чтение из Store, записи для Store, обновление разделов после записи */
 import { WC } from '../../core/calc/index.js';
 import { $ } from '../../base/lib/dom.js';
 import { board } from './accept/board.js';
@@ -9,10 +9,11 @@ import { cons } from './tabs/cons.js';
 import { drawSheet } from './tabs/cut.js';
 import { packM, unpackM } from './tabs/decor-list.js';
 import { steps } from './tabs/film.js';
+import { initFields } from './fields.js';
 import { fittings } from './fittings/view.js';
 import { keep, banner } from './links/guest.js';
 import { drawParts } from './tabs/holes.js';
-import { mixOf, packMix, readMix, saveMix } from './mix.js';
+import { mixRecord, packMix, readMix } from './mix.js';
 import { press, kV, progress } from './marks.js';
 import { go } from './links/route.js';
 import { recut } from './keep.js';
@@ -20,11 +21,9 @@ import { state } from './state.js';
 import { showSurvey } from './survey/dialog.js';
 import { Scene } from '../../three/scene/index.js';
 import { Store } from '../../base/store/index.js';
-import { Verify } from '../../core/verify/index.js';
 
 export let DEF;
 export const PF = { pW: 'niche', pH: 'H', pP: 'P' };
-let pt = 0;
 
 // полки хранятся строкой "1228,1446|1228,1446": слева и справа
 export const packS = S => S.map(l => l.join()).join('|');
@@ -43,6 +42,16 @@ export const alike = (a, z) =>
   packS(a.S) === packS(z.S) &&
   packMix(a) === packMix(z) &&
   (a.M || '') === (z.M || '');
+
+/* Записи размеров p для Store, null - значение исходное */
+export const dimsOf = p => Object.fromEntries(Object.values(PF).map(k => ['dim-' + k, p[k] === DEF[k] ? null : p[k]]));
+export const shelvesOf = S => (packS(S) === packS(DEF.S) ? null : packS(S));
+export const recordsOf = p => ({
+  ...dimsOf(p),
+  shelves: shelvesOf(p.S),
+  decors: p.M || null,
+  mix: mixRecord(p),
+});
 
 export function own() {
   const p = {};
@@ -74,40 +83,9 @@ export const tagsIn = () => {
   }
 };
 
-// размеры из полей: вне границ или с недопустимым составом выводится причина, иначе пересчет и запись
-function applyFields() {
-  const p = {};
-  let bad = '';
-  for (const j in PF) {
-    const e = $(j),
-      v = +e.value;
-    if (!v || v < +e.min || v > +e.max)
-      bad = `${e.parentNode.firstChild.textContent.split(',')[0]}: от ${e.min} до ${e.max} мм`;
-    p[PF[j]] = v;
-  }
-  bad = bad || Verify.mixWhy(Object.assign(mixOf(state.b.p), p));
-  $('perr').textContent = bad;
-  if (!bad) {
-    keep();
-    calc(p);
-    for (const j in PF) Store.set('dim-' + PF[j], state.b.p[PF[j]] === WC.build({}).p[PF[j]] ? null : state.b.p[PF[j]]);
-    if (state.b.errs.length)
-      $('perr').textContent = 'Для этих размеров отверстия не проходят проверку: ' + state.b.errs[0];
-  }
-}
-
-function resetFields() {
-  for (const i in PF) $(i).value = DEF[PF[i]];
-  // при исходных размерах такой состав не допускается: возвращается и он
-  if (Verify.mixWhy({ ...state.b.p, niche: DEF.niche })) {
-    keep();
-    calc({ ...WC.MIX, niche: DEF.niche });
-    saveMix(state.b.p);
-  }
-  $('pW').dispatchEvent(new Event('input', { bubbles: true }));
-}
-
+/* При смене проекта разделы обновляет calc(), см. projects/switch.js */
 function storeChanged(why) {
+  if (why === 'open') return;
   if (why === 'remote') {
     fromStore();
     tagsIn();
@@ -129,21 +107,16 @@ function storeChanged(why) {
 
 export function initSizes() {
   DEF = WC.build({}).p;
-  for (const i in PF)
-    $(i).addEventListener('input', () => {
-      clearTimeout(pt);
-      pt = setTimeout(applyFields, 400);
-    });
+  initFields();
   Scene.shelves(S => {
     keep();
-    Store.set('shelves', packS(S) === packS([WC.SH0, WC.SH0]) ? null : packS(S));
+    Store.set('shelves', shelvesOf(S));
     calc(Object.assign({}, state.b.p, { S }));
   });
   $('pShelf').onclick = () => {
     go('model');
     if (!Scene.is('shelf')) $('tools').querySelector('[data-t=shelf]').click();
   };
-  $('pBack').onclick = resetFields;
   $('bTags').onchange = e => Store.set('view-tags', e.target.checked);
   Store.on(storeChanged);
 }

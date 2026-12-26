@@ -1,6 +1,7 @@
 /* Панель инструментов 3D и клавиши */
 import { $ } from '../../../base/lib/dom.js';
 import { nf } from '../../../base/lib/format.js';
+import { fileName } from '../export/file-name.js';
 import { save } from '../export/save.js';
 import { card } from './card.js';
 import { groups2 } from './groups.js';
@@ -89,7 +90,7 @@ async function toolClick(e) {
   else if (d.do === 'photo') {
     say3('Готовлю снимок...');
     const f = await Scene.photo();
-    if (f) await save('garderob-3d.png', f);
+    if (f) await save(fileName('garderob-3d.png'), f);
     say3($('msg').textContent);
   }
 }

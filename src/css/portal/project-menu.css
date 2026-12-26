@@ -1,0 +1,49 @@
+/* Меню карточки проекта */
+.pj-m {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-right: -8px;
+}
+.pj-m > button {
+  display: block;
+  width: 44px;
+  padding: 0;
+  border-color: transparent;
+}
+.pj-m > button:hover,
+.pj-m > button[aria-expanded='true'] {
+  background: var(--soft);
+}
+.pj-m svg {
+  display: block;
+  width: 24px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.pj-l {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 2;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 10px 30px var(--shade-27);
+}
+.pj-l button {
+  display: block;
+  width: 100%;
+  border: 0;
+  text-align: left;
+}
+.pj-l button:hover {
+  background: var(--soft);
+}
+.pj-l [data-act='remove'] {
+  color: var(--red);
+}

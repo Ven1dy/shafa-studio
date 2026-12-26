@@ -48,7 +48,7 @@ export function initSteps() {
   D().addEventListener('close', () => {
     awake(false);
     hush();
-    state.H.done(state.cur);
+    if (state.L.length) state.H.done(state.cur); // пусто после смены проекта
   });
   $('shV').hidden = !canSpeak();
   $('shV').onclick = e => {
@@ -63,6 +63,12 @@ export function initSteps() {
     else if (e.code === 'ArrowLeft') step(-1);
     else return;
     e.preventDefault();
+  });
+  // событие close приходит после расчета нового проекта, номер листа к нему не относится
+  Store.on(why => {
+    if (why !== 'open') return;
+    if (D().open) D().close();
+    Object.assign(state, { L: [], P: [], cur: 0, n: 0 });
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && D().open) awake(true);

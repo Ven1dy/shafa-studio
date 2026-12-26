@@ -24,7 +24,8 @@ const wake = () => {
     }, 2600);
 };
 
-export function pickDoc(d) {
+/* Открывает документ d с первой страницы, без показа */
+export function openDoc(d) {
   stop(); // автопоказ считает развороты прежнего документа
   finish();
   flat();
@@ -42,6 +43,10 @@ export function pickDoc(d) {
   state.born = false;
   wall.hidden = true;
   document.querySelectorAll('#aDoc button').forEach(q => press(q, q.dataset.d === d));
+}
+
+export function pickDoc(d) {
+  openDoc(d);
   return show();
 }
 

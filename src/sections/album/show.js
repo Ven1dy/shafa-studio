@@ -26,6 +26,7 @@ export async function show() {
     await Mats.ready();
     await new Promise(r => setTimeout(r, 30));
     if (state.dirty[my]) {
+      state.name = state.D.name(); // записи проектов прочитаны, пока загружались шрифты
       my === 'a' ? make() : labels();
       state.dirty[my] = false;
       state.reel = my === 'a' ? {} : state.reel;

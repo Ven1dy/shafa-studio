@@ -1,5 +1,6 @@
 /* Копия данных, сравнение вариантов, нагрузка на фурнитуру */
 #bkM:empty,
+#bkW:empty,
 #bkS:empty {
   display: none;
 }
@@ -49,4 +50,10 @@
 #ftT .no {
   color: var(--red);
   font-weight: 600;
+}
+#bkW {
+  color: var(--red);
+}
+#bkN {
+  margin-top: 10px;
 }

@@ -32,6 +32,16 @@ export function save() {
   Store.set(keyOf(cur), pack(all) || null);
 }
 
+/* Несохраненный текст записью { ключ: вещи }, ввод прерывается. from - записи проекта, к которому он относится */
+export function takeText(from) {
+  clearTimeout(timer);
+  if (!dirty) return {};
+  dirty = false;
+  if (!cur || state.guest || loading()) return {};
+  const key = keyOf(cur);
+  return { [key]: pack(merge(base, split($('whT').value), split(from.get(key) || ''))) || null };
+}
+
 /* Показывает вещи места id. Во время ввода текст меняется, только если запись изменена на другом устройстве */
 export function showText(rec, id) {
   const items = rec[id] || [],
