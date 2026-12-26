@@ -9,8 +9,7 @@ import { state } from '../state.js';
 import { tool } from '../tools/tools.js';
 import { walkOff } from '../tools/walk.js';
 
-let free = false; // после запоминания state.from камеру двигал пользователь: ползунок ее не ведет
-let put = null; // положение, в которое камеру поставил ползунок (после ограничений OrbitControls)
+let off = false; // после нажатия на холст или захвата ползунка во время сборки ползунок камеру не ведет
 
 const FAR = [
   [4700, 2500, 7600],
@@ -42,7 +41,7 @@ export function boomTo(v) {
     if (v) {
       state.ringT = calm.matches ? 0 : 0.01;
       state.from = state.from || [C.position.clone(), O.target.clone()];
-    }
+    } else state.from = null; // шкаф собран: ракурс для возврата больше не нужен
     apply();
   }
 }
@@ -61,19 +60,18 @@ export function burst() {
     if (state.cut) tool('cut', false);
     mark(null);
     state.onPick(null);
-    /* Ракурс для возврата после сборки остается прежним, если разборка уже идет или камеру поставил ползунок.
-       Иначе запоминается цель текущего перелета (первый показ сцены, возврат после сборки) либо текущая камера */
-    const cam = aim();
-    if (!(state.from && ((state.anim && state.anim.b) || (put && put.distanceTo(cam[0]) < 1)))) state.from = cam;
-    free = false; // дальше камеру ведет разборка: щелчок по модели до нажатия не отменяет возврат ползунком
+    /* Ракурс для возврата запоминается, если его нет (шкаф собран) или после него камеру двигал пользователь.
+       Повторное нажатие во время разборки его не меняет. Запоминается цель идущего перелета либо текущая камера */
+    if (!state.from || (state.hand && !(state.anim && state.anim.b))) state.from = aim();
+    state.hand = off = false; // дальше камеру ведет разборка
     const f = far();
     to(f[0], f[1], false, 2600);
   } else {
     state.spin = 0;
-    // без state.from (повторное нажатие во время сборки) цель возврата - цель идущего перелета либо текущая камера
+    state.hand = false; // новый ракурс для возврата задает только движение камеры после этого нажатия
+    // state.from остается до конца сборки (boomTo(0)): повторное нажатие ведет камеру в тот же ракурс
     const back = state.from || aim();
     to(back[0], back[1], false, 3000);
-    state.from = null;
   }
   if (calm.matches) {
     boomTo(b1);
@@ -84,7 +82,7 @@ export function burst() {
 
 export function initBoom() {
   O.addEventListener('start', () => {
-    free = true;
+    off = true;
     state.fly = null;
     state.spin = 0;
   });
@@ -95,6 +93,8 @@ export function initBoom() {
     if (state.load) tool('load', false);
     if (state.where) tool('where', false);
     const n = e.target.value / 100;
+    // ползунок взят во время сборки: камера продолжает возврат в state.from, ползунок ее не ведет
+    if (state.anim && !state.anim.b) off = true;
     state.anim = null;
     state.spin = 0;
     // разрез выключается до запоминания ракурса: его выключение запускает перелет к state.view
@@ -103,19 +103,18 @@ export function initBoom() {
       /* Во время перелета запоминается его цель: ползунок ведет камеру от нее, возврат на 0 приводит в нее же.
          Ракурс, запомненный кнопкой "Разобрать" до первого кадра разборки, остается: цель перелета здесь - дальняя точка */
       state.from = state.from || aim();
-      free = false;
+      state.hand = off = false;
     }
-    boomTo(n);
-    if (state.from && !free) {
+    if (state.from && !state.hand && !off) {
       // камеру ведет ползунок: идущий перелет заменил бы ее положение на следующем кадре
       state.fly = null;
       const [p, t] = slide(n);
       C.position.copy(p);
       O.target.copy(t);
       O.update();
-      put = C.position.clone();
     }
-    if (!n) state.from = null;
+    boomTo(n);
+    if (!n) state.from = null; // boomTo(0) обнуляет ракурс только при переходе от разобранного шкафа
     draw();
   };
   $('bBoom').onclick = burst;
