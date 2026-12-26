@@ -2,7 +2,7 @@
 import { Store } from '../../../base/store/index.js';
 import { price } from '../tabs/buy.js';
 import { jobSums } from '../tabs/jobs.js';
-import { MORE } from '../tabs/prices.js';
+import { MORE } from '../tabs/prices-more.js';
 import { state } from '../state.js';
 
 /* Работы, которые владелец делает сам: под итогом, в сумму не входят. at - номер первой строки листа */

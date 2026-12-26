@@ -16,7 +16,7 @@
 | [load/mode.js](../../src/three/scene/load/mode.js) | 92 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
 | [load/view.js](../../src/three/scene/load/view.js) | 118 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
 | [make.js](../../src/three/scene/make.js) | 143 | Создание сцены: порядок запуска модулей | `make` |
-| [parts/boom.js](../../src/three/scene/parts/boom.js) | 107 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
+| [parts/boom.js](../../src/three/scene/parts/boom.js) | 113 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
 | [parts/doors.js](../../src/three/scene/parts/doors.js) | 71 | Двери, ящики и кнопки показа | `doorsOpen`, `doorButtons`, `sync`, `initDoors` |
 | [parts/place.js](../../src/three/scene/parts/place.js) | 58 | Положение деталей: двери, ящики, разборка | `place`, `mats`, `wipe` |
 | [parts/rebuild.js](../../src/three/scene/parts/rebuild.js) | 133 | Сборка сцены из расчета | `rebuild`, `fill` |
@@ -38,11 +38,11 @@
 | [start.js](../../src/three/scene/start.js) | 19 | Первый запуск сцены | `initStart` |
 | [state.js](../../src/three/scene/state.js) | 50 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
 | [tools/compare.js](../../src/three/scene/tools/compare.js) | 44 | Шторка сравнения декоров | `cmpUI`, `initCompare` |
-| [tools/cut.js](../../src/three/scene/tools/cut.js) | 65 | Разрез плоскостью | `setPlane`, `setCut`, `lookCut`, `initCut` |
+| [tools/cut.js](../../src/three/scene/tools/cut.js) | 67 | Разрез плоскостью | `setPlane`, `setCut`, `lookCut`, `initCut` |
 | [tools/dims.js](../../src/three/scene/tools/dims.js) | 76 | Размерные линии | `mkDims` |
 | [tools/paint.js](../../src/three/scene/tools/paint.js) | 65 | Примерка декора: только в 3D | `look`, `base`, `paint`, `wear`, `rebase`, `initPaint` |
 | [tools/tags.js](../../src/three/scene/tools/tags.js) | 64 | Подписи групп в разобранном виде | `tags`, `initTags` |
 | [tools/tape.js](../../src/three/scene/tools/tape.js) | 130 | Рулетка: две точки с прилипанием | `TG`, `px`, `snap`, `tapeUI`, `initTape` |
-| [tools/tools.js](../../src/three/scene/tools/tools.js) | 131 | Переключение инструментов 3D | `IS`, `tool`, `initTools` |
+| [tools/tools.js](../../src/three/scene/tools/tools.js) | 133 | Переключение инструментов 3D | `IS`, `tool`, `initTools` |
 | [tools/walk-input.js](../../src/three/scene/tools/walk-input.js) | 109 | Управление прогулкой: клавиши, взгляд, джойстик | `initWalkInput` |
 | [tools/walk.js](../../src/three/scene/tools/walk.js) | 125 | Прогулка по комнате | `keys`, `WK`, `walkOn`, `walkOff`, `eyes`, `stride` |

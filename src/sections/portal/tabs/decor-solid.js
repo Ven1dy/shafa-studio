@@ -1,5 +1,5 @@
-/* Плиты на замену: однотонные декоры, цены Kronas из поиска */
-import { MORE } from './prices.js';
+/* Плиты на замену: однотонные декоры, цены Kronas из прайса, дата - SEEN в prices.js */
+import { MORE } from './prices-more.js';
 
 const K = 'https://kronas.com.ua/',
   PLATE = 'plitnye-materialy-i-uslugi-77/ldsp-78/',
@@ -10,35 +10,23 @@ const K = 'https://kronas.com.ua/',
   BIG = { L: 2800, W: 2070 },
   SMALL = { L: 2750, W: 1830 };
 
+const NO = 'нет в прайсе, цена из поиска';
 const w908 = MORE.find(x => x.name.includes('Egger W908 ST2'));
 
 /* id, название, короткое название, лист, артикул, цена за лист в грн, страница, приближенный цвет, пояснения.
-   id входит в ссылки и ключи Store: только латиница и цифры, не менять. also - другие цены той же позиции в поиске */
+   id входит в ссылки и ключи Store: только латиница и цифры, не менять. also - другие цены той же позиции.
+   NO - плиты нет в прайсе, осталась цена, найденная в поиске */
 export const SOLID = [
-  [
-    'w908',
-    'Egger W908 ST2 Белый базовый',
-    'W908 Белый',
-    BIG,
-    '01406',
-    w908.p,
-    w908.url,
-    '#f1f0ea',
-    {
-      note: 'распродажа',
-      also: '2509,54 и 3066,75',
-    },
-  ],
+  ['w908', 'Egger W908 ST2 Белый базовый', 'W908 Белый', BIG, '01406', w908.p, w908.url, '#f1f0ea'],
   [
     '0110',
     'Kronospan 0110 PE Белый',
     '0110 Белый',
     BIG,
     '137843',
-    3392,
+    3477,
     KRONO + '0110-pe-belyj-2800x2070x18',
     '#f5f6f4',
-    { also: '3345 и 3477' },
   ],
   [
     'swbel',
@@ -49,7 +37,7 @@ export const SOLID = [
     1418,
     SWISS_UA + 'odnotonnye-1290/belaya-fonovaya-100-594',
     '#f3f2ee',
-    { note: 'распродажа', also: '1880 и 2117' },
+    { note: NO, also: '1880 и 2117' },
   ],
   [
     '0112',
@@ -57,7 +45,7 @@ export const SOLID = [
     '0112 Серый',
     BIG,
     '111466',
-    3470,
+    3572,
     KRONO + '0112-pe-seryj-kamen-2800x2070x18',
     '#c9cac8',
   ],
@@ -70,7 +58,7 @@ export const SOLID = [
     2136,
     SWISS + 'odnotonnye-1290/svetlo-seraya-555',
     '#b7b9b9',
-    { also: '1938' },
+    { note: NO, also: '1938' },
   ],
   [
     '5981',
@@ -78,10 +66,9 @@ export const SOLID = [
     '5981 Кашемир',
     BIG,
     '139057',
-    3450,
+    3557,
     K + PLATE + 'kronospan/ldsp-2800x2070x18-5981-pd-kashemir-kronospan-ua3',
     '#cfc3b4',
-    { also: '3485' },
   ],
   [
     'swkash',
@@ -92,7 +79,7 @@ export const SOLID = [
     1965,
     SWISS_UA + 'odnotonnye-1290/ldsp-swisspan-kashemir-bs-2750x1830x18',
     '#d5c9b9',
-    { also: '2050' },
+    { note: NO, also: '2050' },
   ],
   [
     'u702',
@@ -100,10 +87,9 @@ export const SOLID = [
     'U702 Кашемир',
     BIG,
     '50527',
-    4220,
+    4540.8,
     EGGER + 'odnotonnye-1279/u702-st9-kashemir-seryj',
     '#c5bbae',
-    { also: 'от 3893,13 до 4540,80' },
   ],
   [
     '0164',
@@ -111,10 +97,9 @@ export const SOLID = [
     '0164 Антрацит',
     BIG,
     '73333',
-    3470,
+    3557,
     KRONO + '0164-pe-antratsit-2800x2070x18',
     '#4b4e51',
-    { also: '3557' },
   ],
   [
     '0190',

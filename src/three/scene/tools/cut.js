@@ -50,14 +50,16 @@ export const lookCut = () => {
 };
 
 export function initCut() {
+  // панель разреза скрыта, пока разрез выключен
   $('cutK').oninput = e => {
+    if (!state.cut) return;
     state.cut.k = e.target.value / 100;
     setPlane();
     draw();
   };
   $('cutbar').onclick = e => {
     const a = e.target.dataset.ax;
-    if (a) {
+    if (a && state.cut) {
       setCut(a);
       lookCut();
     }

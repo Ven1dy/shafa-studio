@@ -12,7 +12,7 @@
 | [book/drag.js](../../src/sections/album/book/drag.js) | 44 | Движение указателя над книгой: угол страницы, поворот модели | `liftCorner`, `turnModel` |
 | [book/flip.js](../../src/sections/album/book/flip.js) | 100 | Перелистывание | `begin`, `pose`, `end`, `finish` |
 | [book/fly.js](../../src/sections/album/book/fly.js) | 86 | Перелистывание: движение до конца или обратно, переход к развороту | `fly`, `go`, `to`, `turn` |
-| [book/layout.js](../../src/sections/album/book/layout.js) | 101 | Размер книги, неподвижные страницы, закладки | `layout`, `place` |
+| [book/layout.js](../../src/sections/album/book/layout.js) | 103 | Размер книги, неподвижные страницы, закладки | `layout`, `place` |
 | [book/leaf.js](../../src/sections/album/book/leaf.js) | 92 | Перелистываемый лист и его изгиб | `leaf`, `bend` |
 | [book/peek.js](../../src/sections/album/book/peek.js) | 138 | Приподнятый угол страницы | `lift`, `settle`, `dropPeek`, `unpeek`, `takePeek`, `initBookPeek` |
 | [book/pointer-move.js](../../src/sections/album/book/pointer-move.js) | 51 | Движение указателя по окну: прокрутка увеличенной страницы и перелистывание за указателем | `pointerMove` |
@@ -37,7 +37,7 @@
 | [pages/svg.js](../../src/sections/album/pages/svg.js) | 65 | Чертежи для страниц: проекции, размеры, место детали в шкафу | `dimH`, `dimV`, `elev`, `svg`, `inRoom`, `locDefs`, `loc` |
 | [pages/views-svg.js](../../src/sections/album/pages/views-svg.js) | 109 | Чертежи видов: спереди с фасадами и без них, из комнаты, план | `closedView`, `insideView`, `roomView`, `planView` |
 | [pages/views.js](../../src/sections/album/pages/views.js) | 45 | Страницы: виды и план | `views` |
-| [show.js](../../src/sections/album/show.js) | 69 | Показ раздела и изменение размера окна | `show`, `initShow` |
+| [show.js](../../src/sections/album/show.js) | 72 | Показ раздела и изменение размера окна | `show`, `initShow` |
 | [sound.js](../../src/sections/album/sound.js) | 37 | Звук страниц | `rustle` |
 | [state.js](../../src/sections/album/state.js) | 34 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
 | [tools/dock-bar.js](../../src/sections/album/tools/dock-bar.js) | 52 | Нижняя панель альбома: поле номера страницы и ползунок с уменьшенной страницей | `enterPage`, `selectNumber`, `showPeek`, `seekPage`, `hidePeek` |

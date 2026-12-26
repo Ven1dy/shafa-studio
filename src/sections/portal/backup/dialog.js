@@ -65,6 +65,7 @@ async function openFile(file) {
 }
 
 function apply(replace) {
+  if (!loaded) return; // окно закрыто, файл не выбран
   const now = Store.all(),
     change = changes(now, loaded, replace);
   undo = inverse(now, change);

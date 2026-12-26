@@ -5,20 +5,23 @@ import { go } from './route.js';
 import { openSurvey } from '../survey/dialog.js';
 import { Scene } from '../../../three/scene/index.js';
 
-// инструмент 3D-модели: кнопка нажимается, только если инструмент выключен.
-// Раздел становится видимым в обработчике hashchange, до этого у сцены нет размера для расчета камеры
+// Действие f в разделе 3D-модели. Раздел становится видимым в обработчике hashchange,
+// до этого у сцены нет размера для расчета камеры
+const onModel = f => {
+  go('model');
+  if ($('p-model').hidden) addEventListener('hashchange', f, { once: true });
+  else f();
+};
+
+// инструмент 3D-модели: кнопка нажимается, только если инструмент выключен
 const toolItem = (k, t) => ({
   g: 'Инструмент',
   t,
   d: '3D-модель',
-  f() {
-    const press = () => {
+  f: () =>
+    onModel(() => {
       if (!Scene.is(k)) $('tools').querySelector(`[data-t=${k}]`).click();
-    };
-    go('model');
-    if ($('p-model').hidden) addEventListener('hashchange', press, { once: true });
-    else press();
-  },
+    }),
 });
 
 const sectionItems = () => [
@@ -56,10 +59,10 @@ const toolItems = () => [
     g: 'Инструмент',
     t: 'Разобрать на детали',
     d: '3D-модель',
-    f() {
-      go('model');
-      if ($('boom').value === '0') $('bBoom').click();
-    },
+    f: () =>
+      onModel(() => {
+        if ($('boom').value === '0') $('bBoom').click();
+      }),
   },
   toolItem('walk', 'Прогулка по комнате'),
   toolItem('shelf', 'Переставить полки'),

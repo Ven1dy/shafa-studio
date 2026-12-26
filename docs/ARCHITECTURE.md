@@ -111,7 +111,7 @@ src/css/main.css -> esbuild -> dist/app.css
 | Перелистывание, лупа, пометки, штампы | `album/book/`, `album/tools/lens.js`, `album/ink/`, `album/tools/stamps.js` |
 | Фурнитура: список, количество, коды | `portal/tabs/hardware.js`. Код строки входит в ключи цен и отметок, у существующих строк его не менять |
 | Решения и вопросы | `portal/tabs/spec-data.js` |
-| Цены поставщика и прайс для справки | `portal/tabs/prices.js` |
+| Цены поставщика и прайс для справки | `portal/tabs/prices.js`, `portal/tabs/prices-more.js`, значения - из базы, [PRICES.md](PRICES.md) |
 | Плиты на замену: названия, цены, артикулы, цвета | `portal/tabs/decor-solid.js`, `portal/tabs/decor-wood.js`, кромка в тон - `portal/tabs/decor-edges.js` |
 | Сравнение материалов: расчет разницы и вывод | `portal/tabs/decor-cost.js`, `portal/tabs/decor-compare.js`, `portal/tabs/decor.js`, `portal/tabs/decor-view.js` |
 | Замена материалов в проекте | `calc/swap.js`, вид в 3D - `mats/dress.js`, на чертежах - `portal/tabs/decor-look.js`, `draw/colors.js` |
@@ -134,6 +134,8 @@ src/css/main.css -> esbuild -> dist/app.css
 | `tools/index.mjs` | индекс |
 | `tools/check.mjs` | проверка правил |
 | `tools/source.mjs` | разбор исходников для индекса и проверки |
+| `tools/price.mjs` | команда `npm run price`: загрузка прайсов из `price/` в базу и поиск цен, описание - [PRICES.md](PRICES.md) |
+| `tools/price-book.mjs`, `tools/price-db.mjs`, `tools/price-query.mjs` | чтение XLSX, таблицы SQLite и запись загрузок, запросы |
 | `tests/calc.js` | расчет для ниш 1600, 1650 и 1700 мм, запись `exports/model.json` |
 | `tests/files.js` | GLB, USDZ, DXF, ссылки, QR-код |
 | `tests/order.js`, `tests/order-read.js` | заказ в цех для ниш 1600, 1650 и 1700 мм и трех других составов: книга Excel читается заново и сверяется с расчетом и DXF |
@@ -141,6 +143,7 @@ src/css/main.css -> esbuild -> dist/app.css
 | `tests/jobs.js` | работы: отверстия по видам, готовые наборы, сумма цеха и снятая сумма |
 | `tests/decors.js` | замена материалов: разница в цене, раскрой под другой лист, ссылка, возврат |
 | `tests/price.js`, `tests/price-rules.js` | прайс из файла: чтение, сопоставление, хранение; составленные примеры в `tests/price-made.js` |
+| `tests/price-base.js` | база цен: загрузки на разные даты, цена на дату, поиск |
 | `tests/verify.js` | обмер ниши, прогиб полок, нагрузка на фурнитуру, допуски приемки |
 | `tests/mix.js`, `tests/checks.js` | состав шкафа: отпечаток исходного расчета, 1008 сочетаний ящиков, перегородок и дверей для четырех ниш |
 | `tests/data.js` | копия данных, коды фурнитуры и замена прежних ключей |
