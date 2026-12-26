@@ -56,7 +56,7 @@ export function changes(now, data, replace) {
 }
 
 /* Записи, от которых зависят цены сметы проекта */
-export const PRICES = /^(fix$|price-|pfile)/;
+export const PRICES = /^((fix|bill)$|price-|pfile)/;
 
 /* Обратные изменения: другие записи, сделанные позже, не затрагиваются */
 export const inverse = (now, change) => Object.fromEntries(Object.keys(change).map(k => [k, now[k] ?? null]));
@@ -65,6 +65,7 @@ const KINDS = [
   [/^(cut|saw|drill|bore|step)-/, 'Отметки работ'],
   [/^buy-/, 'Куплено'],
   [/^fix$/, 'Цены проекта'],
+  [/^bill$/, 'Смета закрытого проекта'],
   [/^price-/, 'Свои цены'],
   [/^pfile/, 'Цены из файла'],
   [/^(dim-|(shelves|mix)$)/, 'Размеры и состав шкафа'],

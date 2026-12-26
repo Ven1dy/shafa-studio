@@ -2,6 +2,7 @@
 import { carried, changed, packFix, packRate, readFix, readRate } from '../../../core/catalog/index.js';
 import { Store } from '../../../base/store/index.js';
 import { current, projectOf, saveProject, today } from '../projects/list.js';
+import { BILL } from './bill.js';
 import { goodOf, goods, pastKeys } from './goods.js';
 import { MOVED } from './moved.js';
 
@@ -80,13 +81,18 @@ export function refix(keys) {
   save({ ...fixed()?.rates, ...now }, today());
 }
 
-/* Закрытие фиксирует и цены, которых в проекте еще не было. Дата прежних цен сохраняется */
-export function closeProject() {
+/* Закрытие фиксирует и цены, которых в проекте еще не было. Дата прежних цен сохраняется. bill - смета от packBill.
+   Дата закрытия записывается последней: на другом устройстве закрытый проект сразу получает свою смету */
+export function closeProject(bill = null) {
   if (!Store.ready) return;
   const fix = fixed(),
     all = Object.fromEntries(goods().map(g => [g.key, catalogPrice(g.key)]));
   save({ ...all, ...fix?.rates }, fix?.date || today());
+  Store.set(BILL, bill);
   saveProject(Store.project, { closed: today() });
 }
 
-export const reopenProject = () => saveProject(Store.project, { closed: '' });
+export function reopenProject() {
+  saveProject(Store.project, { closed: '' });
+  Store.set(BILL, null);
+}

@@ -94,14 +94,17 @@ export function keep() {
   banner();
 }
 
+/* Возврат из варианта в свой проект */
+export function backHome() {
+  state.guest = null;
+  tab(null);
+  fromStore();
+}
+
 export function initGuest() {
   $('gKeep').onclick = () => {
     keep();
     fromStore(); // проект стал своим: в раскрое учитываются свои обрезки
   };
-  $('gBack').onclick = () => {
-    state.guest = null;
-    tab(null);
-    fromStore();
-  };
+  $('gBack').onclick = backHome;
 }

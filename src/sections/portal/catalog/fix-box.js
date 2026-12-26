@@ -1,16 +1,18 @@
 /* Раздел "Закупка": дата цен проекта, обновление из каталога, закрытие проекта */
 import { $ } from '../../../base/lib/dom.js';
 import { Store } from '../../../base/store/index.js';
-import { tab } from '../links/guest.js';
+import { backHome } from '../links/guest.js';
+import { askReopen } from '../projects/form-remove.js';
 import { current } from '../projects/list.js';
-import { fromStore } from '../sizes.js';
 import { state } from '../state.js';
 import { price } from '../tabs/buy.js';
 import { money } from '../tabs/decor-view.js';
+import { billSum, otherSum, savedBill } from './bill.js';
+import { closeWithBill, reopenWithReport } from './close.js';
 import { differs } from './fix-list.js';
 import { fixView } from './fix-view.js';
 import { canUndo, forgetPast, refixWithUndo, undoLast } from './fix-undo.js';
-import { closeProject, fixed, reopenProject } from './rates.js';
+import { fixed } from './rates.js';
 
 const off = new Set(); // товары, у которых снят флажок
 let open = false, // таблица раскрыта
@@ -20,7 +22,7 @@ let open = false, // таблица раскрыта
 const say = t => {
   $('fxMsg').textContent = t;
 };
-const sum = () => state.BUY.reduce((a, x) => a + price(x) * x.q, 0);
+const sum = () => billSum(price);
 
 /* Вызывается при каждом пересчете сметы. Без изменений разметка не заменяется */
 export function showFix() {
@@ -31,7 +33,17 @@ export function showFix() {
   }
   const next =
     fixed() || current().closed
-      ? fixView({ guest, closed: current().closed, ...differs(), off, open, ask, undo: canUndo() })
+      ? fixView({
+          guest,
+          closed: current().closed,
+          saved: !!savedBill(),
+          other: otherSum(price),
+          ...differs(),
+          off,
+          open,
+          ask,
+          undo: canUndo(),
+        })
       : '';
   if (next === html) return;
   html = next;
@@ -65,27 +77,16 @@ const question = on => {
   focus(on ? 'no' : 'close');
 };
 
-/* Открытому проекту добавляются из каталога цены товаров, у которых их не было, и сумма может измениться */
 function reopen() {
-  const before = sum(),
-    old = fixed()?.rates || {};
-  reopenProject();
-  const rates = fixed()?.rates || {},
-    added = Object.keys(rates).filter(k => !old[k]).length;
+  const text = reopenWithReport();
   showFix();
-  say(
-    added
-      ? `Проект открыт. Из каталога добавлены цены товаров, у которых цены не было: ${added}. Изменение суммы сметы: ${money(sum() - before)}. Остальные цены прежние.`
-      : 'Проект открыт, цены остались прежними.',
-  );
+  say(text);
   focus('close');
 }
 
 /* Возврат из варианта, как кнопкой "Вернуть мой проект" */
 function home() {
-  state.guest = null;
-  tab(null);
-  fromStore();
+  backHome();
   showFix();
   say('Открыт ваш проект.');
   $('bFix').scrollIntoView({ block: 'nearest' });
@@ -94,7 +95,7 @@ function home() {
 
 const ACT = {
   home,
-  reopen,
+  reopen: () => askReopen(Store.project, reopen),
   some: () =>
     update(
       differs()
@@ -108,7 +109,7 @@ const ACT = {
   no: () => question(false),
   yes() {
     ask = false;
-    closeProject();
+    closeWithBill();
     say('');
     focus('reopen');
   },

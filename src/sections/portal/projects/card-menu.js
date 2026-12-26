@@ -1,10 +1,11 @@
 /* Действия с карточками проектов: открыть, раскрыть меню, закрыть проект, открыть снова */
 import { $ } from '../../../base/lib/dom.js';
 import { Store } from '../../../base/store/index.js';
-import { closeProject, reopenProject } from '../catalog/rates.js';
+import { closeWithBill } from '../catalog/close.js';
+import { reopenProject } from '../catalog/rates.js';
 import { go } from '../links/route.js';
 import { editProject, refusal } from './form.js';
-import { askClose, askRemove } from './form-remove.js';
+import { askClose, askRemove, askReopen } from './form-remove.js';
 import { openProject, projectOf } from './list.js';
 
 let opened = ''; // код проекта, меню которого раскрыто
@@ -27,15 +28,17 @@ function toggle(id) {
     });
 }
 
-/* Закрытие фиксирует цены открытого проекта, поэтому проект сначала открывается */
+/* Закрытие сохраняет смету открытого проекта, поэтому проект сначала открывается */
 function setClosed(id, closed) {
   const next = id === Store.project ? '' : ' Теперь выбран этот проект.';
   openProject(id);
-  if (closed) closeProject();
+  if (closed) closeWithBill();
   else reopenProject();
   const { name } = projectOf(id);
   say(
-    closed ? `Проект "${name}" закрыт: его цены больше не меняются.${next}` : `Проект "${name}" снова открыт.${next}`,
+    closed
+      ? `Проект "${name}" закрыт: его смета сохранена и больше не меняется.${next}`
+      : `Проект "${name}" снова открыт.${next}`,
   );
 }
 
@@ -47,7 +50,7 @@ const ACTS = {
   rename: id => editProject(id, 'name'),
   note: id => editProject(id, 'note'),
   close: id => askClose(id, () => setClosed(id, true)),
-  reopen: id => setClosed(id, false),
+  reopen: id => askReopen(id, () => setClosed(id, false)),
   remove: id => askRemove(id, name => say(`Проект "${name}" удален.`)),
 };
 

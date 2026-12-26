@@ -54,7 +54,7 @@
 | [portal/buy.css](../../src/css/portal/buy.css) | 123 | Раздел "Закупка", диалоги, флажки |
 | [portal/catalog.css](../../src/css/portal/catalog.css) | 150 | Страница "Каталог цен": поиск, строки товаров, поле цены |
 | [portal/checks.css](../../src/css/portal/checks.css) | 59 | Копия данных, сравнение вариантов, нагрузка на фурнитуру |
-| [portal/constructor.css](../../src/css/portal/constructor.css) | 38 | Состав шкафа: число ящиков, секций и дверей |
+| [portal/constructor.css](../../src/css/portal/constructor.css) | 39 | Состав шкафа: число ящиков, секций и дверей |
 | [portal/decors.css](../../src/css/portal/decors.css) | 89 | Сравнение материалов |
 | [portal/fix-box.css](../../src/css/portal/fix-box.css) | 126 | Блок цен проекта в разделе "Закупка" |
 | [portal/jobs.css](../../src/css/portal/jobs.css) | 97 | Работы: цех или своими силами |

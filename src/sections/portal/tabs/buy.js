@@ -4,6 +4,7 @@ import { esc, pl } from '../../../base/lib/format.js';
 import { xls } from '../export/excel.js';
 import { state } from '../state.js';
 import { compare } from '../compare/view.js';
+import { BILL, billLines } from '../catalog/bill.js';
 import { buyList } from './buy-list.js';
 import { ownKey } from './jobs.js';
 import { initJobs, showJobs } from './jobs-view.js';
@@ -14,9 +15,11 @@ import { showFix } from '../catalog/fix-box.js';
 import { flush, pending, typed } from '../catalog/fix-input.js';
 import { current } from '../projects/list.js';
 
-let built = ''; // выбор работ и цены проекта, по которым собраны строки
-const version = () => [ownKey(), Store.get('fix'), current().closed].join('|');
+let built = ''; // выбор работ, цены и сохраненная смета, по которым собраны строки
+const version = () => [ownKey(), Store.get('fix'), current().closed, Store.get(BILL), !!state.guest].join('|');
+/* Действующая цена строки. В сохраненной смете она записана в самой строке */
 export const price = x => {
+  if (x.saved) return x.p;
   const v = pending(x.id);
   return v === undefined ? Store.num('price-' + x.id, x.from ? x.from.p : 0) : v || 0;
 };
@@ -48,21 +51,24 @@ export function buy() {
   let g = '';
   built = version();
   state.BUY = buyList(state.T, state.HARD);
-  $('blist').innerHTML = state.BUY.map(
-    x =>
-      `${x.g !== g ? `<h3>${(g = x.g)}</h3>` : ''}<div class="by" data-id="${x.id}">${/^job/.test(x.id) ? '<span></span>' : `<button class="ck" data-b="${x.id}" aria-label="${esc(x.n)}: куплено"></button>`}<div class="bn"><span>${esc(x.n)}</span><small>${esc(x.w)}${source(x.from)}</small></div><b class="bq">${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : x.q + ' ' + x.u}</b><label>Цена за ${{ шт: 'штуку', компл: 'комплект', упак: 'упаковку', туб: 'тубу', м: 'метр', отв: 'отверстие', лист: 'лист' }[x.u.replace('.', '')]}<input data-pr="${x.id}" inputmode="decimal" autocomplete="off" placeholder="0"></label><span class="bs"></span></div>`,
-  ).join('');
+  $('blist').innerHTML = billLines()
+    .map(
+      x =>
+        `${x.g !== g ? `<h3>${esc((g = x.g))}</h3>` : ''}<div class="by" data-id="${x.id}">${/^job/.test(x.id) ? '<span></span>' : `<button class="ck" data-b="${x.id}" aria-label="${esc(x.n)}: куплено"></button>`}<div class="bn"><span>${esc(x.n)}</span><small>${esc(x.w)}${source(x.from)}</small></div><b class="bq">${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : x.q + ' ' + esc(x.u)}</b><label>Цена за ${{ шт: 'штуку', компл: 'комплект', упак: 'упаковку', туб: 'тубу', м: 'метр', отв: 'отверстие', лист: 'лист' }[x.u.replace('.', '')] || 'единицу'}<input data-pr="${x.id}" inputmode="decimal" autocomplete="off" placeholder="0"></label><span class="bs"></span></div>`,
+    )
+    .join('');
   money(true);
 }
 
 export function money(all) {
   if (built !== version()) return buy();
-  const closed = !!current().closed;
+  const closed = !!current().closed,
+    lines = billLines();
   let sum = 0,
     no = 0,
     got = 0;
   const G = {};
-  for (const x of state.BUY) {
+  for (const x of lines) {
     const p = price(x),
       r = $('blist').querySelector(`[data-id="${x.id}"]`),
       i = r.querySelector('input'),
@@ -81,9 +87,9 @@ export function money(all) {
   }
   const own = showJobs(price, mon);
   $('bnums').innerHTML =
-    `<div><b>${mon(sum)}</b>${no ? `пока без ${pl(no, 'позиции', 'позиций', 'позиций')}` : 'всего'}</div><div><b>${got}</b>из ${state.BUY.filter(x => !/^job/.test(x.id)).length} куплено</div>` +
+    `<div><b>${mon(sum)}</b>${no ? `пока без ${pl(no, 'позиции', 'позиций', 'позиций')}` : 'всего'}</div><div><b>${got}</b>из ${lines.filter(x => !/^job/.test(x.id)).length} куплено</div>` +
     Object.keys(G)
-      .map(g => `<div><b>${mon(G[g])}</b>${g.split(',')[0].toLowerCase()}</div>`)
+      .map(g => `<div><b>${mon(G[g])}</b>${esc(g.split(',')[0].toLowerCase())}</div>`)
       .join('') +
     (own ? `<div><b>${mon(own)}</b>снято: делаю сам</div>` : '');
   $('bOwn').hidden = closed;
@@ -112,7 +118,8 @@ export function initBuy() {
   });
   $('bCopy').onclick = async () => {
     let g = '';
-    const t = state.BUY.filter(x => x.q && !/^job/.test(x.id) && !Store.has('buy-' + x.id))
+    const t = billLines()
+      .filter(x => x.q && !/^job/.test(x.id) && !Store.has('buy-' + x.id))
       .map(x => `${x.g !== g ? `\n${(g = x.g)}\n` : ''}- ${x.n}: ${x.q} ${x.u}`)
       .join('\n')
       .trim();

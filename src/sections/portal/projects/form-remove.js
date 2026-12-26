@@ -2,6 +2,7 @@
 import { $ } from '../../../base/lib/dom.js';
 import { pl } from '../../../base/lib/format.js';
 import { Store } from '../../../base/store/index.js';
+import { CLOSING } from '../catalog/fix-view.js';
 import { refusal } from './form.js';
 import { projectOf, removeProject } from './list.js';
 
@@ -36,12 +37,20 @@ export function askRemove(id, done) {
   );
 }
 
-/* Те же последствия называет вопрос в разделе "Закупка", см. catalog/fix-view.js */
 export const askClose = (id, run) =>
   ask(
     `Закрыть проект "${projectOf(id).name}"?`,
-    'Цены останутся такими, как сейчас: каталог их не изменит, поля цен в смете будут только для чтения. Отметки "куплено" останутся доступны. Проект можно открыть снова.',
+    `${CLOSING} Отметки "куплено" останутся доступны. Проект можно открыть снова.`,
     'Да, закрыть',
+    false,
+    run,
+  );
+
+export const askReopen = (id, run) =>
+  ask(
+    `Открыть проект "${projectOf(id).name}" снова?`,
+    'Сохраненная смета будет удалена, вместо нее портал посчитает новую по текущим размерам и ценам проекта. Сумма может измениться.',
+    'Да, открыть',
     false,
     run,
   );

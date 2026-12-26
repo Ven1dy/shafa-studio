@@ -52,3 +52,43 @@ export const changed = (fix, keys, now) =>
   [...new Set(keys)]
     .map(key => ({ key, was: fix.rates[key] || 0, now: now(key) }))
     .filter(x => x.now > 0 && x.now !== x.was);
+
+/* ---------- смета закрытого проекта ---------- */
+/* Запись может прийти из чужого файла копии, поэтому проверяются тип и длина каждого поля */
+const text = (v, max = 2000) => typeof v === 'string' && v.length <= max;
+const num = v => typeof v === 'number' && isFinite(v) && v >= 0;
+const id = v => text(v, 60) && /^[\w-]+$/.test(v);
+const maybe = (v, ok) => v === undefined || ok(v);
+
+const source = f =>
+  !!f &&
+  num(f.p) &&
+  maybe(f.as, text) &&
+  maybe(f.also, text) &&
+  maybe(f.file, v => v === true) &&
+  maybe(f.url, v => text(v) && /^https:\/\/[^\s"'<>]+$/.test(v));
+
+const line = x =>
+  !!x &&
+  id(x.id) &&
+  [x.g, x.n, x.w, x.u, x.origin].every(v => text(v)) &&
+  num(x.q) &&
+  num(x.p) &&
+  maybe(x.from, source);
+
+const job = x => !!x && id(x.id) && text(x.name) && text(x.u) && num(x.q) && num(x.p) && typeof x.own === 'boolean';
+
+/* lines - строки сметы { id, g, n, w, q, u, p, from, origin }: p - действующая цена, from - цена без своей правки и ее
+   описание, origin - источник действующей цены. jobs - работы { id, name, q, u, p, own } */
+export const packBill = ({ lines, jobs }) => JSON.stringify({ lines, jobs });
+
+/* { lines, jobs } или null, если записи нет или она повреждена. Строки получают признак saved */
+export function readBill(raw) {
+  let v = null;
+  try {
+    v = JSON.parse(raw);
+  } catch (e) {}
+  if (!Array.isArray(v?.lines) || !Array.isArray(v.jobs) || !v.lines.length) return null;
+  if (!v.lines.every(line) || !v.jobs.every(job)) return null;
+  return { lines: v.lines.map(x => ({ ...x, saved: true })), jobs: v.jobs };
+}

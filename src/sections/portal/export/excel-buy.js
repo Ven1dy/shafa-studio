@@ -1,9 +1,9 @@
 /* Книга Excel: листы "Смета" и "Прайс Kronas" */
 import { Store } from '../../../base/store/index.js';
+import { billLines, billSum, origin, savedBill } from '../catalog/bill.js';
 import { price } from '../tabs/buy.js';
 import { jobSums } from '../tabs/jobs.js';
 import { MORE } from '../tabs/prices-more.js';
-import { state } from '../state.js';
 import { day, since } from '../catalog/fix-list.js';
 import { current } from '../projects/list.js';
 import { SEEN } from '../tabs/prices.js';
@@ -21,28 +21,21 @@ const ownRows = at =>
       { t: 'n', f: `C${at + i}*E${at + i}`, v: j.sum },
     ]);
 
-/* Источник цены, по которой посчитана сумма строки */
-const origin = x =>
-  Store.num('price-' + x.id, null) !== null
-    ? 'своя цена'
-    : !x.from
-      ? 'нет цены'
-      : x.from.file
-        ? 'файл прайса'
-        : x.from.fixed
-          ? 'цена проекта'
-          : x.from.catalog
-            ? 'каталог цен'
-            : 'прайс Kronas';
-
 /* Дата цен под сметой */
 const dates = () => {
   const { closed } = current();
-  return [[], ['', since()], ...(closed ? [['', `Проект закрыт ${day(closed)}, цены не меняются.`]] : [])];
+  return [
+    [],
+    ['', since()],
+    ...(closed
+      ? [['', `Проект закрыт ${day(closed)}, ${savedBill() ? 'смета сохранена и не меняется' : 'цены не меняются'}.`]]
+      : []),
+  ];
 };
 
 /* ad(название, строки, ширина колонок) добавляет лист в книгу */
 export function buySheets(ad) {
+  const lines = billLines();
   ad(
     'Смета',
     [
@@ -59,7 +52,7 @@ export function buySheets(ad) {
         'Пояснение',
         'Страница',
       ],
-      ...state.BUY.map((x, i) => [
+      ...lines.map((x, i) => [
         x.g,
         x.n,
         x.q,
@@ -70,16 +63,8 @@ export function buySheets(ad) {
         origin(x),
         ...(x.from ? [x.from.p, x.from.as || '', x.from.url || ''] : []),
       ]),
-      [
-        '',
-        'Итого',
-        '',
-        '',
-        '',
-        { t: 'n', f: `SUM(F2:F${state.BUY.length + 1})`, v: state.BUY.reduce((a, x) => a + x.q * price(x), 0) },
-        '',
-      ],
-      ...ownRows(state.BUY.length + 3),
+      ['', 'Итого', '', '', '', { t: 'n', f: `SUM(F2:F${lines.length + 1})`, v: billSum(price) }, ''],
+      ...ownRows(lines.length + 3),
       ...dates(),
     ],
     [30, 62, 9, 8, 12, 14, 10, 16, 26, 50, 60],
