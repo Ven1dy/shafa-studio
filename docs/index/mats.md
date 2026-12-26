@@ -11,4 +11,4 @@
 | [light.js](../../src/view/mats/light.js) | 60 | Свет сцены и отражения | `reflections`, `setup` |
 | [materials.js](../../src/view/mats/materials.js) | 85 | Материалы three.js и отражения комнаты | `make` |
 | [room.js](../../src/view/mats/room.js) | 119 | Комната по фото: стены, пол, потолок, мебель | `room` |
-| [things.js](../../src/view/mats/things.js) | 86 | Вещи внутри шкафа | `things` |
+| [things.js](../../src/view/mats/things.js) | 113 | Вещи внутри шкафа | `things` |

@@ -63,7 +63,7 @@
 @import './album/dock.css';
 @import './album/dock-bar.css';
 @import './album/wall.css';
-@import './side.css';
+@import './side/side.css';
 @import './media/book-narrow.css';
 @import './media/book-phone.css';
 @import './media/book-phone-dock.css';

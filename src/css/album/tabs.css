@@ -10,8 +10,8 @@
   min-height: 0;
   padding: 0;
   border: 0;
-  background: linear-gradient(90deg, #0004, #0000 40%), var(--c);
-  color: #fff;
+  background: linear-gradient(90deg, var(--shade-27), var(--shade-0) 40%), var(--c);
+  color: var(--white);
   font-size: 14px;
   font-weight: 500;
   display: grid;
@@ -62,14 +62,14 @@
 }
 .mk button:focus-visible {
   outline-offset: -4px;
-  outline-color: #fff;
+  outline-color: var(--white);
 }
 .tome [data-go] {
   cursor: pointer;
 }
 .tome .cont div:hover {
   background: #f2eee7;
-  color: #b8142a;
+  color: var(--red-fixed);
 }
 .live {
   position: relative;
@@ -90,7 +90,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #26282bd9
+  background: var(--hud-85)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffb765'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E")
     55% 50%/22px no-repeat;
 }

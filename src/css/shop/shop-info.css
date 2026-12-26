@@ -12,7 +12,7 @@
 }
 #shN {
   font-size: 20px;
-  color: #cfc8bd;
+  color: var(--dark-mut);
 }
 #shW {
   font-size: 28px;
@@ -24,7 +24,7 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: #ffb765;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 #shB:empty {
@@ -39,7 +39,7 @@
 #shI {
   font-size: 17px;
   line-height: 1.4;
-  color: #ddd6ca;
+  color: var(--dark-soft);
 }
 #shF {
   font-size: 16px;
@@ -77,9 +77,9 @@
   cursor: default;
 }
 #shGo {
-  background: #ffb765;
-  color: #221a12;
-  border-color: #ffb765;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
   font-weight: 600;
   font-size: 24px;
 }

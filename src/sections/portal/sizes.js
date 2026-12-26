@@ -74,32 +74,65 @@ export const tagsIn = () => {
   }
 };
 
+// размеры из полей: вне границ или с недопустимым составом выводится причина, иначе пересчет и запись
+function applyFields() {
+  const p = {};
+  let bad = '';
+  for (const j in PF) {
+    const e = $(j),
+      v = +e.value;
+    if (!v || v < +e.min || v > +e.max)
+      bad = `${e.parentNode.firstChild.textContent.split(',')[0]}: от ${e.min} до ${e.max} мм`;
+    p[PF[j]] = v;
+  }
+  bad = bad || Verify.mixWhy(Object.assign(mixOf(state.b.p), p));
+  $('perr').textContent = bad;
+  if (!bad) {
+    keep();
+    calc(p);
+    for (const j in PF) Store.set('dim-' + PF[j], state.b.p[PF[j]] === WC.build({}).p[PF[j]] ? null : state.b.p[PF[j]]);
+    if (state.b.errs.length)
+      $('perr').textContent = 'Для этих размеров отверстия не проходят проверку: ' + state.b.errs[0];
+  }
+}
+
+function resetFields() {
+  for (const i in PF) $(i).value = DEF[PF[i]];
+  // при исходных размерах такой состав не допускается: возвращается и он
+  if (Verify.mixWhy({ ...state.b.p, niche: DEF.niche })) {
+    keep();
+    calc({ ...WC.MIX, niche: DEF.niche });
+    saveMix(state.b.p);
+  }
+  $('pW').dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function storeChanged(why) {
+  if (why === 'remote') {
+    fromStore();
+    tagsIn();
+  }
+  if (why !== 'mode') {
+    drawSheet();
+    drawParts();
+    press('kDr', kV(state.b.variants[state.curV]), 'Отметить: просверлено', 'Просверлено');
+    steps();
+    money();
+    cons();
+    board();
+    syncFact();
+    showSurvey();
+    fittings();
+  }
+  progress();
+}
+
 export function initSizes() {
   DEF = WC.build({}).p;
   for (const i in PF)
     $(i).addEventListener('input', () => {
       clearTimeout(pt);
-      pt = setTimeout(() => {
-        const p = {};
-        let bad = '';
-        for (const j in PF) {
-          const e = $(j),
-            v = +e.value;
-          if (!v || v < +e.min || v > +e.max)
-            bad = `${e.parentNode.firstChild.textContent.split(',')[0]}: от ${e.min} до ${e.max} мм`;
-          p[PF[j]] = v;
-        }
-        bad = bad || Verify.mixWhy(Object.assign(mixOf(state.b.p), p));
-        $('perr').textContent = bad;
-        if (!bad) {
-          keep();
-          calc(p);
-          for (const j in PF)
-            Store.set('dim-' + PF[j], state.b.p[PF[j]] === WC.build({}).p[PF[j]] ? null : state.b.p[PF[j]]);
-          if (state.b.errs.length)
-            $('perr').textContent = 'Для этих размеров отверстия не проходят проверку: ' + state.b.errs[0];
-        }
-      }, 400);
+      pt = setTimeout(applyFields, 400);
     });
   Scene.shelves(S => {
     keep();
@@ -110,34 +143,7 @@ export function initSizes() {
     go('model');
     if (!Scene.is('shelf')) $('tools').querySelector('[data-t=shelf]').click();
   };
-  $('pBack').onclick = () => {
-    for (const i in PF) $(i).value = DEF[PF[i]];
-    // при исходных размерах такой состав не допускается: возвращается и он
-    if (Verify.mixWhy({ ...state.b.p, niche: DEF.niche })) {
-      keep();
-      calc({ ...WC.MIX, niche: DEF.niche });
-      saveMix(state.b.p);
-    }
-    $('pW').dispatchEvent(new Event('input', { bubbles: true }));
-  };
+  $('pBack').onclick = resetFields;
   $('bTags').onchange = e => Store.set('view-tags', e.target.checked);
-  Store.on(why => {
-    if (why === 'remote') {
-      fromStore();
-      tagsIn();
-    }
-    if (why !== 'mode') {
-      drawSheet();
-      drawParts();
-      press('kDr', kV(state.b.variants[state.curV]), 'Отметить: просверлено', 'Просверлено');
-      steps();
-      money();
-      cons();
-      board();
-      syncFact();
-      showSurvey();
-      fittings();
-    }
-    progress();
-  });
+  Store.on(storeChanged);
 }

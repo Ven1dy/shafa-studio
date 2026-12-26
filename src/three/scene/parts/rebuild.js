@@ -18,6 +18,26 @@ import { hidden, S } from '../render/stage.js';
 import { state } from '../state.js';
 import { renewPlace } from '../where/mode.js';
 
+/* Ручки, опоры, штанга, розетки: группа, название, материал */
+const EXTRA = {
+  handle: ['doors', 'Ручка LENTIS 1180/1200', 'black'],
+  leg: ['korpus', 'Опора 6 мм', 'black'],
+  bar: ['korpus', 'Штанга, ставит заказчик', 'steel'],
+  sock: ['panel', 'Место розеток, вырез по месту', 'white'],
+  wire: ['panel', 'Вывод провода, 953 мм от пола', 'black'],
+};
+
+/* Добавляет деталь q с материалом mt в сцену и в state.items */
+function put(q, mt) {
+  const { g, c } = Mats.geo(q),
+    m = new THREE.Mesh(g, mt);
+  m.castShadow = m.receiveShadow = true;
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), ln));
+  m.userData = { q, c, mt, pull: FX.pull(state.b, q), lag: FX.lag(q), tw: (FX.hash(state.items.length) - 0.5) * 0.5 };
+  state.items.push(m);
+  root.add(m);
+}
+
 export function rebuild() {
   const old = state.edit && [0, 1].map(s => shM(s).map(m => m.userData.c[1] + (m.userData.dy || 0)));
   state.items.forEach(m => {
@@ -27,25 +47,11 @@ export function rebuild() {
   state.items = [];
   state.sel = null;
   rebase();
-  const put = (q, mt) => {
-    const { g, c } = Mats.geo(q),
-      m = new THREE.Mesh(g, mt);
-    m.castShadow = m.receiveShadow = true;
-    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), ln));
-    m.userData = { q, c, mt, pull: FX.pull(state.b, q), lag: FX.lag(q), tw: (FX.hash(state.items.length) - 0.5) * 0.5 };
-    state.items.push(m);
-    root.add(m);
-  };
   for (const q of state.b.parts) put(q, mats(q));
-  const X = {
-    handle: ['doors', 'Ручка LENTIS 1180/1200', 'black'],
-    leg: ['korpus', 'Опора 6 мм', 'black'],
-    bar: ['korpus', 'Штанга, ставит заказчик', 'steel'],
-    sock: ['panel', 'Место розеток, вырез по месту', 'white'],
-    wire: ['panel', 'Вывод провода, 953 мм от пола', 'black'],
-  };
-  for (const e of state.b.m.extra)
-    put({ box: e.box, layer: X[e.k][0], name: X[e.k][1], move: e.move, mat: '', n: 0, code: e.k }, M[X[e.k][2]]);
+  for (const e of state.b.m.extra) {
+    const [layer, name, material] = EXTRA[e.k];
+    put({ box: e.box, layer, name, move: e.move, mat: '', n: 0, code: e.k }, M[material]);
+  }
   if (old) {
     state.edit.S = state.b.p.S.map(l => l.slice());
     old.forEach((l, s) => {

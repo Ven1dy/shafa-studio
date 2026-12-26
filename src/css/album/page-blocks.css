@@ -6,7 +6,7 @@
   margin-top: 0;
 }
 .pg .prt td:first-child {
-  color: #62605d;
+  color: var(--paper-mut);
 }
 .pg .prt {
   display: grid;
@@ -61,8 +61,8 @@
 }
 .pg.cover {
   padding: 0;
-  background: #2b2c2e;
-  color: #f6efe5;
+  background: var(--bar);
+  color: var(--bar-ink);
 }
 .cover img {
   display: block;
@@ -110,7 +110,7 @@
   display: flex;
   gap: 8px;
   padding: 7px 0;
-  border-bottom: 1px solid #cfccc6;
+  border-bottom: 1px solid var(--paper-line);
   font-size: 15px;
 }
 .pg .cont span {

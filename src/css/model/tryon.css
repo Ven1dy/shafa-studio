@@ -31,7 +31,7 @@
   width: 44px;
   min-height: 44px;
   padding: 0;
-  border: 1px solid #0003;
+  border: 1px solid var(--shade-20);
   background-size: cover;
 }
 .pal button[aria-pressed='true'] {

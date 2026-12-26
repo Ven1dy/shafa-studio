@@ -11,7 +11,7 @@
   content: '';
   position: absolute;
   inset: 30px -14px -26px;
-  background: #000;
+  background: var(--black);
   opacity: 0.5;
   filter: blur(26px);
   border-radius: 20px;
@@ -31,7 +31,7 @@
   bottom: -7px;
   width: 50%;
   background: linear-gradient(100deg, #3a2a22, #241914);
-  box-shadow: inset 0 0 0 1px #ffffff14;
+  box-shadow: inset 0 0 0 1px var(--white-8);
 }
 .bd.l {
   left: -15px;
@@ -72,7 +72,7 @@
   width: 50%;
   height: 100%;
   overflow: hidden;
-  background: #fff;
+  background: var(--white);
 }
 .sl.l {
   left: 0;
@@ -98,13 +98,13 @@
   inset: 0;
 }
 .sl.l::after {
-  background: linear-gradient(270deg, #0005, #0001 6%, #0000 14%);
+  background: linear-gradient(270deg, var(--shade-33), #0001 6%, var(--shade-0) 14%);
 }
 .sl.r::after {
-  background: linear-gradient(90deg, #0005, #0001 6%, #0000 14%);
+  background: linear-gradient(90deg, var(--shade-33), #0001 6%, var(--shade-0) 14%);
 }
 .shut .sl.r::after {
-  background: linear-gradient(90deg, #0006, #fff3 1.2%, #0003 2.6%, #0000 5%);
+  background: linear-gradient(90deg, var(--shade-40), #fff3 1.2%, var(--shade-20) 2.6%, var(--shade-0) 5%);
 }
 .cs {
   width: 50%;
@@ -113,11 +113,11 @@
 }
 .cs.l {
   left: 0;
-  background: linear-gradient(270deg, #000c, #0004 55%, #0000);
+  background: linear-gradient(270deg, var(--shade-80), var(--shade-27) 55%, var(--shade-0));
 }
 .cs.r {
   right: 0;
-  background: linear-gradient(90deg, #000c, #0004 55%, #0000);
+  background: linear-gradient(90deg, var(--shade-80), var(--shade-27) 55%, var(--shade-0));
 }
 .one .cs.r {
   width: 100%;

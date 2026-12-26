@@ -8,7 +8,7 @@
   justify-content: space-between;
   padding: 8px 20px;
   background: var(--van);
-  color: #2a2018;
+  color: var(--van-ink);
 }
 #guest button {
   min-height: 40px;
@@ -58,7 +58,7 @@
   line-height: 1;
   font-weight: 700;
   background: var(--van);
-  color: #2a2018;
+  color: var(--van-ink);
   border-radius: 10px;
   padding: 10px 12px;
   min-width: 64px;

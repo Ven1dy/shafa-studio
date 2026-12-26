@@ -12,6 +12,7 @@ import { initCut } from './tabs/cut.js';
 import { initExportExcel } from './export/excel.js';
 import { initExportFiles } from './export/files.js';
 import { initFilm } from './tabs/film.js';
+import { initFilmControl } from './tabs/film-control.js';
 import { initGuest } from './links/guest.js';
 import { initHoles } from './tabs/holes.js';
 import { initLink } from './links/link.js';
@@ -41,6 +42,7 @@ export function initPortal() {
   initHoles();
   initFilm();
   initBuildButton();
+  initFilmControl();
   initBuy();
   initDecors();
   initPriceLoad();

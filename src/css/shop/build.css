@@ -1,7 +1,7 @@
 /* Режим сборки: снимок шага, список деталей и крепежа. Всегда темный, как режим цеха */
 #bs {
   color-scheme: dark;
-  --good: #2f7a4d; /* темнее общего: на нем белый текст 15 px */
+  --good: var(--good-fixed); /* темнее общего: на нем белый текст 15 px */
   width: 100vw;
   height: 100dvh;
   max-width: none;
@@ -15,9 +15,9 @@
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(340px, 36vw, 540px);
 }
 #bsV[aria-pressed='true'] {
-  background: #ffb765;
-  color: #221a12;
-  border-color: #ffb765;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 #bsI {
   display: grid;
@@ -94,7 +94,7 @@
 }
 .bsp button[aria-pressed='true'] {
   background: var(--good);
-  color: #fff;
+  color: var(--white);
   border-color: var(--good);
 }
 #bsL .bsp button[aria-pressed='true'] small {
@@ -126,14 +126,14 @@
   background: var(--bg);
 }
 #bsNext {
-  background: #ffb765;
-  color: #221a12;
-  border-color: #ffb765;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
   font-weight: 600;
   font-size: 24px;
 }
 #bs :focus-visible {
-  outline-color: #ffb765;
+  outline-color: var(--accent);
 }
 @media (max-width: 760px) {
   #bs[open] {

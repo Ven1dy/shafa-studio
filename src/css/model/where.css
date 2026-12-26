@@ -111,7 +111,7 @@
   padding: 8px 8px 8px 14px;
   border-radius: 12px;
   background: var(--bg);
-  box-shadow: 0 4px 18px #0004;
+  box-shadow: 0 4px 18px var(--shade-27);
   font-size: 15px;
   line-height: 1.3;
 }

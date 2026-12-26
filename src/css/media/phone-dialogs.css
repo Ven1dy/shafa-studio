@@ -61,7 +61,7 @@
   .shb {
     position: sticky;
     bottom: 0;
-    background: #1b1c1d;
+    background: var(--dark-sheet);
     padding-top: 6px;
   }
   #bFind,

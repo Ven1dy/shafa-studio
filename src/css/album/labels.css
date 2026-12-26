@@ -14,7 +14,7 @@
   gap: 4px 9px;
   align-items: center;
   padding: 8px 13px 8px;
-  outline: 1px dashed #c9c9c9;
+  outline: 1px dashed var(--sheet-line);
   outline-offset: -0.5px;
   overflow: hidden;
 }

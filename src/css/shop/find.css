@@ -4,9 +4,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border-color: #ffffff2e;
+  border-color: var(--white-18);
   min-height: 40px;
-  color: #d6d2cb;
+  color: var(--bar-mut);
 }
 #bLink {
   margin-left: auto;

@@ -13,7 +13,7 @@
 | [drill-view.js](../../src/sections/shop/drill-view.js) | 103 | Сверление по шагам: экран текущего отверстия и текст для чтения вслух | `drawDrill`, `words` |
 | [find.js](../../src/sections/shop/find.js) | 94 | Поиск по порталу | `initFind` |
 | [index.js](../../src/sections/shop/index.js) | 25 | Режим цеха и поиск | `Shop`, `initShop` |
-| [mode.js](../../src/sections/shop/mode.js) | 94 | Режим цеха: экран текущего реза | `key`, `D`, `save`, `tell`, `draw` |
+| [mode.js](../../src/sections/shop/mode.js) | 108 | Режим цеха: экран текущего реза | `key`, `D`, `save`, `tell`, `draw` |
 | [plan.js](../../src/sections/shop/plan.js) | 39 | Порядок резов для пилы: какая деталь отделяется каждым резом | `plan` |
 | [session.js](../../src/sections/shop/session.js) | 31 | Экран не гаснет, текст читается вслух: общее для пошаговых окон мастерской | `awake`, `stopRepeat`, `canSpeak`, `hush`, `speak` |
 | [state.js](../../src/sections/shop/state.js) | 10 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |

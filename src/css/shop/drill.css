@@ -11,7 +11,7 @@
   padding: 0;
   background: #1b1c1d;
   color: #f4efe7;
-  --line: #ffffff30;
+  --line: var(--white-19);
   --bg: #1b1c1d;
 }
 #drill[open] {
@@ -19,7 +19,7 @@
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(360px, 34vw, 500px);
 }
 #drill :focus-visible {
-  outline-color: #ffb765;
+  outline-color: var(--accent);
 }
 #drill p {
   margin: 0;
@@ -38,18 +38,18 @@
 .drh progress {
   flex: 1;
   margin: 0;
-  background: #ffffff1c;
+  background: var(--white-11);
 }
 .drh progress::-webkit-progress-bar {
-  background: #ffffff1c;
+  background: var(--white-11);
 }
 .drh progress::-webkit-progress-value {
-  background: #ffb765;
+  background: var(--accent);
 }
 #drV[aria-pressed='true'] {
-  background: #ffb765;
-  color: #221a12;
-  border-color: #ffb765;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 #drSvg {
   display: flex;
@@ -77,7 +77,7 @@
 }
 #drSvg .ok circle {
   fill: #16803c;
-  stroke: #fff;
+  stroke: var(--white);
 }
 #drSvg .ok path {
   stroke: #16803c;
@@ -90,12 +90,12 @@
   stroke: #222325;
 }
 #drSvg rect.cutnow {
-  fill: #ffb765;
+  fill: var(--accent);
   stroke: #e11d1d;
 }
 #drSvg rect.cutok {
   fill: #16803c;
-  stroke: #fff;
+  stroke: var(--white);
 }
 .drs {
   display: flex;
@@ -116,7 +116,7 @@
 }
 #drill .drn {
   font-size: 19px;
-  color: #cfc8bd;
+  color: var(--dark-mut);
 }
 #drill .drw {
   font-size: 30px;
@@ -142,9 +142,9 @@
   font-size: 17px;
 }
 #drGo {
-  background: #ffb765;
-  color: #221a12;
-  border-color: #ffb765;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
   font-weight: 600;
   font-size: 24px;
 }

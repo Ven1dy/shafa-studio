@@ -2,7 +2,7 @@
 header {
   flex: none;
   background: var(--bar);
-  color: #f6efe5;
+  color: var(--bar-ink);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -19,22 +19,22 @@ nav {
 }
 nav a {
   flex: none;
-  color: #d6d2cb;
+  color: var(--bar-mut);
   text-decoration: none;
   padding: 9px 14px;
   margin: 7px 0;
   border-radius: 8px;
 }
 nav a:hover {
-  color: #fff;
+  color: var(--white);
 }
 nav a[aria-current] {
   background: var(--van);
-  color: #2a2018;
+  color: var(--van-ink);
   font-weight: 500;
 }
 header :focus-visible {
-  outline-color: #fff;
+  outline-color: var(--white);
 }
 
 .app {

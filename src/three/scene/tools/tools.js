@@ -12,11 +12,11 @@ import { fill } from '../parts/rebuild.js';
 import { apply } from '../input/select.js';
 import { shelfOn } from '../shelves/mode.js';
 import { st, open } from '../render/stage.js';
-import { sunOn } from '../sun/mode.js';
 import { state } from '../state.js';
+import { sunOn } from '../sun/mode.js';
 import { go } from '../input/views.js';
-import { whereOn } from '../where/mode.js';
 import { walkOff, walkOn } from './walk.js';
+import { whereOn } from '../where/mode.js';
 
 let TOOL;
 
@@ -29,8 +29,8 @@ export const IS = {
   xray: () => state.xray,
   things: () => !!(state.stuff && state.stuff.on),
   eve: () => state.eve,
-  led: () => state.led,
   sun: () => !!state.sun,
+  led: () => state.led,
   walk: () => !!state.walk,
   cmp: () => !!state.split && !state.split.auto,
 };
@@ -54,69 +54,85 @@ export const tool = (k, on) => {
   return on;
 };
 
+function switchTape(on) {
+  if (on) walkOff();
+  state.tape = on ? { p: [], h: null } : null;
+  st.classList.toggle('tape', on);
+  tip(null);
+  draw();
+}
+
+function switchCut(on) {
+  walkOff();
+  if (on && state.boom) {
+    state.anim = null;
+    state.from = null;
+    boomTo(0);
+    state.bs = 0;
+  }
+  setCut(on ? 'x' : null);
+  if (on) lookCut();
+  else go(state.view);
+}
+
+function switchXray(on) {
+  state.xray = on;
+  apply();
+  draw();
+}
+
+function switchThings(on) {
+  fill(on);
+  if (on && !doorsOpen()) {
+    open.dl = open.dr = true;
+    sync();
+  }
+  apply();
+  draw();
+}
+
+function switchEvening(on) {
+  state.eve = on;
+  draw();
+}
+
+function switchLed(on) {
+  state.led = on;
+  if (on && !doorsOpen()) {
+    open.dl = open.dr = true;
+    sync();
+  }
+  apply();
+  draw();
+}
+
+function switchWalk(on) {
+  if (on) walkOn();
+  else {
+    walkOff();
+    go(VIEWS[0]);
+  }
+}
+
+function switchCompare(on) {
+  state.split = on ? { x: 0.5, old: Object.assign({}, base) } : null;
+  cmpUI();
+  draw();
+}
+
 export function initTools() {
   TOOL = {
     shelf: shelfOn,
     load: loadOn,
     where: whereOn,
     sun: sunOn,
-    tape: on => {
-      if (on) walkOff();
-      state.tape = on ? { p: [], h: null } : null;
-      st.classList.toggle('tape', on);
-      tip(null);
-      draw();
-    },
-    cut: on => {
-      walkOff();
-      if (on && state.boom) {
-        state.anim = null;
-        state.from = null;
-        boomTo(0);
-        state.bs = 0;
-      }
-      setCut(on ? 'x' : null);
-      if (on) lookCut();
-      else go(state.view);
-    },
-    xray: on => {
-      state.xray = on;
-      apply();
-      draw();
-    },
-    things: on => {
-      fill(on);
-      if (on && !doorsOpen()) {
-        open.dl = open.dr = true;
-        sync();
-      }
-      apply();
-      draw();
-    },
-    eve: on => {
-      state.eve = on;
-      draw();
-    },
-    led: on => {
-      state.led = on;
-      if (on && !doorsOpen()) {
-        open.dl = open.dr = true;
-        sync();
-      }
-      apply();
-      draw();
-    },
-    walk: on => {
-      if (on) walkOn();
-      else {
-        walkOff();
-        go(VIEWS[0]);
-      }
-    },
-    cmp: on => {
-      state.split = on ? { x: 0.5, old: Object.assign({}, base) } : null;
-      cmpUI();
-      draw();
-    },
+    tape: switchTape,
+    cut: switchCut,
+    xray: switchXray,
+    things: switchThings,
+    eve: switchEvening,
+    led: switchLed,
+    walk: switchWalk,
+    cmp: switchCompare,
   };
 }

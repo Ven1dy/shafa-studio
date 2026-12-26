@@ -12,8 +12,8 @@
 | [constants.js](../../src/core/calc/constants.js) | 30 | Припуски, материалы с ХДФ, разметка петель и направляющих | `T`, `KERF`, `TRIM`, `MAT`, `MK`, `DENSITY`, `HINGE`, `RUN`, `NOTCH` |
 | [drill-center.js](../../src/core/calc/drill-center.js) | 69 | Отверстия заднего модуля и фальшпанели | `drillBack`, `drillFrontFrame` |
 | [drill-nightstand.js](../../src/core/calc/drill-nightstand.js) | 47 | Отверстия тумбы | `drillNightstand` |
-| [drill-sides.js](../../src/core/calc/drill-sides.js) | 96 | Отверстия боковых модулей: полки, петли, ящики | `drillSides` |
-| [drill.js](../../src/core/calc/drill.js) | 72 | Сверление: проверка точки и набор соединений (конфирмат, эксцентрик, шкант, саморез, анкер) | `makeDrill` |
+| [drill-sides.js](../../src/core/calc/drill-sides.js) | 115 | Отверстия боковых модулей: полки, петли, ящики | `drillSides` |
+| [drill.js](../../src/core/calc/drill.js) | 77 | Сверление: проверка точки и набор соединений (конфирмат, эксцентрик, шкант, саморез, анкер) | `makeDrill` |
 | [holes.js](../../src/core/calc/holes.js) | 31 | Отверстия исполнения: координаты и сторона, как в таблице и на чертеже | `where`, `xy`, `groups` |
 | [index.js](../../src/core/calc/index.js) | 69 | Расчет проекта: детали, отверстия, раскрой, итоги | `WC` |
 | [json.js](../../src/core/calc/json.js) | 45 | Выгрузка model.json | `DEEP`, `json` |
@@ -31,4 +31,5 @@
 | [spare.js](../../src/core/calc/spare.js) | 96 | Применение остатков листа: запасные детали проекта и простые вещи. Каждый вариант проверен укладкой с пропилом | `spares` |
 | [swap.js](../../src/core/calc/swap.js) | 38 | Замена декоров плит: единственное место, где меняются свойства MAT и EDGE | `TONED`, `HOME`, `HOME_EDGE`, `swap`, `tooBig` |
 | [totals.js](../../src/core/calc/totals.js) | 60 | Итоги: отверстия, крепеж, резы, вес, кромка, скобы | `staplesAt`, `staples`, `totals` |
-| [variants.js](../../src/core/calc/variants.js) | 129 | Исполнения деталей: одинаковые карты отверстий объединяются | `variants` |
+| [variant-turns.js](../../src/core/calc/variant-turns.js) | 51 | Положения детали при сверлении: развороты и переворот без отражения | `turns` |
+| [variants.js](../../src/core/calc/variants.js) | 94 | Исполнения деталей: одинаковые карты отверстий объединяются | `variants` |

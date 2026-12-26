@@ -32,74 +32,81 @@ const skMove = e => {
 // ползунку нужны только стрелки, буквы управляют ходьбой
 const letter = e => e.target.type === 'range' && !/^Arrow/.test(e.code);
 
-export function initWalkInput() {
-  addEventListener(
-    'keydown',
-    e => {
-      if (
-        !state.walk ||
-        $('p-model').hidden ||
-        e.ctrlKey ||
-        e.metaKey ||
-        e.altKey ||
-        (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox' && !letter(e)) ||
-        document.querySelector('dialog[open]')
-      )
-        return;
-      if (e.key === 'Shift') keys.shift = 1;
-      const k = WK[e.code];
-      if (k) {
-        keys[k] = 1;
-        draw();
-        e.preventDefault();
-        e.stopImmediatePropagation();
-      } else if (e.code === 'Escape') {
-        tool('walk', false);
-        e.stopImmediatePropagation();
-      }
-    },
-    true,
-  );
-  addEventListener(
-    'keyup',
-    e => {
-      if (e.key === 'Shift') keys.shift = 0;
-      const k = WK[e.code];
-      if (k) keys[k] = 0;
-    },
-    true,
-  );
-  addEventListener('blur', () => {
-    for (const k in keys) keys[k] = 0;
-  });
-  cv.addEventListener('pointerdown', e => {
-    if (state.walk) {
-      lk = [e.clientX, e.clientY, e.pointerId];
-      cv.setPointerCapture(e.pointerId);
-    }
-  });
-  cv.addEventListener('pointermove', e => {
-    if (!state.walk || !lk || lk[2] !== e.pointerId) return;
-    const k = 1.15 / st.clientHeight;
-    state.walk.yaw += (e.clientX - lk[0]) * k;
-    state.walk.pit = Math.max(-1.25, Math.min(1.25, state.walk.pit + (e.clientY - lk[1]) * k));
-    lk = [e.clientX, e.clientY, e.pointerId];
+function pressKey(e) {
+  if (
+    !state.walk ||
+    $('p-model').hidden ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox' && !letter(e)) ||
+    document.querySelector('dialog[open]')
+  )
+    return;
+  if (e.key === 'Shift') keys.shift = 1;
+  const k = WK[e.code];
+  if (k) {
+    keys[k] = 1;
     draw();
-  });
-  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => (lk = null));
-  SK.addEventListener('pointerdown', e => {
-    SK.setPointerCapture(e.pointerId);
     e.preventDefault();
-    skMove(e);
-  });
+    e.stopImmediatePropagation();
+  } else if (e.code === 'Escape') {
+    tool('walk', false);
+    e.stopImmediatePropagation();
+  }
+}
+
+function releaseKey(e) {
+  if (e.key === 'Shift') keys.shift = 0;
+  const k = WK[e.code];
+  if (k) keys[k] = 0;
+}
+
+function releaseAllKeys() {
+  for (const k in keys) keys[k] = 0;
+}
+
+function lookStart(e) {
+  if (state.walk) {
+    lk = [e.clientX, e.clientY, e.pointerId];
+    cv.setPointerCapture(e.pointerId);
+  }
+}
+
+function lookMove(e) {
+  if (!state.walk || !lk || lk[2] !== e.pointerId) return;
+  const k = 1.15 / st.clientHeight;
+  state.walk.yaw += (e.clientX - lk[0]) * k;
+  state.walk.pit = Math.max(-1.25, Math.min(1.25, state.walk.pit + (e.clientY - lk[1]) * k));
+  lk = [e.clientX, e.clientY, e.pointerId];
+  draw();
+}
+
+function stickStart(e) {
+  SK.setPointerCapture(e.pointerId);
+  e.preventDefault();
+  skMove(e);
+}
+
+/* Панель прогулки: высота глаз или выход */
+function pickEye(e) {
+  const v = +e.target.dataset.eye;
+  if (v && state.walk) {
+    state.walk.eye = v;
+    eyes();
+    draw();
+  } else if (e.target.dataset.out) tool('walk', false);
+}
+
+export function initWalkInput() {
+  addEventListener('keydown', pressKey, true);
+  addEventListener('keyup', releaseKey, true);
+  addEventListener('blur', releaseAllKeys);
+  cv.addEventListener('pointerdown', lookStart);
+  cv.addEventListener('pointermove', lookMove);
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => (lk = null));
+  SK.addEventListener('pointerdown', stickStart);
   SK.addEventListener('pointermove', skMove);
   for (const t of ['pointerup', 'pointercancel']) SK.addEventListener(t, () => skTo(0, 0));
-  $('walkbar').onclick = e => {
-    const v = +e.target.dataset.eye;
-    if (v && state.walk) {
-      state.walk.eye = v;
-      eyes();
-      draw();
-    } else if (e.target.dataset.out) tool('walk', false);
-  };
+  $('walkbar').onclick = pickEye;
 }

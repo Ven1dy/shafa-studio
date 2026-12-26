@@ -10,7 +10,7 @@
 }
 .st10-s text {
   fill: var(--ink);
-  stroke: #fff;
+  stroke: var(--white);
   stroke-width: 0.7;
   paint-order: stroke;
   font-size: 2.8px;

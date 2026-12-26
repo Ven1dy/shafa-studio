@@ -35,36 +35,44 @@ export function alive(again) {
   });
 }
 
+/* Анимация записывается в state.run: halt() завершает все начатые. До своей задержки элемент стоит в первом кадре */
+function A(el, k, delay, duration, easing) {
+  const a = el.animate(k, { delay, duration, easing: easing || 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+  state.run.push(a);
+  return a;
+}
+
+/* Элементы появляются по очереди: d - задержка первого, gap - шаг, мс. После 40-го элемента задержка не растет */
+function show(l, d, gap, k) {
+  l.forEach((x, i) =>
+    A(
+      x,
+      k || [
+        { opacity: 0, transform: 'translateX(-14px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      d + Math.min(i, 40) * gap,
+      420,
+    ),
+  );
+}
+
+/* Картинка открывается слева направо, d - задержка в мс */
+function wipe(x, d) {
+  return A(
+    x,
+    [
+      { clipPath: 'inset(0 100% 0 0)', opacity: 0.4 },
+      { clipPath: 'inset(0 0 0 0)', opacity: 1 },
+    ],
+    d,
+    800,
+  );
+}
+
 function play(e, n) {
   const P = state.pages[n - 1],
     all = (q, r) => [...(r || e).querySelectorAll(q)],
-    A = (el, k, delay, duration, easing) => {
-      const a = el.animate(k, { delay, duration, easing: easing || 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-      state.run.push(a);
-      return a;
-    };
-  const show = (l, d, gap, k) =>
-      l.forEach((x, i) =>
-        A(
-          x,
-          k || [
-            { opacity: 0, transform: 'translateX(-14px)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          d + Math.min(i, 40) * gap,
-          420,
-        ),
-      ),
-    wipe = (x, d) =>
-      A(
-        x,
-        [
-          { clipPath: 'inset(0 100% 0 0)', opacity: 0.4 },
-          { clipPath: 'inset(0 0 0 0)', opacity: 1 },
-        ],
-        d,
-        800,
-      ),
     up = [
       { opacity: 0, transform: 'translateY(26px)' },
       { opacity: 1, transform: 'none' },
