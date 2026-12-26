@@ -41,6 +41,11 @@ export const Album = {
     return !!state.fl;
   },
   to,
+  /* Страница альбома по ссылке: номер относится к альбому, поэтому открытые бирки сменяются альбомом */
+  page(n) {
+    if (state.doc !== 'a') pickDoc('a');
+    to(n);
+  },
   show,
   doc: pickDoc,
 };

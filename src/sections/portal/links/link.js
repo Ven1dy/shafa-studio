@@ -61,7 +61,7 @@ export function follow(k) {
   if (t === 'film' && k.n && Film.chaps[k.n - 1]) Film.chap(k.n - 1);
   history.replaceState(null, '', '#' + t);
   route();
-  if (t === 'album' && k.n) Album.to(k.n);
+  if (t === 'album' && k.n) Album.page(k.n);
   const no = bad
     ? 'Ссылка повреждена, поэтому открыт ваш проект.'
     : k.part && !v
