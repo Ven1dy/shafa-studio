@@ -1,5 +1,6 @@
 /* Размер книги, неподвижные страницы, закладки */
 import { single, st, small, slots, leaves, left, right, last, real, shift, here, at, CLR } from './base.js';
+import { dropPeek } from './peek.js';
 import { drop } from './render.js';
 import { put } from './slots.js';
 import { done } from '../config.js';
@@ -23,6 +24,7 @@ export function layout() {
     pw = Math.max(n * 8, Math.floor((794 * z) / n) * n),
     k = pw / 794,
     ph = Math.round(1123 * k);
+  dropPeek(); // листы создаются заново, поднятый угол прежней книги забыт
   drop();
   slots.clear();
   leaves.clear();

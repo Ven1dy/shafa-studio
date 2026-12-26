@@ -1,6 +1,7 @@
 /* Клавиши, полный экран, выбор документа */
 import { press, last } from '../book/base.js';
 import { finish } from '../book/flip.js';
+import { closeBook } from '../book/render.js';
 import { turn, go } from '../book/fly.js';
 import { stop } from './dock.js';
 import { pen } from '../ink/draw.js';
@@ -24,6 +25,7 @@ const wake = () => {
 };
 
 export function pickDoc(d) {
+  stop(); // автопоказ считает развороты прежнего документа
   finish();
   flat();
   pen(false);
@@ -35,9 +37,8 @@ export function pickDoc(d) {
   $('tPop').disabled = d !== 'a';
   state.doc = d;
   state.s = 0;
-  state.want = 0; // страница из ссылки относится к прежнему документу
-  clearTimeout(state.idle); // задания таймера читают state.G
-  state.G = null;
+  state.want = 0; // номер страницы относился к прежнему документу
+  closeBook();
   state.born = false;
   wall.hidden = true;
   document.querySelectorAll('#aDoc button').forEach(q => press(q, q.dataset.d === d));
