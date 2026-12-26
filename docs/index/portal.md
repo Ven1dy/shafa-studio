@@ -23,7 +23,7 @@
 | [catalog/fix-undo.js](../../src/sections/portal/catalog/fix-undo.js) | 40 | Отмена обновления цен проекта: прежние цены хранятся, пока открыта страница | `canUndo`, `forgetPast`, `refixWithUndo`, `undoLast` |
 | [catalog/fix-view.js](../../src/sections/portal/catalog/fix-view.js) | 61 | Блок цен проекта в закупке: разметка таблицы изменений и кнопок | `fixView` |
 | [catalog/goods.js](../../src/sections/portal/catalog/goods.js) | 77 | Товары каталога: все плиты, кромка, фурнитура и работы, для которых проекту нужна цена | `keyOfRow`, `keyOfPlate`, `keyOfEdge`, `pastKeys`, `goods`, `goodOf` |
-| [catalog/load-box.js](../../src/sections/portal/catalog/load-box.js) | 44 | Каталог цен: блок "Цены из файла" - разметка, выбор и перетаскивание файла | `drawHead`, `initBox` |
+| [catalog/load-box.js](../../src/sections/portal/catalog/load-box.js) | 50 | Каталог цен: блок "Цены из файла" - разметка, выбор и перетаскивание файла | `drawHead`, `initBox` |
 | [catalog/load-view.js](../../src/sections/portal/catalog/load-view.js) | 83 | Загрузка прайса: разметка выбора колонок и таблицы сравнения цен | `columns`, `pairs` |
 | [catalog/load-want.js](../../src/sections/portal/catalog/load-want.js) | 47 | Загрузка прайса: что искать в файле для товара каталога | `wants` |
 | [catalog/load-work.js](../../src/sections/portal/catalog/load-work.js) | 119 | Загруженный прайс до переноса в каталог: строки файла, подобранные пары, отметки пользователя, запись цен | `readFile`, `match`, `choose`, `recheck`, `transfer` |
