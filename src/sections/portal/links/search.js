@@ -5,7 +5,7 @@ import { SH } from '../base.js';
 import { drawSheet } from '../tabs/cut.js';
 import { kS, progress } from '../marks.js';
 import { show3d } from '../model/groups.js';
-import { go } from './route.js';
+import { go, goThen } from './route.js';
 import { menuItems } from './search-menu.js';
 import { state } from '../state.js';
 import { Shop } from '../../shop/index.js';
@@ -42,14 +42,14 @@ const hardwareItems = () =>
     g: 'Фурнитура',
     t: h[0],
     d: h[1] + ', ' + h[2],
-    f() {
-      go('spec');
-      const y = [...document.querySelectorAll('#thard tbody tr')].find(x => x.cells[0].textContent === h[0]);
-      if (y) {
-        y.scrollIntoView({ block: 'center' });
-        y.animate([{ background: '#ffb765aa' }, { background: '#ffb76500' }], 1800);
-      }
-    },
+    f: () =>
+      goThen('spec', () => {
+        const y = [...document.querySelectorAll('#thard tbody tr')].find(x => x.cells[0].textContent === h[0]);
+        if (y) {
+          y.scrollIntoView({ block: 'center' });
+          y.animate([{ background: '#ffb765aa' }, { background: '#ffb76500' }], 1800);
+        }
+      }),
   }));
 
 export function initSearch() {

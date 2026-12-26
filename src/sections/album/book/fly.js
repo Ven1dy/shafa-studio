@@ -67,7 +67,8 @@ export function go(t, still) {
 }
 
 export const to = n => {
-  n = cl(n, 1, Math.max(1, state.pages.length));
+  // до сборки документа число страниц неизвестно: номер ограничивают render() и go() при показе
+  n = Math.max(1, state.dirty[state.doc] ? n : Math.min(n, state.pages.length));
   if (state.dirty[state.doc] || !state.G || $('p-album').hidden) {
     state.want = n;
     return;

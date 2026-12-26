@@ -1,6 +1,6 @@
 /* Разборка на детали */
 import { $, calm } from '../../../base/lib/dom.js';
-import { to } from '../input/camera.js';
+import { aim, to } from '../input/camera.js';
 import { draw } from '../render/loop.js';
 import { apply, mark } from '../input/select.js';
 import { O, C } from '../render/stage.js';
@@ -49,7 +49,9 @@ export function burst() {
     if (state.cut) tool('cut', false);
     mark(null);
     state.onPick(null);
-    state.from = [C.position.clone(), O.target.clone()];
+    /* Ракурс для возврата после сборки. Повторное нажатие во время разборки оставляет ракурс первого.
+       Во время перелета (первый показ сцены, возврат после сборки) запоминается его цель, а не точка на пути */
+    if (!(state.anim && state.anim.b && state.from)) state.from = aim();
     const f = far();
     to(f[0], f[1], false, 2600);
   } else {
