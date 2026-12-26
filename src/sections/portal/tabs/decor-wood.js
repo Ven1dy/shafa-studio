@@ -1,4 +1,4 @@
-/* Плиты на замену: древесные декоры, цены Kronas из поиска */
+/* Плиты на замену: древесные декоры, цены Kronas из прайса, дата - SEEN в prices.js */
 
 const K = 'https://kronas.com.ua/',
   PLATE = 'plitnye-materialy-i-uslugi-77/ldsp-78/',
@@ -19,7 +19,6 @@ export const WOOD = [
     3557,
     KRONO + 'k003-pw-dub-kraft-zolotoj-2800x2070x18',
     '#c0976a',
-    { also: '3292' },
   ],
   [
     'k004',
@@ -27,7 +26,7 @@ export const WOOD = [
     'K004 Дуб табачный',
     BIG,
     '121617',
-    2576,
+    3721,
     K + 'ua/' + PLATE + 'kronospan/ldsp-kronospan-k004-pw-dub-kraft-tabakko-2800x2070x18',
     '#7d5f49',
   ],
@@ -37,10 +36,9 @@ export const WOOD = [
     'K365 Дуб Эвок',
     BIG,
     '137908',
-    3470,
+    3557,
     KRONO + 'k365-pw-dub-evok-pribrezhnyj-2800x2070x18',
     '#b9a48a',
-    { also: '2890' },
   ],
   [
     'h1334',
@@ -48,10 +46,9 @@ export const WOOD = [
     'H1334 Дуб Сорано',
     BIG,
     '01354',
-    3444.5,
+    2903.6,
     EGGER_UA + 'h1334-st9-dub-sorano-naturalnyj-svetlyj',
     '#d2bc9b',
-    { also: '2903,60' },
   ],
   [
     'h3303',
@@ -59,7 +56,7 @@ export const WOOD = [
     'H3303 Дуб Гамильтон',
     BIG,
     '24735',
-    4850,
+    5728.8,
     EGGER_UA + 'h3303-st10-dub-gamilton-naturalnyj',
     '#c5a57b',
   ],
@@ -72,6 +69,6 @@ export const WOOD = [
     1359,
     SWISS_UA + 'swisspan-natur-1505/dub-arkanzas-temniy-22479',
     '#5c483a',
-    { note: 'распродажа', also: '2095' },
+    { note: 'нет в прайсе, цена из поиска', also: '2095' },
   ],
 ];

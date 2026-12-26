@@ -7,7 +7,8 @@ import { compare } from '../compare/view.js';
 import { buyList } from './buy-list.js';
 import { ownKey } from './jobs.js';
 import { initJobs, showJobs } from './jobs-view.js';
-import { MORE, SEEN } from './prices.js';
+import { MORE } from './prices-more.js';
+import { SEEN } from './prices.js';
 import { Store } from '../../../base/store/index.js';
 
 const pend = {};
