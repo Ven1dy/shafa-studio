@@ -23,7 +23,9 @@ export function initShelvesButtons() {
     state.edit.sel = [s, j];
     edSave(w);
   });
+  // панель скрыта вне правки полок, но нажатие из скрипта доходит и до скрытой кнопки
   $('shDel').onclick = () => {
+    if (!state.edit) return;
     kSave();
     const [s, i] = state.edit.sel;
     if (state.edit.S[s].length <= SF.min) return;
@@ -34,6 +36,7 @@ export function initShelvesButtons() {
     edSave(w);
   };
   $('shUndo').onclick = () => {
+    if (!state.edit) return;
     kSave();
     const w = state.edit.hist.pop();
     if (w) {
@@ -42,12 +45,14 @@ export function initShelvesButtons() {
     }
   };
   $('shBase').onclick = () => {
+    if (!state.edit) return;
     kSave();
     const w = copyS();
     state.edit.S = [WC.SH0.slice(), WC.SH0.slice()];
     edSave(w);
   };
   $('shBoth').onchange = e => {
+    if (!state.edit) return;
     kSave();
     state.edit.both = e.target.checked;
     if (state.edit.both) {

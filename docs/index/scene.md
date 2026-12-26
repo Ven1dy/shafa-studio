@@ -13,7 +13,7 @@
 | [input/pointer.js](../../src/three/scene/input/pointer.js) | 45 | Поиск детали под указателем | `ray`, `cv`, `dn`, `hitAt`, `initPointer` |
 | [input/select.js](../../src/three/scene/input/select.js) | 66 | Видимость и выделение деталей | `apply`, `hl`, `mark` |
 | [input/views.js](../../src/three/scene/input/views.js) | 38 | Готовые ракурсы | `go`, `initViews` |
-| [load/mode.js](../../src/three/scene/load/mode.js) | 89 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
+| [load/mode.js](../../src/three/scene/load/mode.js) | 92 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
 | [load/view.js](../../src/three/scene/load/view.js) | 118 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
 | [make.js](../../src/three/scene/make.js) | 143 | Создание сцены: порядок запуска модулей | `make` |
 | [parts/boom.js](../../src/three/scene/parts/boom.js) | 107 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
@@ -29,7 +29,7 @@
 | [render/shot-keep.js](../../src/three/scene/render/shot-keep.js) | 93 | Состояние сцены до снимка и его возврат | `rememberStage`, `restoreStage` |
 | [render/shot.js](../../src/three/scene/render/shot.js) | 103 | Снимки: PNG для пользователя и кадры для альбома | `photo`, `poseStage`, `pickParts` |
 | [render/stage.js](../../src/three/scene/render/stage.js) | 34 | Рендер, сцена, камера и управление мышью | `st`, `R`, `S`, `C`, `O`, `vis`, `open`, `hidden`, `tint`, `initStage` |
-| [shelves/buttons.js](../../src/three/scene/shelves/buttons.js) | 62 | Правка полок: кнопки панели | `initShelvesButtons` |
+| [shelves/buttons.js](../../src/three/scene/shelves/buttons.js) | 67 | Правка полок: кнопки панели | `initShelvesButtons` |
 | [shelves/edit.js](../../src/three/scene/shelves/edit.js) | 80 | Правка полок: перемещение и сохранение | `copyS`, `mirror`, `edMove`, `edSave`, `grab`, `drop` |
 | [shelves/keys.js](../../src/three/scene/shelves/keys.js) | 59 | Правка полок: клавиатура | `kSave`, `initShelvesKeys` |
 | [shelves/mode.js](../../src/three/scene/shelves/mode.js) | 86 | Правка полок: вход, выход, камера | `shelfOn`, `initShelvesMode` |
@@ -43,6 +43,6 @@
 | [tools/paint.js](../../src/three/scene/tools/paint.js) | 65 | Примерка декора: только в 3D | `look`, `base`, `paint`, `wear`, `rebase`, `initPaint` |
 | [tools/tags.js](../../src/three/scene/tools/tags.js) | 64 | Подписи групп в разобранном виде | `tags`, `initTags` |
 | [tools/tape.js](../../src/three/scene/tools/tape.js) | 130 | Рулетка: две точки с прилипанием | `TG`, `px`, `snap`, `tapeUI`, `initTape` |
-| [tools/tools.js](../../src/three/scene/tools/tools.js) | 128 | Переключение инструментов 3D | `IS`, `tool`, `initTools` |
+| [tools/tools.js](../../src/three/scene/tools/tools.js) | 131 | Переключение инструментов 3D | `IS`, `tool`, `initTools` |
 | [tools/walk-input.js](../../src/three/scene/tools/walk-input.js) | 109 | Управление прогулкой: клавиши, взгляд, джойстик | `initWalkInput` |
 | [tools/walk.js](../../src/three/scene/tools/walk.js) | 125 | Прогулка по комнате | `keys`, `WK`, `walkOn`, `walkOff`, `eyes`, `stride` |

@@ -11,7 +11,7 @@ export function enterPage(e) {
   stop();
   const n = parseInt(e.target.value, 10);
   if (n) to(n);
-  if (!state.fl && state.G) place();
+  if (state.G && !state.fl) place();
   e.target.blur();
 }
 
@@ -22,7 +22,7 @@ export function selectNumber(e) {
 /* Уменьшенная страница над ползунком: i - разворот под ползунком, n - его страница, правая, если она есть */
 export function showPeek(e) {
   stop();
-  if (!state.G) return; // альбом еще собирается, разворотов нет
+  if (!state.G) return;
   const i = +e.target.value,
     n = real(right(i)) ? right(i) : left(i),
     p = $('aPeek'),

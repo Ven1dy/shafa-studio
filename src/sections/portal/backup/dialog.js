@@ -87,6 +87,7 @@ export function initBackup() {
   $('bkX').onclick = () => $('bk').close();
   $('bk').addEventListener('close', () => (loaded = null));
   $('bkUndo').onclick = () => {
+    if (!undo) return; // кнопка скрыта, пока нет загрузки для отмены
     Store.put(undo);
     undo = null;
     $('bkUndo').hidden = true;

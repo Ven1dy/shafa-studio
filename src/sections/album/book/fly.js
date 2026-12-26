@@ -66,13 +66,14 @@ export function go(t, still) {
   fly(begin(t));
 }
 
+/* Переход к странице n. Пока альбом не собран, число страниц неизвестно: номер сохраняется как есть,
+   а пределы применяет render() после сборки */
 export const to = n => {
-  n = cl(n, 1, Math.max(1, state.pages.length));
   if (state.dirty[state.doc] || !state.G || $('p-album').hidden) {
-    state.want = n;
+    state.want = Math.max(1, n);
     return;
   }
-  go(at(n));
+  go(at(cl(n, 1, Math.max(1, state.pages.length))));
 };
 
 export const turn = d => {

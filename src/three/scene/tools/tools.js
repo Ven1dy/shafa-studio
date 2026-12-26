@@ -7,6 +7,7 @@ import { doorsOpen, sync } from '../parts/doors.js';
 import { tip } from '../input/hover.js';
 import { loadOn } from '../load/mode.js';
 import { draw } from '../render/loop.js';
+import { size } from '../render/resize.js';
 import { base } from './paint.js';
 import { fill } from '../parts/rebuild.js';
 import { apply } from '../input/select.js';
@@ -63,8 +64,10 @@ function switchCut(on) {
     state.bs = 0;
   }
   setCut(on ? 'x' : null);
-  if (on) lookCut();
-  else go(state.view);
+  if (on) {
+    size(); // первый расчет размера ставит общий ракурс, ракурс разреза должен идти после него
+    lookCut();
+  } else go(state.view);
 }
 
 function switchXray(on) {

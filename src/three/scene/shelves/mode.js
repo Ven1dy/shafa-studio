@@ -77,7 +77,7 @@ const sideUI = () =>
 export function initShelvesMode() {
   $('shSide').onclick = e => {
     const s = e.target.dataset.sd;
-    if (!s) return;
+    if (!s || !state.edit) return;
     kSave();
     state.edit.sel = [+s, Math.min(state.edit.sel[1], state.edit.S[+s].length - 1)];
     edCam();

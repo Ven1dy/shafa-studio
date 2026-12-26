@@ -8,7 +8,7 @@
 | [accept/card.js](../../src/sections/portal/accept/card.js) | 129 | Приемка: поля фактических размеров в карточке детали | `factCard`, `openFact`, `openNext`, `syncFact`, `initAcceptCard` |
 | [accept/facts.js](../../src/sections/portal/accept/facts.js) | 43 | Приемка: запись фактических размеров каждой детали и подсчет проверенных | `factKey`, `readFact`, `writeFact`, `readAll`, `countFacts`, `partName` |
 | [backup/data.js](../../src/sections/portal/backup/data.js) | 58 | Копия данных: формат файла, проверка при чтении, список изменений | `makeFile`, `readFile`, `changes`, `inverse`, `kinds` |
-| [backup/dialog.js](../../src/sections/portal/backup/dialog.js) | 95 | Копия данных: сохранение в файл, окно загрузки, возврат прежних данных | `initBackup` |
+| [backup/dialog.js](../../src/sections/portal/backup/dialog.js) | 96 | Копия данных: сохранение в файл, окно загрузки, возврат прежних данных | `initBackup` |
 | [base.js](../../src/sections/portal/base.js) | 6 | Общее для разделов: вкладки, список листов | `TABS`, `SH` |
 | [calc.js](../../src/sections/portal/calc.js) | 110 | Пересчет проекта и обновление всех разделов | `calc` |
 | [compare/cases.js](../../src/sections/portal/compare/cases.js) | 56 | Сравнение вариантов: сохраненные размеры и стоимость каждого варианта | `cases`, `keepCase`, `count` |
@@ -27,7 +27,7 @@
 | [links/link.js](../../src/sections/portal/links/link.js) | 139 | Ссылка на текущее место и переход по ней | `follow`, `share`, `initLink` |
 | [links/part-card.js](../../src/sections/portal/links/part-card.js) | 125 | Карточка детали по QR-коду | `openCard`, `sheetOf`, `initPartCard` |
 | [links/route.js](../../src/sections/portal/links/route.js) | 50 | Переход между разделами | `route`, `go`, `sw`, `initRoute` |
-| [links/search-menu.js](../../src/sections/portal/links/search-menu.js) | 102 | Поиск: строки разделов, инструментов и файлов | `menuItems` |
+| [links/search-menu.js](../../src/sections/portal/links/search-menu.js) | 107 | Поиск: строки разделов, инструментов и файлов | `menuItems` |
 | [links/search.js](../../src/sections/portal/links/search.js) | 67 | Поиск: разделы, детали, листы, инструменты, фурнитура | `initSearch` |
 | [marks.js](../../src/sections/portal/marks.js) | 67 | Отметки работ и ход выполнения | `kS`, `kPart`, `kV`, `kA`, `press`, `chapKey`, `progress` |
 | [mix.js](../../src/sections/portal/mix.js) | 61 | Состав шкафа в настройках: запись, чтение, описание словами | `mixOf`, `packMix`, `unpackMix`, `readMix`, `saveMix`, `usual`, `mixText`, `mixLine` |

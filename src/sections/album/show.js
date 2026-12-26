@@ -44,7 +44,7 @@ export async function show() {
     return;
   }
   size = st.clientWidth + 'x' + (small() ? 0 : st.clientHeight);
-  // страница из state.want ждет, пока книге не найдется место: ее покажет наблюдатель размера
+  // страница из state.want остается до следующего показа, если книгу не удалось разместить
   if (render(state.want)) state.want = 0;
 }
 
@@ -53,7 +53,7 @@ export function initShow() {
     const z = st.clientWidth + 'x' + (small() ? 0 : st.clientHeight);
     if (state.dirty[state.doc] || $('p-album').hidden || !st.clientWidth || (z === size && state.G)) return;
     size = z;
-    const n = state.want || (state.G ? right(state.s) : 1);
+    const n = state.G ? right(state.s) : state.want || 1;
     if (state.tl && state.tl < 1) {
       state.tl = popped ? 1 : 0;
       cancelAnimationFrame(popRaf);

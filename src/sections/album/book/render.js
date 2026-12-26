@@ -33,11 +33,11 @@ export function lower() {
   [...state.G.el.querySelectorAll('.cs')].forEach(c => (c.style.opacity = 0));
 }
 
-/* Строит книгу и показывает страницу n, без n - прежний разворот. Возвращает false, если книге нет места: тогда
-   state.G не меняется, а номер разворота считать не по чему */
-export function render(n) {
+/* page - номер страницы, которую нужно открыть; без него остается текущий разворот.
+   Возвращает false, если у книги нет размера (раздел скрыт): state.G при этом не меняется */
+export function render(page) {
   if (!layout()) return false;
-  if (n) state.s = at(n);
+  if (page) state.s = at(page);
   state.s = cl(state.s, 0, last());
   place();
   if (!state.born) rise();
@@ -49,7 +49,7 @@ export function render(n) {
 export function ahead() {
   // соседние листы готовятся заранее, пока книга лежит спокойно
   clearTimeout(state.idle);
-  // анимация появления книги вызывает ahead() по окончании, книга к этому времени может быть снята
+  // без state.G книги на экране нет: вызов приходит из onfinish анимации появления после смены документа
   if (!state.G || state.zoom || calm.matches) return;
   const jobs = [];
   const R = i => () => {

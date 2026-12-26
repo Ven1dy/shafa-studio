@@ -82,8 +82,11 @@ export function initLoadMode() {
         draw();
       };
   $('ldX').onclick = () => tool('load', false);
-  // режим включают и из поиска в другом разделе: отложенный ракурс выставляется, когда окно сцены получит размер
+  // отложенный ракурс выставляется, когда окно сцены получит размер. Первый вызов size() ставит общий ракурс,
+  // поэтому он идет раньше frame() при любом порядке наблюдателей размера
   new ResizeObserver(() => {
-    if (state.load && unframed) frame();
+    if (!state.load || !unframed) return;
+    size();
+    frame();
   }).observe(st);
 }

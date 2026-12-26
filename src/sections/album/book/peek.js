@@ -52,7 +52,7 @@ function drive(F) {
 
 function raise(f) {
   side = null;
-  if (!allowed(f)) return;
+  if (!state.G || !allowed(f)) return;
   const F = begin(f ? state.s + 1 : state.s - 1, true);
   F.base = LIFT; // до этой высоты движется только лист, книга стоит
   F.aim = LIFT;
