@@ -11,11 +11,14 @@ const off = q =>
   ((state.edit || state.load) && ['glux', 'doors'].includes(q.layer)) ||
   (state.load && ['sh', 'sn', 'p2', 'cf', 'handle'].includes(q.code));
 
+// глухой фасад, боковина за ним и открытые двери закрывают полки и ящики: щелчок проходит сквозь них
+const through = q => state.where && (q.layer === 'doors' || ['fix', 'nak'].includes(q.code));
+
 export function apply() {
   state.kOn = state.bs > 0.02 && !state.lin;
   for (const m of state.items) {
     const u = m.userData,
-      on = !state.sel || !state.ghost || state.sel.includes(m);
+      on = !through(u.q) && (!state.sel || !state.ghost || state.sel.includes(m));
     m.visible = vis[u.q.layer] !== false && !hidden.has(m) && !off(u.q);
     m.material = state.sel && state.sel.includes(m) ? u.hl : !on ? gh : state.xray ? XM[u.q.mat] : u.mt;
     m.castShadow = on && !state.xray;

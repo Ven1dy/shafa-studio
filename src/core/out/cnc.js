@@ -54,7 +54,7 @@ export function part(v, face) {
 }
 
 export function sheet(s, k) {
-  const m = WC.MAT[k];
+  const m = WC.size(s, k);
   return dxf(m.L, m.W, d => {
     d.poly('SHEET', 8, [
       [0, 0],
@@ -113,7 +113,8 @@ export function cnc(b, sheets) {
     sheets[k].forEach((s, i) => {
       const d = WC.MAT[k].decor,
         plate = d ? `${{ F: 'fasad', B: 'korpus', D: 'panel' }[k]}_${d.id}` : HOME_FILE[k],
-        n = `raskroy/${plate}_${i + 1}.dxf`;
+        own = s.piece,
+        n = `raskroy/${plate}_${own ? `obrezok_${own.no}_${own.L}x${own.W}` : i + 1}.dxf`;
       F.push([n, sheet(s, k)]);
     });
   F.push([

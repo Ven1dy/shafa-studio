@@ -29,6 +29,9 @@ const skMove = e => {
   skTo(x / n, y / n);
 };
 
+// ползунку нужны только стрелки, буквы управляют ходьбой
+const letter = e => e.target.type === 'range' && !/^Arrow/.test(e.code);
+
 function pressKey(e) {
   if (
     !state.walk ||
@@ -36,7 +39,7 @@ function pressKey(e) {
     e.ctrlKey ||
     e.metaKey ||
     e.altKey ||
-    (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox') ||
+    (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox' && !letter(e)) ||
     document.querySelector('dialog[open]')
   )
     return;

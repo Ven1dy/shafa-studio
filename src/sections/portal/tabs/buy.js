@@ -110,7 +110,7 @@ export function initBuy() {
   });
   $('bCopy').onclick = async () => {
     let g = '';
-    const t = state.BUY.filter(x => !/^job/.test(x.id) && !Store.has('buy-' + x.id))
+    const t = state.BUY.filter(x => x.q && !/^job/.test(x.id) && !Store.has('buy-' + x.id))
       .map(x => `${x.g !== g ? `\n${(g = x.g)}\n` : ''}- ${x.n}: ${x.q} ${x.u}`)
       .join('\n')
       .trim();

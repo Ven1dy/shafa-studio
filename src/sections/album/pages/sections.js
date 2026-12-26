@@ -10,12 +10,15 @@ import { Draw } from '../../../view/draw/index.js';
 import { esc, nf, f1, pl } from '../../../base/lib/format.js';
 import { Scene } from '../../../three/scene/index.js';
 
+// число покупных листов и своих обрезков
+const plates = S => [S.filter(q => !q.s.piece).length, S.filter(q => q.s.piece).length];
+
 /* Обложка, содержание и общий вид */
 export function firstPages(b, T, S, im) {
   add(
     '',
     'Обложка',
-    `<img src="${Scene.shot('room', 794, 760, { furn: 1, cam: [3700, 1750, 4900], at: [980, 1230, 500] })}" alt=""><div class="ct"><h2>Гардероб в нишу</h2><p>Альбом чертежей: ${pl(T.pcs, 'деталь', 'детали', 'деталей')}, ${pl(S.length, 'лист', 'листа', 'листов')}, ${pl(T.drilled, 'отверстие', 'отверстия', 'отверстий')}. Ниша ${b.p.niche} мм.</p></div><div class="bandm">${band()}</div>`,
+    `<img src="${Scene.shot('room', 794, 760, { furn: 1, cam: [3700, 1750, 4900], at: [980, 1230, 500] })}" alt=""><div class="ct"><h2>Гардероб в нишу</h2><p>Альбом чертежей: ${pl(T.pcs, 'деталь', 'детали', 'деталей')}, ${WC.countText(...plates(S))}, ${pl(T.drilled, 'отверстие', 'отверстия', 'отверстий')}. Ниша ${b.p.niche} мм.</p></div><div class="bandm">${band()}</div>`,
     { cover: 1 },
   );
   add('', 'Содержание', '');
@@ -58,7 +61,7 @@ export function materialPages(T) {
           T.cuts.map(c => [
             WC.MAT[c.k].short,
             WC.MAT[c.k].L + ' x ' + WC.MAT[c.k].W,
-            c.sheets,
+            c.sheets + (c.own ? ` и своих обрезков ${c.own}` : ''),
             Math.round(c.used * 100) + ' %',
             c.cuts,
             nf(c.len),
@@ -97,7 +100,8 @@ export function sheetPages(b, S) {
   state.lst = {};
   b.variants.forEach(v => v.ids.forEach(i => (pool[v.n] = pool[v.n] || []).push(i)));
   S.forEach(({ k, i, s }) => {
-    const m = WC.MAT[k],
+    const m = WC.size(s, k),
+      cut = WC.trims(s) ? ['обрезка края 10 мм', ', резы 1-4 обрезают край'] : ['край не обрезается', ''],
       c = {},
       own = s.put
         .slice()
@@ -106,13 +110,13 @@ export function sheetPages(b, S) {
     s.put.forEach(q => (c[q.n] = (c[q.n] || 0) + 1));
     add(
       'Раскрой',
-      `${m.short}, лист ${i + 1}`,
+      WC.sheetName({ k, i, s }),
       bk(
-        `<span>${esc(m.name)}, ${m.L} x ${m.W} мм</span>${mkb(state.D.key && state.D.key.cut({ k, i, s }), 'Распилено')}`,
+        `<span>${esc(WC.MAT[k].name)}, ${s.piece ? 'свой обрезок ' : ''}${m.L} x ${m.W} мм</span>${mkb(state.D.key && state.D.key.cut({ k, i, s }), 'Распилено')}`,
         svg(`-6 -6 ${m.L + 12} ${m.W + 12}`, Draw.sheet(s, k, { order: true })) +
           seal(state.D.key && state.D.key.cut({ k, i, s }), 'Распилено'),
       ) +
-        `<p>Занято ${Math.round(s.used * 100)} %, резов ${s.cuts.length}, пропил 4 мм, обрезка края 10 мм. Цифра в круге: номер реза, резы 1-4 обрезают край. Размеры пильные.</p>` +
+        `<p>Занято ${Math.round(s.used * 100)} %, резов ${s.cuts.length}, пропил 4 мм, ${cut[0]}. Цифра в круге: номер реза${cut[1]}. Размеры пильные.</p>` +
         tbn(
           ['№', 'Деталь', 'Пильный, мм', 'Готовый, мм', 'Шт.'],
           Object.keys(c).map(n => {

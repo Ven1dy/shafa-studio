@@ -72,7 +72,7 @@ export function card(k, id, x) {
       `<p class="warn">Не помещается на лист: ${l.map(r => `№${r.n} ${esc(r.name)}`).join(', ')}. ${t}</p>`;
   return `<div class="dv"><label for="dv-${k}"><i class="sw m-${k}"></i>${TITLE[k]}</label><select id="dv-${k}">${options(k, id)}</select>${big.length && m.decor ? warn(big, 'Замените плиту: раскрой проекта неверен.') : ''}${
     !x
-      ? `<p class="mut small">Сейчас ${esc(m.short)}: ${pl(state.sheets[k].length, 'лист', 'листа', 'листов')}, ${price(row) ? mon(price(row)) + ' за лист' : NONE}.</p>`
+      ? `<p class="mut small">Сейчас ${esc(m.short)}: ${pl(WC.bought(state.sheets[k]).length, 'лист', 'листа', 'листов')}, ${price(row) ? mon(price(row)) + ' за лист' : NONE}.</p>`
       : x.big.length
         ? warn(x.big, 'Выберите плиту с большим листом.')
         : table(x) + notes(x)

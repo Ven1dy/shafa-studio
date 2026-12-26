@@ -34,7 +34,9 @@ export function rememberStage(name) {
       tint: Object.assign({}, tint),
       tape: state.tape,
       load: state.load,
+      where: state.where,
       ev: state.ev,
+      sky: state.sky,
       split: state.split,
       fov: C.fov,
       hidden: [...hidden],
@@ -54,6 +56,7 @@ export function restoreStage(keep, led0, ed0, pk) {
   }
   state.edit = ed0;
   state.load = keep.load;
+  state.where = keep.where;
   state.cur = keep.cur;
   state.boom = keep.boom;
   state.bs = keep.bs;
@@ -69,7 +72,10 @@ export function restoreStage(keep, led0, ed0, pk) {
   state.tape = keep.tape;
   if (keep.things) fill(true);
   keep.hidden.forEach(m => hidden.add(m));
-  if (keep.ev) setEve(keep.ev);
+  if (keep.ev || keep.sky) {
+    state.sky = keep.sky;
+    setEve(keep.ev);
+  }
   state.led = led0;
   state.split = keep.split;
   C.fov = keep.fov;

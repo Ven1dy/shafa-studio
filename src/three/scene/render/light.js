@@ -3,6 +3,7 @@ import { FX } from '../../../base/fx/index.js';
 import { LT, lamp, lamp2, day, M, DS, root } from './materials.js';
 import { bg } from './resize.js';
 import { S } from './stage.js';
+import { skyLight, skyPart } from '../sun/sky.js';
 import { state } from '../state.js';
 
 export function setEve(v) {
@@ -13,9 +14,10 @@ export function setEve(v) {
   lamp.intensity = 0.62 * e;
   lamp2.intensity = 0.5 * e;
   for (const k in day) {
-    M[k].envMapIntensity = day[k] * (1 - 0.78 * e);
+    M[k].envMapIntensity = day[k] * (1 - 0.78 * e) * skyPart();
     if (DS.mats.includes(k)) DS.M[k].envMapIntensity = M[k].envMapIntensity;
   }
+  skyLight(e);
   bg();
 }
 

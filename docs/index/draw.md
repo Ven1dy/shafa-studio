@@ -9,4 +9,4 @@
 | [part-axes.js](../../src/view/draw/part-axes.js) | 43 | Карта отверстий: координаты отверстий на осях длины и ширины | `axes` |
 | [part.js](../../src/view/draw/part.js) | 93 | Карта отверстий детали | `part` |
 | [pattern.js](../../src/view/draw/pattern.js) | 18 | Рисунок дуба для SVG | `initPattern` |
-| [sheet.js](../../src/view/draw/sheet.js) | 33 | Чертеж листа раскроя | `sheet` |
+| [sheet.js](../../src/view/draw/sheet.js) | 35 | Чертеж листа раскроя | `sheet` |

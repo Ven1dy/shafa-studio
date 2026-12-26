@@ -18,29 +18,32 @@ export const cross = (a, b, gap) =>
   a.y < b.y + b.h + gap - EPS &&
   b.y < a.y + a.h + gap - EPS;
 
-/* Повторяет резы по порядку: каждый рез проходит целиком через один кусок. Деталь к резу done отделена, остатки равны free */
-export function sawSheet(s, m) {
-  const bad = [];
-  let list = [{ x: WC.TRIM, y: WC.TRIM, w: m.L - 2 * WC.TRIM, h: m.W - 2 * WC.TRIM }];
+/* Повторяет резы по порядку: каждый рез проходит целиком через один кусок. Деталь к резу done отделена, остатки равны free.
+   trim - обрезка края, 0 у обрезка с чистой кромкой */
+export function sawSheet(s, m, trim = WC.TRIM) {
+  const bad = [],
+    first = trim ? 4 : 0;
+  let list = [{ x: trim, y: trim, w: m.L - 2 * trim, h: m.W - 2 * trim }];
   const ready = n =>
     s.put
       .filter(q => q.done === n)
       .forEach(q => list.some(r => same(r, q)) || bad.push(`№${q.n} не отделена резом ${n}`));
-  if (s.cuts.slice(0, 4).some(c => !c.trim) || s.cuts.slice(4).some(c => c.trim)) bad.push('обрезка края не первая');
-  ready(4);
-  s.cuts.slice(4).forEach((c, i) => {
+  if (s.cuts.slice(0, first).some(c => !c.trim) || s.cuts.slice(first).some(c => c.trim))
+    bad.push('обрезка края не первая');
+  ready(first);
+  s.cuts.slice(first).forEach((c, i) => {
     const r = list.find(p =>
       c.v
         ? near(p.y, c.y) && near(p.h, c.len) && c.x > p.x && c.x < p.x + p.w
         : near(p.x, c.x) && near(p.w, c.len) && c.y > p.y && c.y < p.y + p.h,
     );
-    if (!r) return bad.push(`рез ${i + 5} не проходит насквозь`);
+    if (!r) return bad.push(`рез ${i + first + 1} не проходит насквозь`);
     const a = c.v ? c.x - r.x : c.y - r.y,
       z = (c.v ? r.w : r.h) - a - WC.KERF;
     list = list.filter(p => p !== r);
     list.push(c.v ? { ...r, w: a } : { ...r, h: a });
     if (z > 0) list.push(c.v ? { ...r, x: c.x + WC.KERF, w: z } : { ...r, y: c.y + WC.KERF, h: z });
-    ready(i + 5);
+    ready(i + first + 1);
   });
   const wide = f => f.w > EPS && f.h > EPS, // полоса нулевой ширины появляется от округления
     rest = list.filter(r => wide(r) && !s.put.some(q => same(r, q))),

@@ -17,7 +17,11 @@ export function doorButtons() {
   const D = DR();
   $('bDoors').hidden = !state.b.p.doors;
   $('bDraw').hidden = !D.length;
-  for (const id in open) if (/^s/.test(id) && !D.includes(id)) delete open[id];
+  for (const id in open)
+    if (/^s/.test(id) && !D.includes(id)) {
+      delete open[id];
+      delete state.cur[id]; // иначе ящик вернется в шкаф выдвинутым
+    }
   sync();
 }
 

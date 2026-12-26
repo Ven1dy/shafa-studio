@@ -1,24 +1,16 @@
 /* Поиск: строки разделов, инструментов и файлов */
 import { $ } from '../../../base/lib/dom.js';
 import { share } from './link.js';
-import { go } from './route.js';
+import { go, inModel } from './route.js';
 import { openSurvey } from '../survey/dialog.js';
 import { Scene } from '../../../three/scene/index.js';
 
-// инструмент 3D-модели: кнопка нажимается, только если инструмент выключен.
-// Раздел становится видимым в обработчике hashchange, до этого у сцены нет размера для расчета камеры
+// инструмент 3D-модели: кнопка нажимается, только если инструмент выключен
 const toolItem = (k, t) => ({
   g: 'Инструмент',
   t,
   d: '3D-модель',
-  f() {
-    const press = () => {
-      if (!Scene.is(k)) $('tools').querySelector(`[data-t=${k}]`).click();
-    };
-    go('model');
-    if ($('p-model').hidden) addEventListener('hashchange', press, { once: true });
-    else press();
-  },
+  f: () => inModel(() => Scene.is(k) || $('tools').querySelector(`[data-t=${k}]`).click()),
 });
 
 const sectionItems = () => [
@@ -84,7 +76,9 @@ const toolItems = () => [
   },
   toolItem('led', 'Подсветка'),
   toolItem('eve', 'Вечерний свет'),
+  toolItem('sun', 'Солнце: время суток'),
   toolItem('things', 'Вещи в шкафу'),
+  toolItem('where', 'Где что лежит'),
   toolItem('tape', 'Рулетка'),
   toolItem('cut', 'Разрез'),
   toolItem('xray', 'Рентген, крепеж'),

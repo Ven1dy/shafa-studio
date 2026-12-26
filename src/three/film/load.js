@@ -3,6 +3,7 @@ import { K } from './bridge.js';
 import { M, ln, root, FM, pins, S, DS } from './stage/stage.js';
 import { state } from './state.js';
 import { STEPS } from './steps.js';
+import { WC } from '../../core/calc/index.js';
 import { Mats } from '../../view/mats/index.js';
 import { Movie } from '../movie/index.js';
 
@@ -49,17 +50,11 @@ function makeParts(cnt) {
 }
 
 /* Крепеж и шаг, на котором он вставляется */
-function makeJoints(code, find) {
+function makeJoints(code) {
   for (const j of state.b.joints) {
-    const a = byId[j.a],
-      c = byId[j.b];
-    let s = Math.max(a.add, c.add);
+    const a = byId[j.a];
     const ca = code(j.a),
-      cb = code(j.b);
-    if (j.kind === 'anchor') s = find(ca);
-    else if (ca === 'st' && cb === 'b2') s = find('st');
-    else if (ca === 'kf1' && cb === 'mt') s = find('kf1');
-    else if (j.kind === 'runner') s = ca === 'ns' ? STEPS.findIndex(q => q.add && q.add.nds) : find('ds');
+      s = WC.jointStep(STEPS, j.kind, ca, code(j.b));
     const gk = {
         conf: 'conf',
         mini: 'mini',
@@ -113,9 +108,8 @@ export function load() {
   Mats.dress(M);
   makeParts(cnt);
   state.ms.forEach(m => (m.userData.n = cnt[m.userData.add]));
-  const code = i => byId[i].q.code,
-    find = c => STEPS.findIndex(s => s.move && s.move.includes(c));
-  makeJoints(code, find);
+  const code = i => byId[i].q.code;
+  makeJoints(code);
   state.rm = Mats.room(state.b, DS.M);
   S.add(state.rm.all);
   if (!state.mv) {

@@ -14,8 +14,8 @@ export function buyList(T, hard) {
       id: 'mat-' + x.k,
       g: 'Плиты',
       n: WC.MAT[x.k].name,
-      w: `${WC.MAT[x.k].L} x ${WC.MAT[x.k].W} мм, ${WC.MAT[x.k].use}`,
-      q: x.sheets,
+      w: `${WC.MAT[x.k].L} x ${WC.MAT[x.k].W} мм, ${WC.MAT[x.k].use}${x.own ? `. Своих обрезков в раскрое: ${x.own}` : ''}`,
+      q: x.sheets, // покупные листы, без своих обрезков
       u: 'лист',
     })),
     ...T.edges.map(e => ({ id: 'edge-' + e.k, g: 'Кромка', n: e.name, w: 'с запасом 10 %', q: e.buy, u: 'м' })),

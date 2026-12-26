@@ -1,4 +1,4 @@
-/* Поиск: разделы, детали, листы, инструменты, фурнитура */
+/* Поиск: разделы, детали, листы, инструменты, фурнитура, вещи */
 import { WC } from '../../../core/calc/index.js';
 import { pl, f1 } from '../../../base/lib/format.js';
 import { SH } from '../base.js';
@@ -9,11 +9,12 @@ import { go } from './route.js';
 import { menuItems } from './search-menu.js';
 import { state } from '../state.js';
 import { Shop } from '../../shop/index.js';
+import { whereFound } from '../where/found.js';
 
 const sheetItems = () =>
   SH().map((q, i) => ({
     g: 'Лист',
-    t: `Режим цеха: ${WC.MAT[q.k].short}, лист ${q.i + 1}`,
+    t: `Режим цеха: ${WC.sheetName(q)}`,
     d: `${pl(q.s.cuts.length, 'рез', 'реза', 'резов')}, ${pl(q.s.put.length, 'деталь', 'детали', 'деталей')}`,
     f() {
       state.curS = i;
@@ -62,6 +63,6 @@ export function initSearch() {
       drawSheet();
       progress();
     },
-    search: () => [...menuItems(), ...sheetItems(), ...partItems(), ...hardwareItems()],
+    search: () => [...menuItems(), ...sheetItems(), ...partItems(), ...hardwareItems(), ...whereFound()],
   });
 }

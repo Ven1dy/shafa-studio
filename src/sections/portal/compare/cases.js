@@ -4,6 +4,7 @@ import { WC } from '../../../core/calc/index.js';
 import { Store } from '../../../base/store/index.js';
 import { packMix, unpackMix } from '../mix.js';
 import { nestOf } from '../keep.js';
+import { ownKey } from '../offcut/list.js';
 import { good } from '../links/guest.js';
 import { buyList } from '../tabs/buy-list.js';
 import { packM, unpackM } from '../tabs/decor-list.js';
@@ -45,7 +46,7 @@ const memo = {};
 export function count(p) {
   WC.swap(unpackM(p.M));
   try {
-    const c = (memo[pack(p)] ||= (() => {
+    const c = (memo[pack(p) + '#' + ownKey()] ||= (() => {
       const b = WC.build(p);
       return { b, T: WC.totals(b, Object.fromEntries(MK.map(k => [k, nestOf(b, k)]))) };
     })());

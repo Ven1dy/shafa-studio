@@ -81,11 +81,11 @@ const nest = o => [
     o.sheets[k].flatMap((s, i) =>
       s.put.map(a => [
         WC.MAT[k].short,
-        i + 1,
+        s.piece ? WC.sheetNo(s, i) : i + 1,
         a.n,
         o.b.rows.find(r => r.n === a.n).name,
         WC.r1(a.x),
-        WC.r1(WC.MAT[k].W - a.y - a.h),
+        WC.r1(WC.size(s, k).W - a.y - a.h),
         WC.r1(a.w),
         WC.r1(a.h),
       ]),

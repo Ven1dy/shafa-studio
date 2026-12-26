@@ -5,11 +5,12 @@ const PARTS = ['plates', 'edge', 'cut'];
 /* sheets - раскрой от WC.nest, sheet - цена листа, edges - [{ m, p }] метры и цена кромки, cut - цена метра реза.
    Нулевая цена означает "неизвестна", тогда сумма равна null. cut === undefined: распил не оплачивается */
 export function variantCost({ sheets, sheet, edges, cut }) {
-  const len = sheets.reduce((a, s) => a + s.len, 0);
+  const len = sheets.reduce((a, s) => a + s.len, 0),
+    n = sheets.filter(s => !s.piece).length; // свои обрезки не покупаются
   return {
-    n: sheets.length,
+    n,
     len,
-    plates: sheet ? sheet * sheets.length : null,
+    plates: sheet ? sheet * n : null,
     edge: edges.every(e => e.p) ? edges.reduce((a, e) => a + e.m * e.p, 0) : null,
     cut: cut === undefined ? 0 : cut ? cut * len : null,
   };

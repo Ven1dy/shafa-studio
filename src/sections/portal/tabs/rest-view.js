@@ -5,8 +5,9 @@ import { esc, f1, nf } from '../../../base/lib/format.js';
 const SIDES = ['Д1', 'Д2', 'Ш1', 'Ш2'];
 
 const mm = f => `${Math.floor(f.w)} x ${Math.floor(f.h)} мм`;
-export const place = x => `${WC.MAT[x.k].short}, лист ${x.i + 1}`;
-const corner = f => `${Math.round(f.x)} мм от левого края листа, ${Math.round(f.y)} мм от верхнего`;
+export const place = x => WC.sheetName(x);
+const corner = ({ f, s }) =>
+  `${Math.round(f.x)} мм от левого края ${s.piece ? 'обрезка' : 'листа'}, ${Math.round(f.y)} мм от верхнего`;
 
 const edges = p =>
   p.e
@@ -30,7 +31,7 @@ export function detail(x, use) {
     .map((v, n) => `<button data-u="${n}" aria-pressed="${v === use}">${esc(v.name)}</button>`)
     .join(
       '',
-    )}</div><button data-go="1">На чертеж</button></div><p class="mut small">Остаток: ${corner(x.f)}.${use.about ? ` ${esc(use.name)}: ${esc(use.about)}.` : ''} Размеры пильные, пропил 4 мм учтен.</p><ul>${use.list.map(p => `<li>${esc(part(p))}</li>`).join('')}</ul></div>`;
+    )}</div><button data-go="1">На чертеж</button></div><p class="mut small">Остаток: ${corner(x)}.${use.about ? ` ${esc(use.name)}: ${esc(use.about)}.` : ''} Размеры пильные, пропил 4 мм учтен.</p><ul>${use.list.map(p => `<li>${esc(part(p))}</li>`).join('')}</ul></div>`;
 }
 
 export const row = (x, n, on, cost) =>
@@ -44,7 +45,7 @@ export const orderText = (list, useOf) =>
   list
     .map(x => {
       const u = useOf(x);
-      return `${place(x)}, остаток ${mm(x.f)} (${corner(x.f)})\n${u.about ? `${u.name}: ${u.about}\n` : ''}${u.list.map(p => '- ' + part(p)).join('\n')}`;
+      return `${place(x)}, остаток ${mm(x.f)} (${corner(x)})\n${u.about ? `${u.name}: ${u.about}\n` : ''}${u.list.map(p => '- ' + part(p)).join('\n')}`;
     })
     .join('\n\n');
 

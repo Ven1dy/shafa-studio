@@ -1,0 +1,148 @@
+/* "Где что лежит": боковая панель и строка с выбранным местом на телефоне */
+.side.where > :not(#whP) {
+  display: none;
+}
+#whP {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.whh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.whh h2 {
+  font-size: 21px;
+}
+#whE {
+  position: sticky;
+  top: -18px; /* поле панели сверху */
+  z-index: 1;
+  background: var(--bg);
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+#whE h3 {
+  margin-bottom: 8px;
+}
+#whT {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: vertical;
+}
+#whH:empty,
+#whG:empty {
+  display: none;
+}
+#whG h3 {
+  margin-bottom: 6px;
+}
+#whU {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#whL small {
+  overflow-wrap: anywhere;
+}
+#whL small:empty {
+  display: none;
+}
+.whl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.whl > :not(button) {
+  grid-column: 1/-1;
+}
+.whl b {
+  font-weight: 600;
+}
+.whl p {
+  overflow-wrap: anywhere;
+}
+.whl select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.whl button {
+  border-color: var(--mut);
+}
+#stage.where canvas {
+  cursor: pointer;
+}
+#stage.where #toFilm {
+  display: none;
+}
+#whbar {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 420px;
+  max-width: calc(100% - 28px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 4px 18px var(--shade-27);
+  font-size: 15px;
+  line-height: 1.3;
+}
+#whbar > div {
+  flex: 1;
+}
+#whbar b {
+  font-weight: 600;
+}
+#whbar span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--mut);
+  font-size: 14px;
+}
+@media (min-width: 761px) {
+  /* рядом открыта боковая панель с тем же текстом */
+  .app:not(.wide) .work:not(:fullscreen) #whbar {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #whE {
+    position: static;
+  }
+  #whbar {
+    left: 8px;
+    bottom: 58px; /* над панелью инструментов */
+    width: calc(100% - 16px);
+    max-width: none;
+  }
+}

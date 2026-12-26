@@ -1,0 +1,150 @@
+/* Панель "Солнце" */
+#snbar {
+  position: absolute;
+  left: 14px;
+  right: 170px; /* колонка инструментов */
+  bottom: 14px;
+  max-width: 680px;
+  display: grid;
+  gap: 6px;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 8px 14px 10px 8px;
+  box-shadow: 0 4px 18px var(--shade-27);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.snt {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 3.2em;
+  gap: 12px;
+  align-items: center;
+}
+#snP {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+#snP svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+#snP[aria-pressed='false'] .go0,
+#snP[aria-pressed='true'] .go1 {
+  display: none;
+}
+#snV {
+  text-align: right;
+  font-weight: 600;
+}
+.snr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+  padding-left: 6px;
+}
+.snr label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.snr select {
+  min-height: 40px;
+  padding: 0 6px;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#snX {
+  min-height: 40px;
+  margin-left: auto;
+}
+#snbar p {
+  margin: 0;
+  max-width: none;
+  padding-left: 6px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#snbar .mut {
+  font-size: 13px;
+}
+#snbar .snn {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+}
+.snn b {
+  font-weight: 600;
+}
+#stage.sun :is(#toFilm, #say3) {
+  display: none;
+}
+/* при перестановке полок, нагрузке и выборе места внизу стоит их панель, свет остается */
+#stage:is(.edit, .load, .where) #snbar {
+  display: none;
+}
+#stage.sun:not(.edit, .load) :is(#cutbar, #walkbar, #lTags) {
+  bottom: calc(22px + var(--snh, 0px));
+}
+/* граница сравнения декоров не заходит на панель */
+#stage.sun:not(.edit, .load) #cmp {
+  bottom: calc(18px + var(--snh, 0px));
+}
+@media (max-width: 760px) {
+  #snbar {
+    left: 8px;
+    right: 8px;
+    bottom: 56px;
+    max-width: none;
+    padding: 6px 10px 8px 6px;
+  }
+  .snr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 6px;
+  }
+  .snr :is(select, button) {
+    width: 100%;
+    font-size: 14px;
+  }
+  .snr select {
+    padding: 0 2px;
+    font-size: 13px;
+  }
+  #snX {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  .snr label {
+    display: grid;
+    gap: 2px;
+    font-size: 12px;
+  }
+  #snbar p {
+    font-size: 13px;
+  }
+  #snbar .mut {
+    font-size: 12px;
+  }
+  #stage.sun:not(.load) {
+    height: 82vh;
+  }
+  #stage.sun:not(.edit, .load) :is(#cutbar, #walkbar, #lTags) {
+    bottom: calc(62px + var(--snh, 0px));
+  }
+  #stage.sun:not(.edit, .load) #cmp {
+    bottom: calc(58px + var(--snh, 0px));
+  }
+  #stage.sun #stick {
+    bottom: calc(118px + var(--snh, 0px));
+  }
+}

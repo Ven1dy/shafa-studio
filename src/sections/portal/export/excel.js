@@ -9,7 +9,7 @@ import { DEC, ASK } from '../tabs/spec-data.js';
 import { state } from '../state.js';
 import { buySheets } from './excel-buy.js';
 
-const sheetName = q => `${WC.MAT[q.k].short}, лист ${q.i + 1}`;
+const sheetName = q => WC.sheetName(q) + (q.s.piece ? ` (${q.s.piece.L} x ${q.s.piece.W})` : '');
 
 // строки листа "Отверстия": одна строка на отверстие каждого исполнения
 const holeRows = () => [
@@ -56,6 +56,7 @@ const cutRows = sheets => [
 const materialRows = () => [
   ['Материал', 'Листов', 'Детали, м2', 'Резов', 'Длина резов, м', 'Вес, кг'],
   ...state.T.cuts.map(c => [WC.MAT[c.k].name, c.sheets, WC.r1(c.area), c.cuts, WC.r1(c.len), Math.round(c.kg)]),
+  ...state.T.cuts.filter(c => c.own).map(c => [`Свои обрезки: ${WC.MAT[c.k].short}`, c.own]),
   [],
   ['Кромка', 'На детали, м', 'С запасом 10 %, м'],
   ...state.T.edges.map(e => [e.name, e.m, e.buy]),

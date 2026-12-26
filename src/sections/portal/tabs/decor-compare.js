@@ -17,7 +17,7 @@ function variant(k, d) {
       .map(e => ({ ...e, p: price(e) })),
     job = state.BUY.find(x => x.id === 'job-cut'),
     sheet = price(plate),
-    sheets = now ? state.sheets[k] : nest(k, { L: m.L, W: m.W, grain: m.grain });
+    sheets = now ? state.sheets[k] : nest(k, { L: m.L, W: m.W, grain: m.grain, id: d?.id });
   return { m, plate, edges, sheet, ...variantCost({ sheets, sheet, edges, cut: job && price(job) }) };
 }
 

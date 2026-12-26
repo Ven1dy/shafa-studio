@@ -63,7 +63,10 @@ export function keep() {
 }
 
 export function initGuest() {
-  $('gKeep').onclick = keep;
+  $('gKeep').onclick = () => {
+    keep();
+    fromStore(); // проект стал своим: в раскрое учитываются свои обрезки
+  };
   $('gBack').onclick = () => {
     state.guest = null;
     tab(null);

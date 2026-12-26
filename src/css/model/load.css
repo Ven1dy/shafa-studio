@@ -45,7 +45,7 @@
   padding: 0 8px;
   border-radius: 6px;
   color: var(--white);
-  background: #2f7a4d;
+  background: var(--good-fixed);
   margin-right: 4px;
 }
 .ldr p[data-k='1'] b {

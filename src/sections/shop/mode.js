@@ -3,6 +3,7 @@ import { WC } from '../../core/calc/index.js';
 import { fill, ink } from '../../view/draw/colors.js';
 import { $ } from '../../base/lib/dom.js';
 import { f1, esc } from '../../base/lib/format.js';
+import { speak } from './session.js';
 import { state } from './state.js';
 import { Store } from '../../base/store/index.js';
 
@@ -20,16 +21,12 @@ export const save = () => {
 const word = c => (c.trim ? 'Обрезка края' : c.v ? 'Поперек листа' : 'Вдоль листа');
 
 export function tell() {
-  if (!state.voice || !window.speechSynthesis) return;
+  if (!state.voice) return;
   const c = state.L[state.cur].s.cuts[state.n],
     p = state.P[state.n];
-  speechSynthesis.cancel();
   const f = state.n ? state.P[state.n - 1].free.map(q => q.n) : [],
-    t = `${f.length ? 'Отложить номер ' + f.join(', ') + '. ' : ''}${c ? `Рез ${state.n + 1}. ${word(c)}. ${c.trim ? 'Снять' : 'Упор'} ${f1(p.size)} миллиметров.` : 'Лист раскроен.'}`,
-    u = new SpeechSynthesisUtterance(t);
-  u.lang = 'ru-RU';
-  u.rate = 0.95;
-  speechSynthesis.speak(u);
+    t = `${f.length ? 'Отложить номер ' + f.join(', ') + '. ' : ''}${c ? `Рез ${state.n + 1}. ${word(c)}. ${c.trim ? 'Снять' : 'Упор'} ${f1(p.size)} миллиметров.` : 'Лист раскроен.'}`;
+  speak(t);
 }
 
 /* Пункты списка деталей q: одинаковые номера одной строкой с количеством */
@@ -72,7 +69,7 @@ function cutMark(c, p) {
 
 /* Содержимое рисунка листа: лист, текущая заготовка, детали и рез */
 function sheetMarks(k, s, c, p) {
-  const m = WC.MAT[k];
+  const m = WC.size(s, k);
   let h = `<rect width="${m.L}" height="${m.W}" fill="#3a3c3f"/>`;
   if (p) h += `<rect x="${p.r.x}" y="${p.r.y}" width="${p.r.w}" height="${p.r.h}" fill="${fill(k)}"/>`;
   s.put.forEach(q => (h += partMark(q, k, p)));
@@ -82,14 +79,15 @@ function sheetMarks(k, s, c, p) {
 
 export function draw() {
   const { k, i, s } = state.L[state.cur],
-    m = WC.MAT[k],
+    m = WC.size(s, k),
     c = s.cuts[state.n],
     p = state.P[state.n],
     all = s.cuts.length,
     last = state.n ? state.P[state.n - 1].free : [];
   $('shSvg').innerHTML =
     `<svg viewBox="-20 -20 ${m.L + 40} ${m.W + 40}" role="img" aria-label="Лист и текущий рез">${sheetMarks(k, s, c, p)}</svg>`;
-  $('shT').textContent = `${m.short}, лист ${i + 1} из ${state.L.filter(q => q.k === k).length}`;
+  $('shT').textContent =
+    `${WC.sheetName({ k, i, s })} из ${state.L.filter(q => q.k === k && !q.s.piece === !s.piece).length}${s.piece ? `, ${m.L} x ${m.W} мм` : ''}`;
   $('shP').max = all;
   $('shP').value = state.n;
   $('shN').textContent = c ? `Рез ${state.n + 1} из ${all}` : 'Лист раскроен';
