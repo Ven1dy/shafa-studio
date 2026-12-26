@@ -25,7 +25,7 @@ function edgeFrom(d, e) {
   if (!x) return undefined;
   const gap = Math.round((x.t - t) * 10) / 10,
     odd = gap ? `: ${gap > 0 ? 'толще' : 'тоньше'} на ${num(Math.abs(gap))} мм, пильный размер изменится` : '';
-  return cost(x, `аналог ${x.name}, ${art(x)}${odd}`, x.also);
+  return cost(x, `аналог ${x.name}, ${art(x)}${odd}`);
 }
 
 /* Название, под которым позиция записана в смете: по нему хранится цена из файла */

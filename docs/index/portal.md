@@ -44,19 +44,19 @@
 | [survey/points.js](../../src/sections/portal/survey/points.js) | 74 | Обмер ниши: точки замера, поля ввода, пример | `KEYS`, `LEVEL`, `FLOOR`, `SIDES`, `DEMO`, `split`, `mark`, `fits`, `saved`, `makeForm`, `fillForm` |
 | [survey/result.js](../../src/sections/portal/survey/result.js) | 41 | Обмер ниши: вывод результата и текст для копирования | `showResult`, `surveyText` |
 | [tabs/buy-list.js](../../src/sections/portal/tabs/buy-list.js) | 32 | Раздел "Закупка": строки с количеством и ценой по умолчанию | `buyList` |
-| [tabs/buy.js](../../src/sections/portal/tabs/buy.js) | 128 | Раздел "Закупка" | `price`, `mon`, `source`, `buy`, `money`, `initBuy` |
+| [tabs/buy.js](../../src/sections/portal/tabs/buy.js) | 129 | Раздел "Закупка" | `price`, `mon`, `source`, `buy`, `money`, `initBuy` |
 | [tabs/cons.js](../../src/sections/portal/tabs/cons.js) | 114 | Состав шкафа: выбор числа ящиков, секций и дверей, влияние на детали и смету | `cons`, `initCons` |
 | [tabs/cut.js](../../src/sections/portal/tabs/cut.js) | 74 | Раздел "Раскрой" | `drawSheet`, `initCut` |
 | [tabs/decor-compare.js](../../src/sections/portal/tabs/decor-compare.js) | 32 | Сравнение плиты проекта с заменой: раскрой, цены, разница | `compare` |
 | [tabs/decor-cost.js](../../src/sections/portal/tabs/decor-cost.js) | 27 | Стоимость варианта плиты и разница двух вариантов. Без обращения к странице | `variantCost`, `costDiff` |
-| [tabs/decor-edges.js](../../src/sections/portal/tabs/decor-edges.js) | 95 | Кромка в тон плит каталога: цены Kronas из поиска, грн за метр | `EDGES` |
+| [tabs/decor-edges.js](../../src/sections/portal/tabs/decor-edges.js) | 70 | Кромка в тон плит каталога: цены Kronas из прайса, грн за метр, дата - SEEN в prices.js | `EDGES` |
 | [tabs/decor-list.js](../../src/sections/portal/tabs/decor-list.js) | 74 | Каталог плит на замену: поиск декора и запись выбора в параметрах проекта | `DECORS`, `decor`, `decorOf`, `unpackM`, `packM` |
 | [tabs/decor-look.js](../../src/sections/portal/tabs/decor-look.js) | 40 | Вид декора на странице: образцы, чертежи, картинка для примерки | `swatch`, `decorTint`, `useDecors` |
 | [tabs/decor-row.js](../../src/sections/portal/tabs/decor-row.js) | 62 | Строка закупки для плиты и кромки: своя запись в Store и своя цена у каждого декора | `decorRow`, `priced`, `supplier` |
-| [tabs/decor-solid.js](../../src/sections/portal/tabs/decor-solid.js) | 129 | Плиты на замену: однотонные декоры, цены Kronas из поиска | `SOLID` |
+| [tabs/decor-solid.js](../../src/sections/portal/tabs/decor-solid.js) | 114 | Плиты на замену: однотонные декоры, цены Kronas из прайса, дата - SEEN в prices.js | `SOLID` |
 | [tabs/decor-text.js](../../src/sections/portal/tabs/decor-text.js) | 49 | Решения и вопросы о плитах с учетом замены декора | `plates`, `edgeAsk`, `hdfAsk` |
 | [tabs/decor-view.js](../../src/sections/portal/tabs/decor-view.js) | 91 | Вывод сравнения материалов: список плит, таблица, итог | `money`, `card`, `total` |
-| [tabs/decor-wood.js](../../src/sections/portal/tabs/decor-wood.js) | 77 | Плиты на замену: древесные декоры, цены Kronas из поиска | `WOOD` |
+| [tabs/decor-wood.js](../../src/sections/portal/tabs/decor-wood.js) | 74 | Плиты на замену: древесные декоры, цены Kronas из прайса, дата - SEEN в prices.js | `WOOD` |
 | [tabs/decor.js](../../src/sections/portal/tabs/decor.js) | 112 | Раздел "Сравнение материалов" в закупке: выбор замены, таблица, замена в проекте | `decors`, `openCompare`, `decorNote`, `initDecors` |
 | [tabs/film-control.js](../../src/sections/portal/tabs/film-control.js) | 81 | Управление показом анимации: ползунок, щелчок по кадру, клавиши | `initFilmControl` |
 | [tabs/film.js](../../src/sections/portal/tabs/film.js) | 137 | Раздел "Анимация" | `steps`, `initFilm` |
@@ -74,7 +74,8 @@
 | [tabs/price-load.js](../../src/sections/portal/tabs/price-load.js) | 150 | Раздел "Закупка": загрузка прайса файлом, проверка совпадений, перенос цен в смету | `syncPrice`, `initPriceLoad` |
 | [tabs/price-view.js](../../src/sections/portal/tabs/price-view.js) | 84 | Загрузка прайса: разметка выбора колонок и таблицы сравнения цен | `columns`, `pairs` |
 | [tabs/price-work.js](../../src/sections/portal/tabs/price-work.js) | 90 | Загруженный прайс до переноса в смету: строки файла, подобранные пары, отметки пользователя | `readFile`, `ownPrice`, `match`, `choose`, `picks` |
-| [tabs/prices.js](../../src/sections/portal/tabs/prices.js) | 140 | Цены Kronas по умолчанию, грн. Дата - день поиска, дата самих страниц неизвестна | `SEEN`, `priceOf`, `MORE` |
+| [tabs/prices-more.js](../../src/sections/portal/tabs/prices-more.js) | 47 | Прайс Kronas для справки под сметой: замены, крепеж и работы, которых нет в смете | `MORE` |
+| [tabs/prices.js](../../src/sections/portal/tabs/prices.js) | 122 | Цены Kronas по умолчанию, грн: прайс из price/prices.sqlite. Дата - дата прайса | `SEEN`, `PAGES`, `priceOf` |
 | [tabs/rest-view.js](../../src/sections/portal/tabs/rest-view.js) | 72 | Остатки листов: разметка списка, применение остатка, чертеж остатка на листе | `place`, `KEEP`, `detail`, `row`, `numbers`, `orderText`, `mark` |
 | [tabs/rest-why.js](../../src/sections/portal/tabs/rest-why.js) | 53 | Почему листов столько: расчет по площади и подтвержденный раскладкой перенос деталей на листы других плит | `why` |
 | [tabs/rest.js](../../src/sections/portal/tabs/rest.js) | 134 | Остатки листов в разделе "Раскрой": список, выбор применения, отметки другой раскладки | `restMarks`, `rest`, `initRest` |
