@@ -5,6 +5,7 @@ import { $ } from '../../../base/lib/dom.js';
 import { esc, pl, nf, f1 } from '../../../base/lib/format.js';
 import { SH } from '../base.js';
 import { kS, press } from '../marks.js';
+import { offcuts } from '../offcut/view.js';
 import { show3d } from '../model/groups.js';
 import { go } from '../links/route.js';
 import { state } from '../state.js';
@@ -15,17 +16,18 @@ import { Store } from '../../../base/store/index.js';
 export function drawSheet() {
   const L = SH();
   state.curS = Math.max(0, Math.min(state.curS, L.length - 1));
-  const { k, i, s } = L[state.curS],
-    m = WC.MAT[k];
+  const { k, s } = L[state.curS],
+    m = WC.size(s, k),
+    trim = WC.trims(s);
   $('sheets').innerHTML = L.map(
     (q, n) =>
-      `<button data-s="${n}" aria-pressed="${n === state.curS}"><i class="sw m-${q.k}"></i><span>${esc(WC.MAT[q.k].short)}, лист ${q.i + 1}<small>${WC.MAT[q.k].L} x ${WC.MAT[q.k].W} мм, ${pl(q.s.cuts.length, 'рез', 'реза', 'резов')}</small></span><i>${Store.has(kS(q)) ? 'распилен' : Math.round(q.s.used * 100) + ' %'}</i></button>`,
+      `<button data-s="${n}" aria-pressed="${n === state.curS}"><i class="sw m-${q.k}"></i><span>${esc(WC.sheetName(q))}<small>${WC.size(q.s, q.k).L} x ${WC.size(q.s, q.k).W} мм, ${pl(q.s.cuts.length, 'рез', 'реза', 'резов')}</small></span><i>${Store.has(kS(q)) ? 'распилен' : Math.round(q.s.used * 100) + ' %'}</i></button>`,
   ).join('');
   $('sheet').innerHTML =
-    `<svg viewBox="-6 -6 ${m.L + 12} ${m.W + 12}" preserveAspectRatio="xMinYMin" role="img" aria-label="Раскрой ${esc(m.short)}, лист ${i + 1}">${Draw.sheet(s, k, { order: state.order, hot: state.hot, under: restMarks(s) })}</svg>`;
-  $('sheetT').textContent = `${m.short}, лист ${i + 1}`;
+    `<svg viewBox="-6 -6 ${m.L + 12} ${m.W + 12}" preserveAspectRatio="xMinYMin"${s.piece ? ' data-own="1"' : ''} role="img" aria-label="Раскрой ${esc(WC.sheetName(L[state.curS]))}">${Draw.sheet(s, k, { order: state.order, hot: state.hot, under: restMarks(s) })}</svg>`;
+  $('sheetT').textContent = WC.sheetName(L[state.curS]);
   $('sheetI').textContent =
-    `${m.name}, ${m.L} x ${m.W} мм. Занято ${Math.round(s.used * 100)} %, ${pl(s.cuts.length, 'рез', 'реза', 'резов')} (${nf(s.len)} м), из них 4 на обрезку края.` +
+    `${WC.MAT[k].name}, ${s.piece ? 'свой обрезок ' : ''}${m.L} x ${m.W} мм. Занято ${Math.round(s.used * 100)} %, ${pl(s.cuts.length, 'рез', 'реза', 'резов')} (${nf(s.len)} м), ${trim ? `из них ${trim} на обрезку края` : 'край не обрезается'}.` +
     (s.rest[0] ? ` Крупный остаток ${Math.floor(s.rest[0].w)} x ${Math.floor(s.rest[0].h)} мм.` : '');
   press('kCut', kS(L[state.curS]), 'Отметить: распилен', 'Лист распилен');
   $('b3dS').hidden = !state.hot;
@@ -38,6 +40,7 @@ export function drawSheet() {
     })
     .join('');
   rest();
+  offcuts();
 }
 
 export function initCut() {

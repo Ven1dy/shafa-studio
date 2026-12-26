@@ -6,6 +6,8 @@ import { draw } from './loop.js';
 import { LT, ln, M, DS, day } from './materials.js';
 import { shoot } from './render.js';
 import { S, R, st, C } from './stage.js';
+import { shakeBeam } from '../sun/beam.js';
+import { skyTint } from '../sun/sky.js';
 import { state } from '../state.js';
 
 let nb;
@@ -93,6 +95,8 @@ export function initQuality() {
         lo = ln.opacity,
         d = Photo.dir(i),
         k = 1 - 0.78 * FX.ez(state.ev),
+        color = s.color.clone(),
+        still = shakeBeam(d),
         was = [];
       if (i % 4 === 0) {
         s.position.set(P0.x + (d[3] - 0.5) * 2600, P0.y + (d[4] - 0.5) * 2200, P0.z + d[0] * 900);
@@ -100,7 +104,7 @@ export function initQuality() {
       } else {
         s.position.set(d[0], d[1], d[2]).multiplyScalar(7500).add(s.target.position);
         s.intensity = ((K1.dome * 4) / 3) * k * (d[1] < 0 ? 0.62 : 1.15);
-        s.color.copy(d[1] < 0 ? warm : white);
+        skyTint(s.color.copy(d[1] < 0 ? warm : white));
       }
       for (const m of [M, DS.M])
         for (const q in day)
@@ -114,7 +118,8 @@ export function initQuality() {
       return () => {
         s.position.copy(P0);
         s.intensity = si;
-        s.color.copy(white);
+        s.color.copy(color);
+        still();
         LT.hemi.intensity = hi;
         ln.opacity = lo;
         nb.visible = false;

@@ -66,14 +66,14 @@ function put(S, c, n, split) {
 }
 
 /* area - рабочее поле листа { x, y, w, h }. Больше limit листов - null. split: 0, 1, 2 - правило
-   направления резов, 3 - случайное направление. С rnd место и направление меняются случайно */
-export function pack(ord, grain, split, area, limit = Infinity, rnd = null) {
-  const sheets = [];
+   направления резов, 3 - случайное направление. С rnd место и направление меняются случайно. own - свои обрезки [{ area, piece }]: они стоят в начале списка и в limit не входят */
+export function pack(ord, grain, split, area, limit = Infinity, rnd = null, own = []) {
+  const sheets = own.map(o => ({ free: [{ ...o.area }], put: [], cuts: [], piece: o.piece }));
   for (const it of ord) {
     const rule = split === 3 ? +(rnd() < 0.5) : split;
     let c = place(sheets, it, grain, rule, rnd);
     if (!c) {
-      if (sheets.length >= limit) return null;
+      if (sheets.length - own.length >= limit) return null;
       const ro = !grain && it.W > it.L;
       c = { s: sheets.length, f: 0, w: ro ? it.W : it.L, h: ro ? it.L : it.W };
       if (limit < Infinity) {

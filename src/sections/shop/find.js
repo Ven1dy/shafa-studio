@@ -58,7 +58,7 @@ const run = i => {
 };
 
 function find() {
-  if ($('shop').open || $('help').open) return;
+  if (['shop', 'help', 'bs', 'drill', 'st10'].some(id => $(id).open)) return;
   items = state.H.search().map(x =>
     Object.assign(x, { s: norm([x.n ? '№' + x.n : '', x.n || '', x.t, x.d || '', x.g].join(' ')) }),
   );

@@ -15,16 +15,20 @@ const sig = s => {
   return h.toString(36);
 };
 
-// ключ зависит от раскладки и декора: после смены размеров или плиты старая отметка не переносится на другой лист
+const own = p => (p ? `-p${p.L}x${p.W}` : '');
+
+// ключ зависит от раскладки, размера своего обрезка и декора: старая отметка не переносится на другой лист
 export const kS = q =>
-  `cut-${q.k}${q.i + 1}-${sig(q.s.put.map(p => [p.n, p.x, p.y, p.w, p.h].map(Math.round).join()).join(';'))}${WC.MAT[q.k].decor ? '-' + WC.MAT[q.k].decor.id : ''}`;
+  `cut-${q.k}${q.i + 1}-${sig(q.s.put.map(p => [p.n, p.x, p.y, p.w, p.h].map(Math.round).join()).join(';'))}${own(q.s.piece)}${WC.MAT[q.k].decor ? '-' + WC.MAT[q.k].decor.id : ''}`;
 
 /* Ключ исполнения без количества: им пользуется приемка, где у каждой штуки своя запись */
 export const kPart = v => `drill-${v.n}-${sig([v.key, v.L, v.W, ...v.holes.map(h => [h.kind, h.u, h.v])].join())}`;
 
 // если состав изменил число таких деталей, добавленные еще не просверлены: отметка начинается заново
 export const kV = v => {
-  const was = usual(state.b.p).variants.find(x => x.n === v.n && kPart(x) === kPart(v));
+  const same = S => usual({ ...state.b.p, S }).variants.find(x => x.n === v.n && kPart(x) === kPart(v)),
+    // число полок сравнивается с исходным; детали, чьи отверстия зависят от полок, - с тем же расположением полок
+    was = same([WC.SH0, WC.SH0]) || same(state.b.p.S);
   return kPart(v) + (was && was.qty === v.qty ? '' : '-q' + v.qty);
 };
 export const kA = i => Film.STEPS[i].mark;

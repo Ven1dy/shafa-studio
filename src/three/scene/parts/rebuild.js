@@ -16,6 +16,7 @@ import { apply } from '../input/select.js';
 import { shM, edBuild } from '../shelves/view.js';
 import { hidden, S } from '../render/stage.js';
 import { state } from '../state.js';
+import { renewPlace } from '../where/mode.js';
 
 /* Ручки, опоры, штанга, розетки: группа, название, материал */
 const EXTRA = {
@@ -82,6 +83,7 @@ export function rebuild() {
   apply();
   if (state.edit) edBuild();
   if (state.load) bendShelves();
+  renewPlace();
   draw();
 }
 

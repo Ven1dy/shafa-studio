@@ -13,9 +13,8 @@ import { initLoadView } from './load/view.js';
 import { draw } from './render/loop.js';
 import { initMaterials } from './render/materials.js';
 import { initPaint, wear } from './tools/paint.js';
-import { place } from './parts/place.js';
 import { initPointer } from './input/pointer.js';
-import { initQuality, PH } from './render/quality.js';
+import { initQuality } from './render/quality.js';
 import { rebuild } from './parts/rebuild.js';
 import { initRender } from './render/render.js';
 import { initResize } from './render/resize.js';
@@ -25,16 +24,21 @@ import { initShelvesKeys } from './shelves/keys.js';
 import { initShelvesMode } from './shelves/mode.js';
 import { initShelvesPointer } from './shelves/pointer.js';
 import { initShelvesView } from './shelves/view.js';
-import { rememberStage, restoreStage } from './render/shot-keep.js';
-import { photo, poseStage, pickParts } from './render/shot.js';
-import { initStage, tint, hidden, open, vis, C, R, S } from './render/stage.js';
+import { shot } from './render/shot-album.js';
+import { photo } from './render/shot.js';
+import { initStage, tint, hidden, open, vis } from './render/stage.js';
 import { initStart } from './start.js';
+import { initSunBar } from './sun/bar.js';
+import { initSun } from './sun/mode.js';
 import { state } from './state.js';
 import { initTags } from './tools/tags.js';
 import { initTape } from './tools/tape.js';
 import { initTools, tool, IS } from './tools/tools.js';
 import { initViews } from './input/views.js';
 import { initWalkInput } from './tools/walk-input.js';
+import { toPlace } from './where/mode.js';
+import { initWherePick } from './where/pick.js';
+import { initWhereView } from './where/view.js';
 
 /* Создает сцену и возвращает команды для нее. null, если нет WebGL */
 export function make() {
@@ -57,6 +61,8 @@ export function make() {
   initCompare();
   initWalkInput();
   initLight();
+  initSun();
+  initSunBar();
   initShelvesView();
   initShelvesPointer();
   initShelvesKeys();
@@ -64,6 +70,8 @@ export function make() {
   initShelvesMode();
   initLoadView();
   initLoadMode();
+  initWhereView();
+  initWherePick();
   initTools();
   initStart();
   return commands();
@@ -98,6 +106,7 @@ function commands() {
       return state.acc;
     },
     rebuild,
+    toPlace,
     mark,
     apply,
     draw,
@@ -122,22 +131,4 @@ function unhide() {
   hidden.clear();
   apply();
   draw();
-}
-
-/* Снимок для альбома: вид, доли открытия, разборка */
-function shot(name, w, h, o) {
-  o = o || {};
-  const { keep, v } = rememberStage(name);
-  const { led0, ed0 } = poseStage(w, h, o, v);
-  const pk = pickParts(o);
-  apply();
-  place();
-  if (PH && state.slow < 6) {
-    PH.begin(w, h);
-    for (let i = 0; i < (o.n || 128); i++) PH.sample(C);
-    PH.present(1);
-  } else R.render(S, C);
-  const u = R.domElement.toDataURL('image/jpeg', 0.9);
-  restoreStage(keep, led0, ed0, pk);
-  return u;
 }

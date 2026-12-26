@@ -14,19 +14,23 @@ import { apply } from '../input/select.js';
 import { shelfOn } from '../shelves/mode.js';
 import { st, open } from '../render/stage.js';
 import { state } from '../state.js';
+import { sunOn } from '../sun/mode.js';
 import { go } from '../input/views.js';
 import { walkOff, walkOn } from './walk.js';
+import { whereOn } from '../where/mode.js';
 
 let TOOL;
 
 export const IS = {
   shelf: () => !!state.edit,
   load: () => !!state.load,
+  where: () => !!state.where,
   tape: () => !!state.tape,
   cut: () => !!state.cut,
   xray: () => state.xray,
   things: () => !!(state.stuff && state.stuff.on),
   eve: () => state.eve,
+  sun: () => !!state.sun,
   led: () => state.led,
   walk: () => !!state.walk,
   cmp: () => !!state.split && !state.split.auto,
@@ -41,6 +45,10 @@ export const tool = (k, on) => {
   if (state.load && on && k !== 'load' && k !== 'eve') {
     loadOn(false);
     state.onTool('load');
+  }
+  if (state.where && on && !['where', 'things', 'eve', 'led'].includes(k)) {
+    whereOn(false);
+    state.onTool('where');
   }
   if (on !== IS[k]()) TOOL[k](on);
   state.onTool(k);
@@ -121,6 +129,8 @@ export function initTools() {
   TOOL = {
     shelf: shelfOn,
     load: loadOn,
+    where: whereOn,
+    sun: sunOn,
     tape: switchTape,
     cut: switchCut,
     xray: switchXray,

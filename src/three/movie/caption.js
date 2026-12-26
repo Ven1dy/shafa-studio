@@ -14,6 +14,8 @@ export function caption(t, sc, mm, nh) {
     land = state.L.X.filter(i => t > i.ts + 0.9).length,
     W = K.b.p.niche,
     H = K.b.p.H,
+    own = state.L.bs.filter(o => o.s.piece).length,
+    plates = WC.countText(state.L.bs.length - own, own),
     nc = state.L.bs.reduce((a, o) => a + Math.floor(t < CUT0 ? 0 : prog(o, t) + 1e-6), 0),
     fm = v => Draw.f1(v);
   const pl = (n, a, b, c) => {
@@ -28,7 +30,7 @@ export function caption(t, sc, mm, nh) {
     [`${Z} ${pl(Z, 'деталь', 'детали', 'деталей')}`, 'Каждая ложится на свое место в раскрое'],
     [
       'Раскрой',
-      `${state.L.bs.length} ${pl(state.L.bs.length, 'лист', 'листа', 'листов')}, пропил ${WC.KERF} мм. Порядок резов для форматного станка`,
+      `${plates}, пропил ${WC.KERF} мм. Порядок резов для форматного станка`,
       nc,
       `${pl(nc, 'рез', 'реза', 'резов')} из ${state.L.nCut}`,
     ],
@@ -47,7 +49,7 @@ export function caption(t, sc, mm, nh) {
     ['Внутри', `${dr ? `${dr} ${pl(dr, 'ящик', 'ящика', 'ящиков')}, полки` : 'Полки'}, антресоль и штанга`],
     [
       'Готово',
-      `${state.L.bs.length} ${pl(state.L.bs.length, 'лист', 'листа', 'листов')}, ${state.L.nCut} ${pl(state.L.nCut, 'рез', 'реза', 'резов')}, ${state.L.holes.length} ${pl(state.L.holes.length, 'отверстие', 'отверстия', 'отверстий')}, ${Z} ${pl(Z, 'деталь', 'детали', 'деталей')}`,
+      `${plates}, ${state.L.nCut} ${pl(state.L.nCut, 'рез', 'реза', 'резов')}, ${state.L.holes.length} ${pl(state.L.holes.length, 'отверстие', 'отверстия', 'отверстий')}, ${Z} ${pl(Z, 'деталь', 'детали', 'деталей')}`,
     ],
   ][sc];
 }

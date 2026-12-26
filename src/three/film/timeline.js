@@ -17,7 +17,7 @@ export function build() {
     chap = (ph, t, x) => state.chaps.push(Object.assign({ ph, t, t0: state.total }, x));
   for (const k of WC.MK)
     state.sheets[k].forEach((s, i) => {
-      chap(0, `${WC.MAT[k].short}, лист ${i + 1}`, { k, i });
+      chap(0, WC.sheetName({ k, i, s }), { k, i });
       const o = { ph: 0, k, i, s, ch: state.chaps.length - 1 };
       seg(Object.assign({ c: -1 }, o), 0.9);
       s.cuts.forEach((c, j) => seg(Object.assign({ c: j }, o), 0.28 + c.len / 2600));

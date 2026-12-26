@@ -36,15 +36,18 @@ export function changes(now, data, replace) {
 export const inverse = (now, change) => Object.fromEntries(Object.keys(change).map(k => [k, now[k] ?? null]));
 
 const KINDS = [
-  [/^(cut|saw|drill|step)-/, 'Отметки работ'],
+  [/^(cut|saw|drill|bore|step)-/, 'Отметки работ'],
   [/^buy-/, 'Куплено'],
   [/^price-/, 'Свои цены'],
   [/^(dim-|(shelves|mix)$)/, 'Размеры и состав шкафа'],
+  [/^own-pieces$/, 'Свои обрезки'],
   [/^sv-/, 'Замеры ниши'],
   [/^fact-/, 'Приемка деталей'],
   [/^ink-/, 'Страницы с пометками'],
   [/^var-/, 'Варианты для сравнения'],
   [/^load-/, 'Вес для проверки фурнитуры'],
+  [/^put-/, 'Где что лежит'],
+  [/^sun-/, 'Настройки просмотра'],
 ];
 
 /* [[вид записей, количество]] без пустых видов */

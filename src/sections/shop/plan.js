@@ -6,7 +6,7 @@ const r0 = v => Math.round(v * 10) / 10;
 
 /* Какую заготовку делит каждый рез и сколько выставить на упоре. Пропил идет сразу за размером, у обрезки левого и верхнего края перед ним. */
 export function plan(s, k) {
-  const m = WC.MAT[k];
+  const m = WC.size(s, k);
   let R = [{ x: 0, y: 0, w: m.L, h: m.W }];
   const out = [];
   s.cuts.forEach((c, i) => {

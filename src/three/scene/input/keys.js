@@ -10,6 +10,7 @@ import { go } from './views.js';
 function escape() {
   if (state.edit) tool('shelf', false);
   else if (state.load) tool('load', false);
+  else if (state.where) tool('where', false);
   else if (state.tape && state.tape.p.length) {
     state.tape.p = [];
     state.tape.h = null;

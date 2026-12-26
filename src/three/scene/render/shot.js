@@ -9,6 +9,7 @@ import { shoot } from './render.js';
 import { size } from './resize.js';
 import { hl } from '../input/select.js';
 import { st, R, C, tint, hidden, vis, S } from './stage.js';
+import { settleSun } from '../sun/mode.js';
 import { state } from '../state.js';
 import { TG } from '../tools/tape.js';
 
@@ -22,6 +23,7 @@ export async function photo() {
   if (state.raf) cancelAnimationFrame(state.raf);
   state.raf = 0;
   state.hold = true;
+  settleSun();
   try {
     R.setPixelRatio(1);
     R.setSize(Math.round(w * k), Math.round(h * k), false);
@@ -44,7 +46,10 @@ export async function photo() {
 /* Ставит сцену в положение для снимка */
 export function poseStage(w, h, o, v) {
   if (state.cut) setCut(null);
-  if (state.ev) setEve(0);
+  if (state.ev || state.sky) {
+    state.sky = null; // снимки альбома - в исходном свете
+    setEve(0);
+  }
   state.split = null;
   C.fov = 38;
   const led0 = state.led;
@@ -68,6 +73,7 @@ export function poseStage(w, h, o, v) {
   const ed0 = state.edit;
   state.edit = null;
   state.load = null;
+  state.where = null;
   state.showDim = !!o.dim;
   state.showFurn = !!o.furn;
   state.view = v;

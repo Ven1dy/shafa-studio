@@ -95,7 +95,7 @@ function place() {
   }
   if (t === 'cut') {
     const q = SH()[state.curS];
-    return [{ tab: t, n: state.curS + 1 }, `раскрой, ${WC.MAT[q.k].short}, лист ${q.i + 1}`];
+    return [{ tab: t, n: state.curS + 1 }, `раскрой, ${WC.sheetName(q)}`];
   }
   if (t === 'album') return [{ tab: t }, 'альбом чертежей'];
   return [{ tab: t }, N[t]];
@@ -106,7 +106,7 @@ export function share() {
     tint = paintCode(),
     u = Link.url(Object.assign({ p: state.b.p, d: DEF, tint: o.part ? {} : tint }, o));
   $('lkI').textContent =
-    `Наведите камеру телефона на код. Откроется ${n}. ${about(state.b.p)[0].toUpperCase() + about(state.b.p).slice(1)}${!o.part && Object.keys(tint).length ? ', с примеркой цвета' : ''}.`;
+    `Наведите камеру телефона на код. Откроется ${n}. ${about(state.b.p)[0].toUpperCase() + about(state.b.p).slice(1)}${!o.part && Object.keys(tint).length ? ', с примеркой цвета' : ''}.${o.tab === 'cut' && state.T.cuts.some(c => c.own) ? ' Свои обрезки в ссылку не входят: на другом устройстве без копии ваших данных раскрой будет без них, а номера листов могут отличаться.' : ''}`;
   $('lkQ').innerHTML = Link.svg(u, 3, 'M');
   $('lkU').value = u;
   $('lkC').textContent = 'Скопировать ссылку';

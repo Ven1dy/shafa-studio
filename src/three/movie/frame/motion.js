@@ -8,7 +8,7 @@ import { CUT0, CUTD, TL, back, FLIP, PI, mix } from '../timeline.js';
 export const prog = (o, t) => {
   const x = Math.pow(cl((t - CUT0) / CUTD), 1.45) * o.cum[o.cum.length - 1],
     n = o.cum.length - 1;
-  if (t >= CUT0 + CUTD) return n;
+  if (!n || t >= CUT0 + CUTD) return n; // без резов остается деталь размером с обрезок
   let j = 0;
   while (j < n - 1 && o.cum[j + 1] <= x) j++;
   return j + cl((x - o.cum[j]) / (o.cum[j + 1] - o.cum[j]));

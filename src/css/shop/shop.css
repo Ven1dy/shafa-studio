@@ -9,7 +9,7 @@
   padding: 0;
   background: var(--dark-sheet);
   color: var(--dark-ink);
-  --line: #ffffff30;
+  --line: var(--white-19);
   --F: var(--van);
   --B: #8d8d8d;
   --H: #a9a9a9;
@@ -35,10 +35,10 @@
 .shh progress {
   flex: 1;
   margin: 0;
-  background: #ffffff1c;
+  background: var(--white-11);
 }
 .shh progress::-webkit-progress-bar {
-  background: #ffffff1c;
+  background: var(--white-11);
 }
 .shh progress::-webkit-progress-value {
   background: var(--accent);

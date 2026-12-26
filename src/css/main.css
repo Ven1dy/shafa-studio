@@ -15,6 +15,9 @@
 @import './portal/jobs.css';
 @import './portal/order.css';
 @import './portal/rest.css';
+@import './portal/stencil.css';
+@import './portal/stencil-drawing.css';
+@import './portal/offcut.css';
 @import './portal/constructor.css';
 @import './album/labels.css';
 @import './album/book.css';
@@ -28,6 +31,10 @@
 @import './shop/find.css';
 @import './shop/shop.css';
 @import './shop/shop-info.css';
+@import './shop/build.css';
+@import './shop/drill.css';
+@import './shop/drill-info.css';
+@import './shop/drill-phone.css';
 @import './film/film.css';
 @import './portal/link.css';
 @import './media/narrow-header.css';
@@ -35,7 +42,10 @@
 @import './media/phone-page.css';
 @import './media/phone-parts.css';
 @import './media/style-print.css';
+@import './media/stencil-print.css';
 @import './model/load.css';
+@import './model/where.css';
+@import './model/sun.css';
 @import './portal/survey.css';
 @import './portal/survey-drawing.css';
 @import './portal/accept.css';

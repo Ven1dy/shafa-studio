@@ -44,9 +44,11 @@
   --white-7: #ffffff12;
   --white-8: #ffffff14;
   --white-9: #ffffff17;
+  --white-11: #ffffff1c;
   --white-12: #ffffff1f;
   --white-17: #ffffff2b;
   --white-18: #ffffff2e;
+  --white-19: #ffffff30;
   --white-25: #ffffff40;
   --white-69: #ffffffb0;
   --black: #000;
@@ -76,6 +78,7 @@
   --paper-grey: #707070;
   --sheet-line: #c9c9c9;
   --red-fixed: #b8142a;
+  --good-fixed: #2f7a4d;
   --brown: #4a3126;
   /* Темные области в обеих темах: сцена альбома, ролик, магазин */
   --dark-bg: #151617;
@@ -83,6 +86,7 @@
   --dark-sheet: #1b1c1d;
   --dark-ink: #f4efe7;
   --dark-mut: #cfc8bd;
+  --dark-soft: #ddd6ca;
   /* Плавающие панели альбома (panel) и панели поверх модели (hud), число - непрозрачность в процентах */
   --panel: #232427;
   --panel-95: #232427f2;

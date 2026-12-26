@@ -29,14 +29,17 @@ export const readMix = niche => {
 
 export const saveMix = p => Store.set('mix', packMix(p) === packMix({}) ? null : packMix(p));
 
-const base = {};
+const base = new Map(); // расчеты для двух наборов полок: исходного и текущего
 
 /* Расчет исходного состава при тех же размерах и высотах полок */
 export function usual({ niche, H, P, S }) {
   const p = { niche, H, P, S },
     key = JSON.stringify(p);
-  if (base.key !== key) Object.assign(base, { key, b: WC.build(p) });
-  return base.b;
+  if (!base.has(key)) {
+    if (base.size > 3) base.clear();
+    base.set(key, WC.build(p));
+  }
+  return base.get(key);
 }
 
 const boxes = n => (n ? pl(n, 'ящик', 'ящика', 'ящиков') : 'без ящиков');

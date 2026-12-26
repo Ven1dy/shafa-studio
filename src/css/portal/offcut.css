@@ -1,0 +1,117 @@
+/* Мои обрезки */
+#oc {
+  margin-top: 28px;
+  max-width: 900px;
+}
+#ocI {
+  margin: 8px 0 12px;
+}
+#ocS {
+  outline: none;
+}
+#ocS p {
+  margin: 0 0 4px;
+}
+#ocL:not(:empty) {
+  margin: 12px 0;
+}
+.ocr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ocr .sw {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.ocr span {
+  flex: 1;
+}
+.ocr small,
+.occ small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--mut);
+}
+.ocr.off span {
+  color: var(--mut);
+}
+#ocF {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+  margin-top: 14px;
+}
+#ocF label {
+  font-size: 15px;
+}
+#ocF :is(select, input:not([type='checkbox'])) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 10px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+#ocF input[aria-invalid='true'] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+#ocF .occ {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+}
+.occ input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--good);
+}
+#ocGo {
+  justify-self: start;
+}
+#ocE {
+  min-height: 24px;
+  margin: 8px 0 0;
+  color: var(--red);
+}
+#ocW {
+  margin: 14px 0;
+}
+/* справа поверх страницы лежит боковая панель: поля и вытянутый обрезок под нее не заходят */
+@media (min-width: 761px) {
+  #oc {
+    max-width: min(900px, calc(100% - var(--side) + 40px));
+  }
+  #sheet svg[data-own] {
+    max-width: calc(100% - var(--side) + 40px);
+  }
+}
+@media (max-width: 760px) {
+  #ocF {
+    grid-template-columns: 1fr 1fr;
+  }
+  #ocF .wide {
+    grid-column: 1/-1;
+  }
+  #ocGo {
+    grid-column: 1/-1;
+    justify-self: stretch;
+  }
+}

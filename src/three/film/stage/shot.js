@@ -1,4 +1,5 @@
 /* Размер, фон и снимок шага для альбома */
+import { focus } from './focus.js';
 import { frame } from './frame3d.js';
 import { load } from '../load.js';
 import { render } from '../player.js';
@@ -23,7 +24,8 @@ const bg = () => {
   state.dayBg = new THREE.Color(getComputedStyle($('stage')).backgroundColor);
 };
 
-export const shot = (i, w, h) => {
+/* mark - выделить детали шага */
+export const shot = (i, w, h, mark) => {
   const pr = R.getPixelRatio(),
     as = C.aspect,
     bgw = state.dayBg,
@@ -35,14 +37,18 @@ export const shot = (i, w, h) => {
   R.setSize(w, h, false);
   C.aspect = w / h;
   C.updateProjectionMatrix();
+  const back = mark && focus(i);
   frame(i, STEPS[i].demo ? 0.5 : STEPS[i].via ? 0.97 : 0.9);
   const u = R.domElement.toDataURL('image/jpeg', 0.88);
+  if (back) back();
   state.dayBg = bgw;
   R.setPixelRatio(pr);
   C.aspect = as;
   C.updateProjectionMatrix();
   state.user = u0;
   state.stepWas = -1;
+  // раздел "Анимация" открыт под окном: холсту возвращается размер экрана
+  if (mark) size();
   return u;
 };
 

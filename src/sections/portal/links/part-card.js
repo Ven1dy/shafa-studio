@@ -19,6 +19,17 @@ import { Store } from '../../../base/store/index.js';
 let shotN = 0;
 const stepOf = r => Film.STEPS.findIndex(s => s.add && s.add[r.code]);
 
+/* На каких листах и обрезках вырезается деталь */
+function whereCut(on) {
+  const full = on.filter(q => !q.s.piece).map(q => q.i + 1);
+  return [
+    full.length && `${full.length > 1 ? 'листы' : 'лист'} ${full.join(', ')}`,
+    ...on.filter(q => q.s.piece).map(q => WC.sheetNo(q.s)),
+  ]
+    .filter(Boolean)
+    .join(', ');
+}
+
 /* Открывает карточку исполнения. fact - прокрутить к приемке */
 export function openCard(v, fact) {
   state.curV = state.b.variants.indexOf(v);
@@ -39,10 +50,7 @@ export async function sheetOf(v, fact) {
   $('pcQ').textContent = [v.tag, `${v.qty} шт.`].filter(Boolean).join(', ');
   $('pcS').textContent = `${f1(v.L)} x ${f1(v.W)} x ${v.mat === 'H' ? 3 : 18} мм`;
   $('pcD').innerHTML = [
-    [
-      'Материал',
-      `<i class="sw m-${v.mat}"></i>${esc(WC.MAT[v.mat].short)}, ${on.length > 1 ? 'листы' : 'лист'} ${on.map(q => q.i + 1).join(', ')}`,
-    ],
+    ['Материал', `<i class="sw m-${v.mat}"></i>${esc(WC.MAT[v.mat].short)}, ${esc(whereCut(on))}`],
     ['Кромка', v.E.some(Boolean) ? `длина ${esc(e[0])} / ${esc(e[1])}, ширина ${esc(e[2])} / ${esc(e[3])}` : 'нет'],
     ['Вес', nf((v.L * v.W * (v.mat === 'H' ? 3 * 850 : 18 * 680)) / 1e9) + ' кг'],
     ['Сборка', st < 0 ? 'в шагах не указана' : `шаг ${st + 1}. ${esc(Film.STEPS[st].t)}`],

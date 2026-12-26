@@ -39,7 +39,7 @@
 #shI {
   font-size: 17px;
   line-height: 1.4;
-  color: #ddd6ca;
+  color: var(--dark-soft);
 }
 #shF {
   font-size: 16px;

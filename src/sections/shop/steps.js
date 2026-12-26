@@ -2,20 +2,9 @@
 import { $ } from '../../base/lib/dom.js';
 import { key, draw, D, tell, save } from './mode.js';
 import { plan } from './plan.js';
+import { awake, canSpeak, hush, stopRepeat } from './session.js';
 import { state } from './state.js';
 import { Store } from '../../base/store/index.js';
-
-async function awake(on) {
-  try {
-    if (on && navigator.wakeLock) state.lock = await navigator.wakeLock.request('screen');
-    else if (state.lock) {
-      await state.lock.release();
-      state.lock = null;
-    }
-  } catch (e) {
-    state.lock = null;
-  }
-}
 
 function load(i) {
   state.cur = i;
@@ -39,6 +28,7 @@ export function open(i) {
 function step(d) {
   const all = state.L[state.cur].s.cuts.length;
   if (d > 0 && state.n >= all) {
+    if (!all) save(); // деталь размером с обрезок: резов нет
     if (state.cur < state.L.length - 1) {
       load(state.cur + 1);
       tell();
@@ -57,17 +47,18 @@ export function initSteps() {
   $('shX').onclick = () => D().close();
   D().addEventListener('close', () => {
     awake(false);
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    hush();
     state.H.done(state.cur);
   });
-  $('shV').hidden = !window.speechSynthesis;
+  $('shV').hidden = !canSpeak();
   $('shV').onclick = e => {
     state.voice = !state.voice;
     e.currentTarget.setAttribute('aria-pressed', state.voice);
     if (state.voice) tell();
-    else speechSynthesis.cancel();
+    else hush();
   };
   D().addEventListener('keydown', e => {
+    stopRepeat(e);
     if (e.code === 'ArrowRight') step(1);
     else if (e.code === 'ArrowLeft') step(-1);
     else return;
