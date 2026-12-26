@@ -88,6 +88,12 @@ export function settle() {
   drive(F);
 }
 
+/* Книга снята: угол не ждет подъема, поднятый лист забыт без возврата на место */
+export function dropPeek() {
+  cancel();
+  state.peek = null;
+}
+
 /* Угол опускается сразу, перед другим действием */
 export function unpeek() {
   cancel();

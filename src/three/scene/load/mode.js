@@ -15,6 +15,8 @@ import { bendShelves } from './view.js';
 
 const read = () => ({ kg: +$('ldA').value, on2: +$('ldB').value, rib: $('ldR').checked });
 
+let unframed = false; // режим включен при скрытом окне сцены, ракурс еще не выставлен
+
 export function loadOn(on) {
   if (!on) {
     state.load = null;
@@ -50,11 +52,15 @@ export function loadOn(on) {
   frame();
 }
 
-/* Полки от нижней до 2100 мм помещаются между верхним краем окна и панелью с ползунками */
+/* Полки от нижней до 2100 мм помещаются между верхним краем окна и панелью с ползунками.
+   У скрытого окна сцены размер 0: деление на h дало бы NaN в положении камеры, и камера уже не вернулась бы
+   к числам. Поэтому ракурс откладывается до появления размера */
 function frame() {
   const h = st.clientHeight,
-    w = st.clientWidth,
-    free = Math.max(120, h - $('ldbar').offsetHeight - 100),
+    w = st.clientWidth;
+  unframed = !h || !w;
+  if (unframed) return;
+  const free = Math.max(120, h - $('ldbar').offsetHeight - 100),
     // на широком экране справа стоит колонка инструментов
     wide = Math.max(200, w - (w > 760 ? 330 : 20)),
     low = Math.min(...state.b.parts.filter(q => ['sh', 'sn'].includes(q.code)).map(q => q.box[1])),
@@ -76,4 +82,8 @@ export function initLoadMode() {
         draw();
       };
   $('ldX').onclick = () => tool('load', false);
+  // режим включают и из поиска в другом разделе: отложенный ракурс выставляется, когда окно сцены получит размер
+  new ResizeObserver(() => {
+    if (state.load && unframed) frame();
+  }).observe(st);
 }

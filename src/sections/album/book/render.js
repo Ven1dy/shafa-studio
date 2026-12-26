@@ -1,9 +1,10 @@
 /* Вывод разворота и подготовка соседних */
 import { rise } from '../anim/movie.js';
 import { alive } from '../anim/play.js';
-import { leaves, right, cl, last, left, slots, real } from './base.js';
+import { leaves, right, cl, last, left, slots, real, at } from './base.js';
 import { layout, place } from './layout.js';
 import { bend, leaf } from './leaf.js';
+import { dropPeek } from './peek.js';
 import { slot } from './slots.js';
 import { state } from '../state.js';
 import { calm } from '../../../base/lib/dom.js';
@@ -12,6 +13,15 @@ export function drop() {
   if (!state.fl) return;
   cancelAnimationFrame(state.fl.raf);
   state.fl = null;
+}
+
+/* Книга снята: перелистывание, поднятый угол и отложенная подготовка листов остановлены. Пока state.G пуст, их
+   таймеры и кадры не должны срабатывать: номера страниц считаются по state.G.one, листы вставляются в state.G.el */
+export function closeBook() {
+  dropPeek();
+  drop();
+  clearTimeout(state.idle);
+  state.G = null;
 }
 
 export function lower() {
@@ -23,19 +33,24 @@ export function lower() {
   [...state.G.el.querySelectorAll('.cs')].forEach(c => (c.style.opacity = 0));
 }
 
-export function render() {
-  if (!layout()) return;
+/* Строит книгу и показывает страницу n, без n - прежний разворот. Возвращает false, если книге нет места: тогда
+   state.G не меняется, а номер разворота считать не по чему */
+export function render(n) {
+  if (!layout()) return false;
+  if (n) state.s = at(n);
   state.s = cl(state.s, 0, last());
   place();
   if (!state.born) rise();
   else alive();
   ahead();
+  return true;
 }
 
 export function ahead() {
   // соседние листы готовятся заранее, пока книга лежит спокойно
   clearTimeout(state.idle);
-  if (state.zoom || calm.matches) return;
+  // анимация появления книги вызывает ahead() по окончании, книга к этому времени может быть снята
+  if (!state.G || state.zoom || calm.matches) return;
   const jobs = [];
   const R = i => () => {
     if (!leaves.has(right(i) + '-' + left(i + 1)))
