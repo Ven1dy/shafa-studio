@@ -6,7 +6,7 @@
 |---|---|---|---|
 | [config.js](../../src/three/scene/config.js) | 32 | Настройки 3D: крепеж, слои, ракурсы | `FAST`, `LAY`, `VIEWS` |
 | [index.js](../../src/three/scene/index.js) | 97 | 3D-модель: команды для остальных разделов портала | `Scene` |
-| [input/camera.js](../../src/three/scene/input/camera.js) | 37 | Перелет камеры и подлет к выбранным деталям | `focus`, `to`, `initCamera` |
+| [input/camera.js](../../src/three/scene/input/camera.js) | 41 | Перелет камеры и подлет к выбранным деталям | `focus`, `aim`, `to`, `initCamera` |
 | [input/click.js](../../src/three/scene/input/click.js) | 45 | Щелчок по модели | `initClick` |
 | [input/hover.js](../../src/three/scene/input/hover.js) | 50 | Подсказка под указателем | `tip`, `initHover` |
 | [input/keys.js](../../src/three/scene/input/keys.js) | 32 | Клавиши 3D: Esc закрывает инструмент или снимает выделение, цифры - ракурсы | `key` |

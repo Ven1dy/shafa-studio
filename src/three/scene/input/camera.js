@@ -20,6 +20,10 @@ export function focus() {
   to(t.clone().add(d.normalize().multiplyScalar(Math.max(700, r * 1.75 * (C.aspect < 1 ? 1.5 : 1)))), t);
 }
 
+// положение камеры и точка взгляда после текущего перелета, без перелета - текущие
+export const aim = () =>
+  state.fly ? [state.fly.p1.clone(), state.fly.t1.clone()] : [C.position.clone(), O.target.clone()];
+
 export function to(p, t, now, dur) {
   if (now || calm.matches) {
     state.fly = null;

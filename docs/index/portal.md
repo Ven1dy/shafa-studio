@@ -26,8 +26,8 @@
 | [links/guest.js](../../src/sections/portal/links/guest.js) | 75 | Чужой вариант: из ссылки или из списка сравнения | `about`, `banner`, `tab`, `good`, `keep`, `initGuest` |
 | [links/link.js](../../src/sections/portal/links/link.js) | 139 | Ссылка на текущее место и переход по ней | `follow`, `share`, `initLink` |
 | [links/part-card.js](../../src/sections/portal/links/part-card.js) | 133 | Карточка детали по QR-коду | `openCard`, `sheetOf`, `initPartCard` |
-| [links/route.js](../../src/sections/portal/links/route.js) | 58 | Переход между разделами | `route`, `go`, `inModel`, `sw`, `initRoute` |
-| [links/search-menu.js](../../src/sections/portal/links/search-menu.js) | 101 | Поиск: строки разделов, инструментов и файлов | `menuItems` |
+| [links/route.js](../../src/sections/portal/links/route.js) | 66 | Переход между разделами | `route`, `go`, `goThen`, `inModel`, `sw`, `initRoute` |
+| [links/search-menu.js](../../src/sections/portal/links/search-menu.js) | 95 | Поиск: строки разделов, инструментов и файлов | `menuItems` |
 | [links/search.js](../../src/sections/portal/links/search.js) | 68 | Поиск: разделы, детали, листы, инструменты, фурнитура, вещи | `initSearch` |
 | [marks.js](../../src/sections/portal/marks.js) | 71 | Отметки работ и ход выполнения | `kS`, `kPart`, `kV`, `kA`, `press`, `chapKey`, `progress` |
 | [mix.js](../../src/sections/portal/mix.js) | 64 | Состав шкафа в настройках: запись, чтение, описание словами | `mixOf`, `packMix`, `unpackMix`, `readMix`, `saveMix`, `usual`, `mixText`, `mixLine` |
@@ -40,7 +40,7 @@
 | [offcut/list.js](../../src/sections/portal/offcut/list.js) | 15 | Свои обрезки в Store. У открытого чужого варианта (state.guest) они не применяются | `ownList`, `saveOwn`, `ownKey`, `piecesOf` |
 | [offcut/result.js](../../src/sections/portal/offcut/result.js) | 85 | Свои обрезки: что они дают в раскрое и в смете | `summary`, `about` |
 | [offcut/view.js](../../src/sections/portal/offcut/view.js) | 116 | Блок "Мои обрезки" в разделе "Раскрой": поля, список, итог, предупреждение | `offcuts`, `initOffcut` |
-| [sizes.js](../../src/sections/portal/sizes.js) | 149 | Размеры ниши: поля, хранение, полки | `DEF`, `PF`, `packS`, `inside`, `alike`, `own`, `fromStore`, `tagsIn`, `initSizes` |
+| [sizes.js](../../src/sections/portal/sizes.js) | 146 | Размеры ниши: поля, хранение, полки | `DEF`, `PF`, `packS`, `inside`, `alike`, `own`, `fromStore`, `tagsIn`, `initSizes` |
 | [start.js](../../src/sections/portal/start.js) | 48 | Запуск портала | `initStart` |
 | [state.js](../../src/sections/portal/state.js) | 17 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
 | [stencil/dialog.js](../../src/sections/portal/stencil/dialog.js) | 106 | Шаблоны отверстий 1:1: окно выбора и печать | `showStencils`, `initStencils` |

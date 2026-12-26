@@ -1,7 +1,7 @@
 /* Поиск: строки разделов, инструментов и файлов */
 import { $ } from '../../../base/lib/dom.js';
 import { share } from './link.js';
-import { go, inModel } from './route.js';
+import { go, goThen, inModel } from './route.js';
 import { openSurvey } from '../survey/dialog.js';
 import { Scene } from '../../../three/scene/index.js';
 
@@ -25,20 +25,17 @@ const sectionItems = () => [
     g: 'Раздел',
     t: 'Состав шкафа',
     d: 'число ящиков, секции, двери',
-    f() {
-      go('spec');
-      $('cons').scrollIntoView();
-    },
+    f: () => goThen('spec', () => $('cons').scrollIntoView()),
   },
   {
     g: 'Раздел',
     t: 'Размеры под замер',
     d: 'ширина ниши, высота, левая панель',
-    f() {
-      go('spec');
-      $('pW').scrollIntoView({ block: 'center' });
-      $('pW').focus();
-    },
+    f: () =>
+      goThen('spec', () => {
+        $('pW').scrollIntoView({ block: 'center' });
+        $('pW').focus();
+      }),
   },
 ];
 
@@ -69,10 +66,7 @@ const toolItems = () => [
     g: 'Инструмент',
     t: 'Приемка деталей',
     d: 'размеры из цеха',
-    f() {
-      go('spec');
-      $('fcB').scrollIntoView({ block: 'center' });
-    },
+    f: () => goThen('spec', () => $('fcB').scrollIntoView({ block: 'center' })),
   },
   toolItem('led', 'Подсветка'),
   toolItem('eve', 'Вечерний свет'),
