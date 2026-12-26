@@ -35,6 +35,8 @@ export function pickDoc(d) {
   $('tPop').disabled = d !== 'a';
   state.doc = d;
   state.s = 0;
+  state.want = 0; // страница из ссылки относится к прежнему документу
+  clearTimeout(state.idle); // задания таймера читают state.G
   state.G = null;
   state.born = false;
   wall.hidden = true;

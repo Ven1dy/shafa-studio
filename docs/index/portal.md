@@ -27,7 +27,7 @@
 | [links/link.js](../../src/sections/portal/links/link.js) | 139 | Ссылка на текущее место и переход по ней | `follow`, `share`, `initLink` |
 | [links/part-card.js](../../src/sections/portal/links/part-card.js) | 125 | Карточка детали по QR-коду | `openCard`, `sheetOf`, `initPartCard` |
 | [links/route.js](../../src/sections/portal/links/route.js) | 50 | Переход между разделами | `route`, `go`, `sw`, `initRoute` |
-| [links/search-menu.js](../../src/sections/portal/links/search-menu.js) | 102 | Поиск: строки разделов, инструментов и файлов | `menuItems` |
+| [links/search-menu.js](../../src/sections/portal/links/search-menu.js) | 107 | Поиск: строки разделов, инструментов и файлов | `menuItems` |
 | [links/search.js](../../src/sections/portal/links/search.js) | 67 | Поиск: разделы, детали, листы, инструменты, фурнитура | `initSearch` |
 | [marks.js](../../src/sections/portal/marks.js) | 67 | Отметки работ и ход выполнения | `kS`, `kPart`, `kV`, `kA`, `press`, `chapKey`, `progress` |
 | [mix.js](../../src/sections/portal/mix.js) | 61 | Состав шкафа в настройках: запись, чтение, описание словами | `mixOf`, `packMix`, `unpackMix`, `readMix`, `saveMix`, `usual`, `mixText`, `mixLine` |

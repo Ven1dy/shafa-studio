@@ -5,14 +5,19 @@ import { go } from './route.js';
 import { openSurvey } from '../survey/dialog.js';
 import { Scene } from '../../../three/scene/index.js';
 
-// инструмент 3D-модели: кнопка нажимается, только если инструмент выключен
+// инструмент 3D-модели: кнопка нажимается, только если инструмент выключен.
+// Раздел становится видимым в обработчике hashchange, до этого у сцены нет размера для расчета камеры
 const toolItem = (k, t) => ({
   g: 'Инструмент',
   t,
   d: '3D-модель',
   f() {
+    const press = () => {
+      if (!Scene.is(k)) $('tools').querySelector(`[data-t=${k}]`).click();
+    };
     go('model');
-    if (!Scene.is(k)) $('tools').querySelector(`[data-t=${k}]`).click();
+    if ($('p-model').hidden) addEventListener('hashchange', press, { once: true });
+    else press();
   },
 });
 
