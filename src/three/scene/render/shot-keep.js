@@ -21,6 +21,7 @@ export function rememberStage(name) {
       dayBg: state.dayBg,
       pos: C.position.clone(),
       tg: O.target.clone(),
+      fly: state.fly, // poseStage прерывает перелет камеры, после снимка он продолжается
       asp: C.aspect,
       sel: state.sel,
       ghost: state.ghost,
@@ -93,6 +94,7 @@ export function restoreStage(keep, led0, ed0, pk) {
   C.position.copy(keep.pos);
   O.target.copy(keep.tg);
   O.update();
+  state.fly = keep.fly;
   apply();
   size();
   draw();

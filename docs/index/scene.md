@@ -16,7 +16,7 @@
 | [load/mode.js](../../src/three/scene/load/mode.js) | 92 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
 | [load/view.js](../../src/three/scene/load/view.js) | 118 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
 | [make.js](../../src/three/scene/make.js) | 134 | Создание сцены: порядок запуска модулей | `make` |
-| [parts/boom.js](../../src/three/scene/parts/boom.js) | 115 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
+| [parts/boom.js](../../src/three/scene/parts/boom.js) | 122 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
 | [parts/doors.js](../../src/three/scene/parts/doors.js) | 75 | Двери, ящики и кнопки показа | `doorsOpen`, `doorButtons`, `sync`, `initDoors` |
 | [parts/place.js](../../src/three/scene/parts/place.js) | 60 | Положение деталей: двери, ящики, разборка | `place`, `mats`, `wipe` |
 | [parts/rebuild.js](../../src/three/scene/parts/rebuild.js) | 135 | Сборка сцены из расчета | `rebuild`, `fill` |
@@ -27,7 +27,7 @@
 | [render/render.js](../../src/three/scene/render/render.js) | 79 | Вывод кадра и сравнение декоров | `tone`, `shoot`, `render1`, `initRender` |
 | [render/resize.js](../../src/three/scene/render/resize.js) | 54 | Размер холста и фон | `bg`, `size`, `ro`, `initResize` |
 | [render/shot-album.js](../../src/three/scene/render/shot-album.js) | 25 | Снимок сцены для альбома: вид, доли открытия, разборка | `shot` |
-| [render/shot-keep.js](../../src/three/scene/render/shot-keep.js) | 99 | Состояние сцены до снимка и его возврат | `rememberStage`, `restoreStage` |
+| [render/shot-keep.js](../../src/three/scene/render/shot-keep.js) | 101 | Состояние сцены до снимка и его возврат | `rememberStage`, `restoreStage` |
 | [render/shot.js](../../src/three/scene/render/shot.js) | 109 | Снимки: PNG для пользователя и кадры для альбома | `photo`, `poseStage`, `pickParts` |
 | [render/stage.js](../../src/three/scene/render/stage.js) | 34 | Рендер, сцена, камера и управление мышью | `st`, `R`, `S`, `C`, `O`, `vis`, `open`, `hidden`, `tint`, `initStage` |
 | [shelves/buttons.js](../../src/three/scene/shelves/buttons.js) | 67 | Правка полок: кнопки панели | `initShelvesButtons` |
