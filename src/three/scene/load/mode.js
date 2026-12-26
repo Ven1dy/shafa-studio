@@ -50,11 +50,13 @@ export function loadOn(on) {
   frame();
 }
 
-/* Полки от нижней до 2100 мм помещаются между верхним краем окна и панелью с ползунками */
+/* Полки от нижней до 2100 мм помещаются между верхним краем окна и панелью с ползунками.
+   У скрытой сцены высота и ширина равны 0, расчет дает NaN: камера остается на месте */
 function frame() {
   const h = st.clientHeight,
-    w = st.clientWidth,
-    free = Math.max(120, h - $('ldbar').offsetHeight - 100),
+    w = st.clientWidth;
+  if (!h || !w) return;
+  const free = Math.max(120, h - $('ldbar').offsetHeight - 100),
     // на широком экране справа стоит колонка инструментов
     wide = Math.max(200, w - (w > 760 ? 330 : 20)),
     low = Math.min(...state.b.parts.filter(q => ['sh', 'sn'].includes(q.code)).map(q => q.box[1])),

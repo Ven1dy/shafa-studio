@@ -1,7 +1,7 @@
 /* Вывод разворота и подготовка соседних */
 import { rise } from '../anim/movie.js';
 import { alive } from '../anim/play.js';
-import { leaves, right, cl, last, left, slots, real } from './base.js';
+import { leaves, right, cl, last, left, slots, real, at } from './base.js';
 import { layout, place } from './layout.js';
 import { bend, leaf } from './leaf.js';
 import { slot } from './slots.js';
@@ -23,19 +23,24 @@ export function lower() {
   [...state.G.el.querySelectorAll('.cs')].forEach(c => (c.style.opacity = 0));
 }
 
-export function render() {
-  if (!layout()) return;
+/* page - номер страницы, которую нужно открыть; без него остается текущий разворот.
+   Возвращает false, если у книги нет размера (раздел скрыт): state.G при этом не меняется */
+export function render(page) {
+  if (!layout()) return false;
+  if (page) state.s = at(page);
   state.s = cl(state.s, 0, last());
   place();
   if (!state.born) rise();
   else alive();
   ahead();
+  return true;
 }
 
 export function ahead() {
   // соседние листы готовятся заранее, пока книга лежит спокойно
   clearTimeout(state.idle);
-  if (state.zoom || calm.matches) return;
+  // без state.G книги на экране нет: вызов приходит из onfinish анимации появления после смены документа
+  if (!state.G || state.zoom || calm.matches) return;
   const jobs = [];
   const R = i => () => {
     if (!leaves.has(right(i) + '-' + left(i + 1)))

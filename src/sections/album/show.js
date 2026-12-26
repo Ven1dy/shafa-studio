@@ -1,5 +1,5 @@
 /* Показ раздела и изменение размера окна */
-import { st, small, right, cl, at, last, single } from './book/base.js';
+import { st, small, right, cl, at, last } from './book/base.js';
 import { go } from './book/fly.js';
 import { layout, place } from './book/layout.js';
 import { ahead, render } from './book/render.js';
@@ -44,12 +44,8 @@ export async function show() {
     return;
   }
   size = st.clientWidth + 'x' + (small() ? 0 : st.clientHeight);
-  if (state.want) {
-    state.G = { one: single() };
-    state.s = at(state.want);
-    state.want = 0;
-  }
-  render();
+  // страница из state.want остается до следующего показа, если книгу не удалось разместить
+  if (render(state.want)) state.want = 0;
 }
 
 export function initShow() {
@@ -57,12 +53,13 @@ export function initShow() {
     const z = st.clientWidth + 'x' + (small() ? 0 : st.clientHeight);
     if (state.dirty[state.doc] || $('p-album').hidden || !st.clientWidth || (z === size && state.G)) return;
     size = z;
-    const n = state.G ? right(state.s) : 1;
+    const n = state.G ? right(state.s) : state.want || 1;
     if (state.tl && state.tl < 1) {
       state.tl = popped ? 1 : 0;
       cancelAnimationFrame(popRaf);
     }
     if (layout()) {
+      state.want = 0;
       state.s = cl(at(Math.min(n, state.pages.length)), 0, last());
       place();
       ahead();

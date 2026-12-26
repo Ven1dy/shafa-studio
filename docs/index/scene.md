@@ -13,7 +13,7 @@
 | [input/pointer.js](../../src/three/scene/input/pointer.js) | 45 | Поиск детали под указателем | `ray`, `cv`, `dn`, `hitAt`, `initPointer` |
 | [input/select.js](../../src/three/scene/input/select.js) | 66 | Видимость и выделение деталей | `apply`, `hl`, `mark` |
 | [input/views.js](../../src/three/scene/input/views.js) | 38 | Готовые ракурсы | `go`, `initViews` |
-| [load/mode.js](../../src/three/scene/load/mode.js) | 79 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
+| [load/mode.js](../../src/three/scene/load/mode.js) | 81 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
 | [load/view.js](../../src/three/scene/load/view.js) | 118 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
 | [make.js](../../src/three/scene/make.js) | 143 | Создание сцены: порядок запуска модулей | `make` |
 | [parts/boom.js](../../src/three/scene/parts/boom.js) | 107 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
