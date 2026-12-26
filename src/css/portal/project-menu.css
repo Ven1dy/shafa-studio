@@ -1,4 +1,4 @@
-/* Меню карточки проекта */
+/* Меню карточки проекта и сообщение о выполненном действии */
 .pj-m {
   position: relative;
   z-index: 1;
@@ -46,4 +46,42 @@
 }
 .pj-l [data-act='remove'] {
   color: var(--red);
+}
+/* Сообщение остается под шапкой при прокрутке списка */
+#pjM {
+  position: sticky;
+  top: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--mut);
+  border-radius: 10px;
+  background: var(--soft);
+}
+#pjM p {
+  margin: 6px 0;
+}
+#pjM button {
+  flex: none;
+  width: 44px;
+  padding: 0;
+  border: 0;
+}
+#pjM svg {
+  display: block;
+  width: 20px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (max-width: 760px) {
+  #pjM {
+    top: 60px;
+  }
 }

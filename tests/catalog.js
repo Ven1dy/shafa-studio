@@ -78,7 +78,7 @@ setRate(plate, 0);
 [code.p, goodOf(plate).p] = [3000, 3000];
 const old = row('mat-F');
 assert.deepEqual([old.p, old.url, old.catalog, old.art], [was, undefined, true, '137867']);
-assert.equal(old.as, `зафиксирована в проекте, ${code.as}`);
+assert.equal(old.as, `зафиксирована в проекте, ${code.about}`);
 refix([plate]);
 assert.deepEqual([row('mat-F').p, row('mat-F').url, row('mat-F').as], [3000, code.url, code.as]);
 

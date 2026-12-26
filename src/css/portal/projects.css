@@ -49,10 +49,11 @@ header #prjN {
   background: var(--white-17);
   font-size: 14px;
 }
-.lobby :is(#nav, #bLink, #bFind, #guest) {
-  display: none;
+/* Высота шапки такая же, как с вкладками проекта */
+.lobby .prj {
+  min-height: 56px;
 }
-#pjM:empty {
+.lobby :is(#nav, #bLink, #guest) {
   display: none;
 }
 #pjL > h3 {
@@ -64,14 +65,42 @@ header #prjN {
 }
 /* Место для названия проекта: у кнопок шапки остаются значки, подпись - во всплывающей подсказке */
 @media (min-width: 1181px) and (max-width: 1500px) {
-  :is(#bLink, #bFind) span {
+  body:not(.lobby) :is(#bLink, #bFind) span {
     display: none;
   }
 }
 @media (min-width: 761px) and (max-width: 1180px) {
-  /* вкладки прокручиваются, название остается читаемым */
+  /* вкладки прокручиваются, название остается читаемым: у кнопки возврата в проекте остается стрелка */
   .prj {
     flex: 1 0 240px;
+    gap: 10px;
+  }
+  body:not(.lobby) #prjA {
+    padding: 0 9px;
+  }
+  body:not(.lobby) #prjA span {
+    display: none;
+  }
+  header #prjN {
+    padding: 0;
+  }
+}
+/* "Закрыт" под названием */
+@media (max-width: 1180px) {
+  .prj > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  header #prjN {
+    max-width: 100%;
+  }
+  #prjS {
+    padding: 0;
+    background: none;
+    color: var(--bar-mut);
+    font-size: 13px;
+    line-height: 1.2;
   }
 }
 @media (max-width: 760px) {
@@ -83,27 +112,15 @@ header #prjN {
     padding-right: 92px;
   }
   .lobby .prj {
-    padding-right: 0;
-  }
-  .prj > div {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
+    min-height: 52px;
+    padding-right: 46px;
   }
   header #prjN {
-    max-width: 100%;
     padding: 0;
   }
   #prjA {
     gap: 2px;
     padding: 0 10px 0 4px;
-  }
-  #prjS {
-    padding: 0;
-    background: none;
-    color: var(--bar-mut);
-    font-size: 13px;
-    line-height: 1.2;
   }
 }
 #prj {

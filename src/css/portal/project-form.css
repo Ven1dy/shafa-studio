@@ -37,7 +37,7 @@
   margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
-#pdOk {
+#pdOk.red {
   border-color: var(--red);
   color: var(--red);
 }

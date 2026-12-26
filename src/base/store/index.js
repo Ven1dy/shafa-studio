@@ -16,8 +16,10 @@ const setMode = next => {
   emit('mode');
 };
 
+/* Полная запись после сбоя означает, что место появилось: вместе с ней записано и недостающее */
 const saveLocal = change => {
   if (!save(change)) mode = 'off';
+  else if (mode === 'off') setMode('local');
 };
 
 /* Записывает несколько значений сразу, null удаляет запись. why - причина для подписчиков, pre - приставка области */
@@ -69,11 +71,11 @@ async function start() {
     return emit('remote');
   }
   listen(db, {
-    onData(all, cached) {
+    onData(all, cached, clean) {
       m = all;
       if (!cached) {
         clearTimeout(slow);
-        mode = 'db';
+        mode = clean ? 'db' : 'fail';
         loaded = true;
       }
       emit('remote');
@@ -83,9 +85,9 @@ async function start() {
       loaded = false; // изменения больше не приходят, записи могли устареть
       setMode('fail');
     },
-    onWrite(ok) {
+    onWrite(ok, clean) {
       if (!ok) setMode('fail');
-      else if (mode === 'fail') setMode('db');
+      else if (mode === 'fail' && clean) setMode('db');
     },
   });
 }
@@ -127,7 +129,7 @@ export const Store = {
     return project;
   },
   get text() {
-    return TEXT[mode];
+    return TEXT[mode === 'fail' && !loaded ? 'lost' : mode];
   },
   get mode() {
     return mode;

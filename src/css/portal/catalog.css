@@ -4,13 +4,25 @@
   align-items: center;
   min-height: 44px;
   color: inherit;
+  overflow-wrap: anywhere;
 }
-#ctMsg:empty,
-#ctgFile:empty {
+.ct-about {
+  margin: 0;
+}
+.ct-more summary,
+.ct-load > summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+#ctFind::placeholder,
+.ct-p input::placeholder {
+  color: var(--mut);
+  opacity: 1;
+}
+#ctMsg:empty {
   display: none;
-}
-#ctMsg {
-  color: var(--red);
 }
 #ctNums {
   grid-template-columns: repeat(3, minmax(0, 200px));
@@ -22,19 +34,18 @@
   display: flex;
   gap: 8px;
   max-width: 620px;
-  margin: 18px 0 0;
+  margin: 18px 0 24px;
 }
-.ct-bar input {
+.ct-bar input,
+.ct-p input {
   flex: 1;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 11px;
   border: 1px solid var(--mut);
   border-radius: 8px;
   background: var(--bg);
+  color: var(--ink);
   font-size: 16px;
-}
-#ctEmpty {
-  margin-top: 24px;
 }
 #ctList h3 {
   margin: 30px 0 6px;
@@ -59,7 +70,8 @@
 .ct-row a {
   color: inherit;
 }
-.ct-n span {
+.ct-n span,
+.ct-s span {
   overflow-wrap: anywhere;
 }
 .ct-p {
@@ -71,14 +83,7 @@
   white-space: nowrap;
 }
 .ct-p input {
-  width: 116px;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 1px solid var(--mut);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 16px;
+  flex: 0 1 116px;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -94,10 +99,11 @@
 }
 .ct-s b {
   font-weight: 500;
-  color: var(--red);
 }
-.ct-s span {
-  overflow-wrap: anywhere;
+#ctMsg,
+.ct-s b,
+.ct-row .ct-e {
+  color: var(--red);
 }
 .ct-row button {
   padding: 0 10px;
@@ -105,10 +111,22 @@
 }
 .ct-row .ct-e {
   grid-column: 2 / -1;
-  color: var(--red);
 }
 .ct-e:empty {
   display: none;
+}
+@media (min-width: 761px) {
+  .ct-load[open] > summary {
+    display: none;
+  }
+}
+@media (min-width: 981px) {
+  .ct-s > span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
 }
 @media (max-width: 980px) {
   .ct-row {
@@ -116,14 +134,17 @@
     gap: 4px 14px;
   }
   .ct-p input {
-    flex: 1;
+    flex-grow: 1;
   }
+  /* измененная цена и цена с примечанием: длинный источник занимает всю ширину строки */
   .ct-n,
-  .ct-row .ct-e {
+  .ct-row .ct-e,
+  .ct-row button,
+  .ct-row:has([data-back]:not([hidden])) .ct-s,
+  .ct-s:has(small) {
     grid-column: 1 / -1;
   }
   .ct-row button {
-    grid-column: 1 / -1;
     justify-self: start;
   }
 }

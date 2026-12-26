@@ -1,10 +1,12 @@
 /* Товары каталога: все плиты, кромка, фурнитура и работы, для которых проекту нужна цена */
-import { goodKey } from '../../../core/catalog/index.js';
+import { before, goodKey } from '../../../core/catalog/index.js';
 import { WC } from '../../../core/calc/index.js';
 import { DECORS } from '../tabs/decor-list.js';
 import { hardware } from '../tabs/hardware.js';
 import { JOB_ROWS } from '../tabs/jobs-calc.js';
+import { NO } from '../tabs/decor-solid.js';
 import { priceOf } from '../tabs/prices.js';
+import { MOVED } from './moved.js';
 
 /* Итоги проекта, в котором есть двери и ящики: по ним hardware() выдает полный список */
 const FULL = { j: {}, holes: [], doors: 1, drawers: 1, staples: 0 };
@@ -18,6 +20,9 @@ const good = (key, group, name, unit, x) => ({
   p: x?.p || 0,
   art: x?.art || '',
   url: x?.url || '',
+  about: x?.about || (x?.art ? 'артикул ' + x.art : ''),
+  note: x?.note || '',
+  listed: x?.note !== NO,
 });
 
 /* Ключ товара. id - "mat-F", "edge-P2", "hw-hinge", "job-cut", name - название строки сметы */
@@ -27,6 +32,9 @@ export const keyOfPlate = d => goodKey('dec-' + d.id, d.art);
    У плиты без кромки в тон ключ есть, а товара с ним в каталоге нет */
 export const keyOfEdge = (d, side) =>
   d.edge?.like ? keyOfRow(d.edge.like[side]) : goodKey(`dec-${d.id}-${side}`, d.edge?.[side]?.art);
+
+/* Ключи, под которыми цена товара могла быть записана раньше */
+export const pastKeys = key => before(key, MOVED);
 
 function build() {
   const list = [
@@ -63,6 +71,7 @@ function build() {
 }
 
 let list = null;
-/* [{ key, group, name, unit, p, art, url }], p - цена из прайса Kronas в коде или 0 */
+/* [{ key, group, name, unit, p, art, url, about, note, listed }]: p - цена Kronas в коде или 0, about - описание товара,
+   note - примечание к цене p, listed - цена p взята из прайса, а не из поиска */
 export const goods = () => (list ||= build());
 export const goodOf = key => goods().find(g => g.key === key);

@@ -46,15 +46,21 @@ function filter() {
 function totals() {
   const cell = (n, text) => `<div><b>${n}</b>${text}</div>`;
   $('ctNums').innerHTML =
-    cell(rows.length, 'всего товаров') +
+    cell(rows.length, 'товаров') +
     cell(rows.filter(none).length, 'без цены') +
-    cell(rows.filter(r => ownRate(r.g.key)).length, 'цен изменено');
+    cell(rows.filter(r => ownRate(r.g.key)).length, 'изменено');
+}
+
+/* На широком экране источник ограничен двумя строками, полный текст - в подсказке */
+function drawOne(row) {
+  drawRow(row, Store.ready, editing(row));
+  row.source.title = row.source.querySelector('span')?.textContent || '';
 }
 
 /* Обновляет значения по записям каталога */
 export function drawTable() {
   if (!rows.length) build();
-  for (const row of rows) drawRow(row, Store.ready, editing(row));
+  rows.forEach(drawOne);
   totals();
   filter();
 }
@@ -73,6 +79,6 @@ export function initTable() {
   };
   initRowEdit($('ctList'), rowOf, {
     before: row => kept.add(row),
-    done: row => drawRow(row, Store.ready, editing(row)),
+    done: drawOne,
   });
 }

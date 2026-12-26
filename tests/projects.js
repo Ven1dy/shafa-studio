@@ -95,7 +95,10 @@ assert.equal(remembered(), 'garderob');
 /* Удаление открытого проекта: записей не остается, открывается первый, другие проекты прежние */
 openProject(a);
 Store.put({ 'step-1': true, fix: '{}' });
+const steps = [];
+Store.on(() => projectOf(a) || steps.push(Object.keys(Store.of(a).all()).length));
 removeProject(a);
+assert.ok(steps[0] > 0 && steps.at(-1) === 0, 'проект убирается из списка раньше своих записей');
 const raw = localStorage.getItem('garderob-v1') + localStorage.getItem('garderob-projects');
 assert.ok(!raw.includes(a), 'в браузере остались записи');
 assert.deepEqual([Store.project, remembered(), projectOf(a)], ['garderob', 'garderob', null]);

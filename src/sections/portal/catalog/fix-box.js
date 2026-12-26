@@ -1,19 +1,20 @@
 /* Раздел "Закупка": дата цен проекта, обновление из каталога, закрытие проекта */
 import { $ } from '../../../base/lib/dom.js';
 import { Store } from '../../../base/store/index.js';
-import { packFix } from '../../../core/catalog/index.js';
+import { tab } from '../links/guest.js';
 import { current } from '../projects/list.js';
+import { fromStore } from '../sizes.js';
 import { state } from '../state.js';
 import { price } from '../tabs/buy.js';
 import { money } from '../tabs/decor-view.js';
 import { differs } from './fix-list.js';
 import { fixView } from './fix-view.js';
-import { closeProject, fixed, refix, reopenProject } from './rates.js';
+import { canUndo, forgetPast, refixWithUndo, undoLast } from './fix-undo.js';
+import { closeProject, fixed, reopenProject } from './rates.js';
 
 const off = new Set(); // товары, у которых снят флажок
 let open = false, // таблица раскрыта
   ask = false, // показан вопрос о закрытии проекта
-  past = [], // обновления, которые можно отменить: { date, was, now }, was и now - цены по ключам товаров
   html = '';
 
 const say = t => {
@@ -21,18 +22,16 @@ const say = t => {
 };
 const sum = () => state.BUY.reduce((a, x) => a + price(x) * x.q, 0);
 
-/* Цены могли обновить на другом устройстве: тогда прежние цены не возвращаются */
-const canUndo = () => {
-  const rates = fixed()?.rates,
-    last = past.at(-1);
-  return !!(rates && last) && Object.keys(last.now).every(k => rates[k] === last.now[k]);
-};
-
 /* Вызывается при каждом пересчете сметы. Без изменений разметка не заменяется */
 export function showFix() {
+  const guest = !!state.guest;
+  if (guest) {
+    ask = false;
+    say('');
+  }
   const next =
     fixed() || current().closed
-      ? fixView({ closed: current().closed, ...differs(), off, open, ask, undo: canUndo() })
+      ? fixView({ guest, closed: current().closed, ...differs(), off, open, ask, undo: canUndo() })
       : '';
   if (next === html) return;
   html = next;
@@ -46,15 +45,8 @@ const focus = f =>
 
 function update(keys) {
   if (!keys.length) return;
-  const before = sum(),
-    { date, rates } = fixed();
-  refix(keys);
-  const now = fixed().rates;
-  past.push({
-    date,
-    was: Object.fromEntries(keys.map(k => [k, rates[k] || 0])),
-    now: Object.fromEntries(keys.map(k => [k, now[k]])),
-  });
+  const before = sum();
+  refixWithUndo(keys);
   showFix();
   say(`Обновлено цен: ${keys.length}. Изменение суммы сметы: ${money(sum() - before)}.`);
   focus('undo');
@@ -62,13 +54,7 @@ function update(keys) {
 
 function undo() {
   if (!canUndo()) return;
-  const { date, was } = past.pop(),
-    rates = { ...fixed().rates };
-  for (const k in was) {
-    if (was[k]) rates[k] = was[k];
-    else delete rates[k];
-  }
-  Store.set('fix', packFix({ date, rates }));
+  undoLast();
   showFix();
   say('Возвращены прежние цены проекта.');
 }
@@ -79,7 +65,36 @@ const question = on => {
   focus(on ? 'no' : 'close');
 };
 
+/* Открытому проекту добавляются из каталога цены товаров, у которых их не было, и сумма может измениться */
+function reopen() {
+  const before = sum(),
+    old = fixed()?.rates || {};
+  reopenProject();
+  const rates = fixed()?.rates || {},
+    added = Object.keys(rates).filter(k => !old[k]).length;
+  showFix();
+  say(
+    added
+      ? `Проект открыт. Из каталога добавлены цены товаров, у которых цены не было: ${added}. Изменение суммы сметы: ${money(sum() - before)}. Остальные цены прежние.`
+      : 'Проект открыт, цены остались прежними.',
+  );
+  focus('close');
+}
+
+/* Возврат из варианта, как кнопкой "Вернуть мой проект" */
+function home() {
+  state.guest = null;
+  tab(null);
+  fromStore();
+  showFix();
+  say('Открыт ваш проект.');
+  $('bFix').scrollIntoView({ block: 'nearest' });
+  focus(current().closed ? 'reopen' : 'close');
+}
+
 const ACT = {
+  home,
+  reopen,
   some: () =>
     update(
       differs()
@@ -96,11 +111,6 @@ const ACT = {
     closeProject();
     say('');
     focus('reopen');
-  },
-  reopen() {
-    reopenProject();
-    say('Проект открыт, цены остались прежними.');
-    focus('close');
   },
 };
 
@@ -128,7 +138,7 @@ export function initFixBox() {
   Store.on(why => {
     if (why !== 'open') return;
     off.clear();
-    past = [];
+    forgetPast();
     open = ask = false;
     say('');
     showFix();

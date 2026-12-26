@@ -55,6 +55,9 @@ export function changes(now, data, replace) {
   return change;
 }
 
+/* Записи, от которых зависят цены сметы проекта */
+export const PRICES = /^(fix$|price-|pfile)/;
+
 /* Обратные изменения: другие записи, сделанные позже, не затрагиваются */
 export const inverse = (now, change) => Object.fromEntries(Object.keys(change).map(k => [k, now[k] ?? null]));
 

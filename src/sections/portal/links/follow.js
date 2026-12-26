@@ -18,7 +18,7 @@ import { state } from '../state.js';
 import { Scene } from '../../../three/scene/index.js';
 import { Store } from '../../../base/store/index.js';
 
-let waiting = false; // проекта из ссылки нет в списке, но список еще загружается
+let waiting = false; // проекта из ссылки нет в списке, но список не прочитан
 
 /* Полный набор размеров из ссылки или null, если ссылка повреждена */
 function sizesOf(k) {
@@ -28,19 +28,28 @@ function sizesOf(k) {
 
 /* Открывает проект ссылки и возвращает сообщение. p - размеры из ссылки. Ссылка без кода относится к первому проекту:
    такие QR-коды уже наклеены на детали. Если проекта нет, он создается с тем же кодом: отметки не попадут в первый
-   проект, а копия данных с другого устройства подойдет по коду. Пока список не прочитан, создавать нельзя */
+   проект, а копия данных с другого устройства подойдет по коду. Пока список не прочитан, follow() сюда не доходит */
 function toProject(p, id = Store.first) {
-  const found = !!projectOf(id),
-    make = !found && Store.ready;
-  if (make) {
+  const found = !!projectOf(id);
+  if (!found) {
     createProject({ name: freeName(LINKED), code: id });
     Store.of(id).put(recordsOf(p));
   }
-  const to = found || make ? id : Store.first;
-  if (to !== Store.project) openProject(to);
-  if (make)
-    return 'Проекта из ссылки на этом устройстве не было, он создан с размерами из ссылки. Название, отметки и цены перенесите копией данных.';
-  return found ? '' : 'Список проектов не загружен, показаны размеры из ссылки.';
+  if (id !== Store.project) openProject(id);
+  return found
+    ? ''
+    : 'Проекта из ссылки на этом устройстве не было, он создан с размерами из ссылки. Название, отметки и цены перенесите копией данных.';
+}
+
+/* Проект не прочитан, и другим его заменять нельзя: отметки записались бы в чужой проект. Адрес ссылки остается в строке */
+function wait() {
+  document.body.classList.remove('lobby'); // на страницах вне проекта сообщение скрыто
+  notice(
+    Store.mode === 'wait'
+      ? 'Загружаю проект из ссылки...'
+      : 'База не отвечает, проект из ссылки откроется после загрузки.',
+    true,
+  );
 }
 
 function wear(tint) {
@@ -85,8 +94,8 @@ function toPlace(k, v) {
 
 export function follow(k) {
   const p = sizesOf(k);
-  waiting = !!p && !!k.j && Store.mode === 'wait' && !projectOf(k.j);
-  if (waiting) return notice('Загружаю проект из ссылки...');
+  waiting = !!p && !!k.j && !Store.ready && !projectOf(k.j);
+  if (waiting) return wait();
   const said = p ? toProject(p, k.j) : 'Ссылка повреждена, поэтому открыт ваш проект.';
   if (p) {
     state.guest = p;
@@ -104,7 +113,7 @@ export function follow(k) {
   if (v) sheetOf(v);
 }
 
-/* Отложенный переход выполняется, когда пришел список проектов или база не ответила за 10 с (Store.mode = 'slow') */
+/* Отложенный переход: route() снова вызывает follow(), и тот открывает проект или продолжает ждать */
 export function initFollow() {
   Store.on(() => {
     if (!waiting) return;

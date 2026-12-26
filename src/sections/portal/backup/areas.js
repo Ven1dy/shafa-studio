@@ -49,15 +49,22 @@ export function snapshot() {
 /* Коды проектов, которые изменение удаляет */
 export const removedBy = change => idsIn(change).filter(id => id !== Store.first && change[recordOf(id)] === null);
 
-/* Записывает изменения во все области. Сначала освобождается место удаленных проектов. Список проектов записывается
-   раньше записей проекта: у закрытого проекта цены не дополняются из каталога */
+const empty = id => Object.fromEntries(Object.keys(area(id).all()).map(k => [k, null]));
+
+/* Записывает изменения во все области. Другое устройство получает их по частям, поэтому важен порядок. Удаляемый проект
+   сначала исключается из списка, новый добавляется в список последним: в проект, которого нет в списке, портал цены не
+   записывает. Запись остальных проектов в списке идет раньше их данных: в закрытом проекте цены не дополняются */
 export function write(change) {
   const parts = byArea(change),
-    removed = removedBy(change);
+    shared = parts.get(SHARED) || {},
+    removed = removedBy(change),
+    added = idsIn(change).filter(id => shared['pr-' + id] && !Store.shared.get('pr-' + id) && id !== Store.first),
+    fresh = Object.fromEntries(added.map(id => ['pr-' + id, shared['pr-' + id]]));
   if (removed.includes(Store.project)) openProject(Store.first);
-  for (const id of removed) {
-    area(id).put(Object.fromEntries(Object.keys(area(id).all()).map(k => [k, null])));
-    parts.delete(id);
-  }
-  for (const id of new Set([SHARED, ...parts.keys()])) area(id).put(parts.get(id) || {});
+  Store.shared.put(Object.fromEntries(removed.map(id => ['pr-' + id, null])));
+  for (const id of removed) area(id).put(empty(id));
+  Store.shared.put(Object.fromEntries(Object.entries(shared).filter(([k]) => !(k in fresh))));
+  for (const [id, part] of parts)
+    if (id !== SHARED && !removed.includes(id)) area(id).put(added.includes(id) ? { ...empty(id), ...part } : part);
+  Store.shared.put(fresh);
 }

@@ -1,5 +1,5 @@
 /* Каталог цен: загрузка прайса файлом, проверка совпадений, перенос цен в каталог */
-import { $ } from '../../../base/lib/dom.js';
+import { $, calm } from '../../../base/lib/dom.js';
 import { pl } from '../../../base/lib/format.js';
 import { Store } from '../../../base/store/index.js';
 import { drawHead, initBox } from './load-box.js';
@@ -52,10 +52,19 @@ async function open(file) {
   run();
 }
 
+/* Таблица сравнения исчезает, и страница становится короче: экран возвращается к блоку с сообщением, фокус - к
+   выбору файла. На узком экране прокручивается вся страница,
+   и блок останавливается под закрепленной шапкой. На широком прокручивается main, шапка его не закрывает */
 function close(text) {
+  const box = $('ctgFile'),
+    head = document.querySelector('header'),
+    over = getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
   work = null;
   draw();
   say(text);
+  box.style.scrollMarginTop = over + 12 + 'px';
+  box.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+  $('pfPick').focus({ preventScroll: true });
 }
 
 function apply() {

@@ -78,11 +78,14 @@ function hardware(w, t, art, { no, ask, add }) {
 }
 
 function job(w, t, { no, ask, add }) {
-  const { base, thick } = w.t;
+  const { base, thick, cup } = w.t;
+  add(2 * overlap(w.t.words, t.words));
   if (base && t.base && base !== t.base) no('работа с другим материалом');
   else if (base && t.base) add(2);
+  else if (base) ask('материал не указан');
+  if (cup !== undefined && cup !== /петл|завис/.test(t.text)) no(cup ? 'присадка не под петлю' : 'присадка под петлю');
   if (thick && t.range && (thick < t.range[0] || thick > t.range[1])) no(`для толщины ${t.range.join('-')} мм`);
-  if (/криволин|столешниц|стилниц|давалч|замовник|заказчик/.test(t.text)) ask('особые условия работы');
+  if (/криволин|компакт|compact|столешниц|стилниц|давалч|замовник|заказчик/.test(t.text)) ask('особые условия работы');
 }
 
 /* Общая часть: вид, производитель, единица, отличие от прежней цены */

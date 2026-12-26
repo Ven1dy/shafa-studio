@@ -1,6 +1,6 @@
 /* Строка закупки для плиты и кромки: своя запись в Store и своя цена у каждого декора */
 import { WC } from '../../../core/calc/index.js';
-import { keyOfEdge, keyOfPlate, keyOfRow } from '../catalog/goods.js';
+import { keyOfEdge, keyOfPlate, keyOfRow, pastKeys } from '../catalog/goods.js';
 import { rateOf } from '../catalog/rates.js';
 import { filePrice, fileSource } from './price-file.js';
 import { priceOf } from './prices.js';
@@ -11,13 +11,14 @@ const owner = e => Object.keys(WC.TONED).find(k => WC.TONED[k].includes(e));
 const art = x => (x.art ? `артикул ${x.art}` : 'артикул не найден');
 
 /* Источник цены с учетом проекта и каталога. x - позиция Kronas из кода или undefined.
-   catalog: цена отличается от прайса в коде, страница Kronas к ней не относится */
+   catalog: цена отличается от прайса в коде, поэтому страница Kronas и примечание к цене (note) к ней не относятся,
+   остается описание товара (about) */
 function rated(key, x) {
   const r = rateOf(key);
   if (!r) return undefined;
   if (x && r.p === x.p) return { ...x, key, fixed: r.fixed };
   const from = r.fixed ? 'зафиксирована в проекте' : `из каталога${r.src ? ': ' + r.src : ''}`;
-  return { p: r.p, catalog: true, as: [from, x?.as].filter(Boolean).join(', '), art: x?.art, key, fixed: r.fixed };
+  return { p: r.p, catalog: true, as: [from, x?.about].filter(Boolean).join(', '), art: x?.art, key, fixed: r.fixed };
 }
 
 /* Цена из файла, загруженного в проект, по названию строки сметы */
@@ -28,15 +29,18 @@ function named(name, key) {
 
 /* Цена из файла, загруженного в проект, по артикулу важнее цены каталога */
 function cost(key, x) {
-  const p = x.art && filePrice(x.art);
-  return p ? { p, file: true, as: 'из файла прайса: ' + x.as, art: x.art, key } : rated(key, x);
+  const past = pastKeys(key).filter(k => /^a/.test(k)),
+    p = [x.art, ...past.map(k => k.slice(1))].map(a => a && filePrice(a)).find(Boolean);
+  return p ? { p, file: true, as: 'из файла прайса: ' + x.about, art: x.art, key } : rated(key, x);
 }
 
-/* Позиция Kronas для декора: { p, url, as, also, art } */
+/* Позиция Kronas для декора, поля те же, что у priceOf */
 const plateOf = d => ({
   p: d.p,
   url: d.url,
   as: [d.note, art(d)].filter(Boolean).join(', '),
+  about: art(d),
+  note: d.note,
   also: d.also,
   art: d.art,
 });
@@ -48,8 +52,9 @@ function edgeOf(d, e) {
   if (d.edge?.like) return priceOf(d.edge.like[sideOf(e)], '');
   if (!x) return undefined;
   const gap = Math.round((x.t - WC.EDGE[e].t) * 10) / 10,
-    odd = gap ? `: ${gap > 0 ? 'толще' : 'тоньше'} на ${num(Math.abs(gap))} мм, пильный размер изменится` : '';
-  return { p: x.p, url: x.url, as: `аналог ${x.name}, ${art(x)}${odd}`, art: x.art };
+    odd = gap ? `: ${gap > 0 ? 'толще' : 'тоньше'} на ${num(Math.abs(gap))} мм, пильный размер изменится` : '',
+    about = `аналог ${x.name}, ${art(x)}${odd}`;
+  return { p: x.p, url: x.url, as: about, about, art: x.art };
 }
 
 function edgeFrom(d, e) {

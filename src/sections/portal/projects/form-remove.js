@@ -1,29 +1,59 @@
-/* Диалог удаления проекта: название и число записей, которые исчезнут */
+/* Вопрос перед удалением и перед закрытием проекта */
 import { $ } from '../../../base/lib/dom.js';
 import { pl } from '../../../base/lib/format.js';
 import { Store } from '../../../base/store/index.js';
+import { refusal } from './form.js';
 import { projectOf, removeProject } from './list.js';
 
-let target = null; // { id, name, done } проекта, который предложено удалить
+let agreed = null; // действие после согласия
+
+function ask(title, text, button, danger, run) {
+  agreed = run;
+  $('pdT').textContent = title;
+  $('pdI').textContent = text;
+  $('pdOk').textContent = button;
+  $('pdOk').className = danger ? 'red' : 'go';
+  $('pd').showModal();
+}
 
 /* done(название) вызывается после удаления */
 export function askRemove(id, done) {
   const { name } = projectOf(id),
-    n = Object.keys(Store.of(id).all()).length;
-  target = { id, name, done };
-  $('pdT').textContent = `Удалить проект "${name}"?`;
-  $('pdI').textContent =
-    `${pl(n, 'запись проекта исчезнет', 'записи проекта исчезнут', 'записей проекта исчезнут')}: размеры, отметки, цены и остальные данные. Вернуть их будет нельзя. Общий каталог цен и другие проекты не изменятся.`;
-  $('pd').showModal();
+    n = Object.keys(Store.of(id).all()).length,
+    lost = n
+      ? `${pl(n, 'запись проекта исчезнет', 'записи проекта исчезнут', 'записей проекта исчезнут')}: размеры, отметки, цены и остальные данные. Вернуть их будет нельзя.`
+      : 'В проекте нет записей.';
+  ask(
+    `Удалить проект "${name}"?`,
+    `${lost} Общий каталог цен и другие проекты не изменятся.`,
+    'Удалить проект',
+    true,
+    () => {
+      removeProject(id);
+      done(name);
+      $('pjA').focus({ preventScroll: true }); // карточки, на которой был фокус, больше нет
+    },
+  );
 }
+
+/* Те же последствия называет вопрос в разделе "Закупка", см. catalog/fix-view.js */
+export const askClose = (id, run) =>
+  ask(
+    `Закрыть проект "${projectOf(id).name}"?`,
+    'Цены останутся такими, как сейчас: каталог их не изменит, поля цен в смете будут только для чтения. Отметки "куплено" останутся доступны. Проект можно открыть снова.',
+    'Да, закрыть',
+    false,
+    run,
+  );
 
 export function initRemove() {
   $('pdX').onclick = () => $('pd').close();
   $('pdOk').onclick = () => {
-    const { id, name, done } = target;
+    if (refusal()) {
+      $('pdI').textContent = refusal(); // связь пропала, пока диалог был открыт
+      return;
+    }
     $('pd').close();
-    removeProject(id);
-    done(name);
-    $('pjA').focus(); // карточки, на которой был фокус, больше нет
+    agreed();
   };
 }

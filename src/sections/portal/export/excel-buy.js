@@ -29,9 +29,11 @@ const origin = x =>
       ? 'нет цены'
       : x.from.file
         ? 'файл прайса'
-        : x.from.catalog
-          ? 'каталог цен'
-          : 'прайс Kronas';
+        : x.from.fixed
+          ? 'цена проекта'
+          : x.from.catalog
+            ? 'каталог цен'
+            : 'прайс Kronas';
 
 /* Дата цен под сметой */
 const dates = () => {

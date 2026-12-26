@@ -76,7 +76,8 @@ export function remembered() {
   }
 }
 
-/* Удаляет проект со всеми записями. Первый проект не удаляется */
+/* Удаляет проект со всеми записями. Первый проект не удаляется. Сначала проект убирается из списка: иначе другое
+   устройство, на котором он открыт, успевает снова записать в него цены */
 export function removeProject(id) {
   if (id === FIRST) return;
   if (Store.project === id) openProject(FIRST);
@@ -85,6 +86,6 @@ export function removeProject(id) {
     localStorage.removeItem('garderob-ribbon-' + id); // закладка альбома
   } catch (e) {}
   const all = Store.of(id).all();
-  Store.of(id).put(Object.fromEntries(Object.keys(all).map(k => [k, null])));
   Store.shared.set('pr-' + id, null);
+  Store.of(id).put(Object.fromEntries(Object.keys(all).map(k => [k, null])));
 }

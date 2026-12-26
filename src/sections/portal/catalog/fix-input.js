@@ -1,19 +1,24 @@
 /* Ввод цены в смете: запись с задержкой в тот проект, в котором цена введена */
 import { Store } from '../../../base/store/index.js';
-import { current } from '../projects/list.js';
+import { current, projectOf } from '../projects/list.js';
 import { state } from '../state.js';
 
 const DELAY = 400; // мс
 const pend = new Map(); // введенные цены до записи: id строки -> { v, project, timer }
 
-/* Цена до записи или undefined. null - поле очищено у строки без цены */
-export const pending = id => pend.get(id)?.v;
+/* Цена до записи или undefined. null - поле очищено у строки без цены.
+   После смены проекта цена еще не записана, но к смете открытого проекта она не относится */
+export const pending = id => {
+  const x = pend.get(id);
+  return x?.project === Store.project ? x.v : undefined;
+};
 
 function write(id) {
   const { v, project, timer } = pend.get(id);
   clearTimeout(timer);
   pend.delete(id);
-  Store.of(project).set('price-' + id, v);
+  // проект могли удалить в другой вкладке, пока ввод ждал записи
+  if (projectOf(project)) Store.of(project).set('price-' + id, v);
 }
 
 /* Записывает все введенное сразу: при смене проекта ввод не ждет таймера */

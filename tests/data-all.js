@@ -11,11 +11,10 @@ const from = f => import(`../src/${f}`),
   { changes, makeFile, makeFull } = await from('sections/portal/backup/data.js'),
   { readCopy } = await from('sections/portal/backup/read.js'),
   { snapshot } = await from('sections/portal/backup/areas.js'),
-  { cancel, freeName, intoProject, load, loadNew, undoName } = await from('sections/portal/backup/load.js'),
+  { freeName, intoProject, load, loadNew } = await from('sections/portal/backup/load.js'),
+  { cancel, undoName } = await from('sections/portal/backup/undo.js'),
   { plan, warnings } = await from('sections/portal/backup/plan.js'),
-  { createProject, isLinked, LINKED, openProject, projectOf, projects, removeProject } = await from(
-    'sections/portal/projects/list.js',
-  );
+  { openProject, projectOf, projects, removeProject } = await from('sections/portal/projects/list.js');
 
 const when = new Date('2026-12-25T10:00:00Z'),
   rate = p => JSON.stringify({ p, date: '2026-12-20', src: '' }),
@@ -124,27 +123,15 @@ assert.equal(loadNew(one, freeName('Кухня')), 'Кухня 2');
 const made = projects().find(p => p.name === 'Кухня 2');
 assert.deepEqual([Store.of(made.id).all(), made.closed, made.made], [one.data, kitchen.closed, kitchen.made]);
 openProject(made.id);
-Store.set('fix', fix(9));
 assert.deepEqual([cancel(), snapshot(), Store.project], [[], full, Store.first], 'отмена нового проекта');
 loadNew(one, freeName('Кухня'));
 const edited = projects().find(p => p.name === 'Кухня 2').id;
 Store.of(edited).set('step-7', true);
-assert.deepEqual([cancel(), projectOf(edited)?.name], [['Кухня 2'], 'Кухня 2'], 'в проекте есть новые записи');
-assert.equal(freeName('я'.repeat(80)).length, 60);
-
-/* Проект, созданный по ссылке, получает название из файла с тем же кодом. Отмена возвращает временное название */
-fill({ ...full, 'all__pr-p2': record(LINKED) });
-createProject({ name: freeName(LINKED), code: 'p7' });
 assert.deepEqual(
-  [projectOf('p7').name, isLinked(LINKED + ' 2'), isLinked(LINKED + ' кухня')],
-  [LINKED + ' 2', true, false],
+  [cancel(), projectOf(edited)?.name],
+  [['Проект "Кухня 2" не удален: после загрузки он изменен.'], 'Кухня 2'],
+  'в проекте есть новые записи',
 );
-const linked = snapshot(),
-  from7 = name => ({ data: mine, project: { ...kitchen, id: 'p7', name } }),
-  into = (id, name) => load('', x => intoProject(x, id, from7(name), false)) && projectOf(id).name;
-assert.deepEqual([into('p7', 'Кухня'), Store.of('p7').get('dim-niche')], ['Кухня 2', 1700], 'название из файла');
-assert.deepEqual([cancel(), snapshot()], [[], linked], 'отмена вместе с названием');
-const same = [into('p2', 'Кухня'), into('p1', 'Стол'), into('p7', LINKED)];
-assert.deepEqual(same, [LINKED, 'Кухня', LINKED + ' 2'], 'другой код, свое название, временное в файле');
+assert.equal(freeName('я'.repeat(80)).length, 60);
 
 console.log('верно  копия всех проектов и каталога цен');

@@ -4,4 +4,4 @@
 
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
-| [index.js](../../src/core/catalog/index.js) | 38 | Каталог цен: запись цены, цены проекта на дату, разница с каталогом | `goodKey`, `readRate`, `packRate`, `readFix`, `packFix`, `changed` |
+| [index.js](../../src/core/catalog/index.js) | 54 | Каталог цен: запись цены, цены проекта на дату, разница с каталогом | `goodKey`, `before`, `carried`, `readRate`, `packRate`, `readFix`, `packFix`, `changed` |

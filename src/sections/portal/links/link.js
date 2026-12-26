@@ -37,12 +37,20 @@ function place() {
   return [{ tab: t }, N[t]];
 }
 
+/* Что откроется по ссылке на другом устройстве. Ссылка ведет на общедоступную страницу, где записей портала claude.ai нет */
+const farText = () =>
+  ['local', 'off'].includes(Store.mode)
+    ? 'Проект хранится только на этом устройстве: на другом по ссылке будет создан проект с этими размерами, без названия, цен и отметок.'
+    : 'В портале на claude.ai проект виден на всех ваших устройствах. Ссылка ведет на общедоступную страницу: там будет создан проект с этими размерами, без названия, цен и отметок.';
+
 export function share() {
   const [o, n] = place(),
     tint = paintCode(),
+    first = Store.project === Store.first,
     u = Link.url(Object.assign({ j: Store.project, p: state.b.p, d: DEF, tint: o.part ? {} : tint }, o));
   $('lkI').textContent =
-    `Наведите камеру телефона на код. Откроется ${n}. ${about(state.b.p)[0].toUpperCase() + about(state.b.p).slice(1)}${!o.part && Object.keys(tint).length ? ', с примеркой цвета' : ''}.${o.tab === 'cut' && state.T.cuts.some(c => c.own) ? ' Свои обрезки в ссылку не входят: на другом устройстве без копии ваших данных раскрой будет без них, а номера листов могут отличаться.' : ''}${Store.project === Store.first ? '' : ' Проект хранится только на этом устройстве: на другом по ссылке будет создан проект с этими размерами, без названия, цен и отметок.'}`;
+    `Наведите камеру телефона на код. Откроется ${n}. ${about(state.b.p)[0].toUpperCase() + about(state.b.p).slice(1)}${!o.part && Object.keys(tint).length ? ', с примеркой цвета' : ''}.${o.tab === 'cut' && state.T.cuts.some(c => c.own) ? ' Свои обрезки в ссылку не входят: на другом устройстве без копии ваших данных раскрой будет без них, а номера листов могут отличаться.' : ''}${first ? '' : ' ' + farText()}`;
+  $('lkF').hidden = !first;
   $('lkQ').innerHTML = Link.svg(u, 3, 'M');
   $('lkU').value = u;
   $('lkC').textContent = 'Скопировать ссылку';

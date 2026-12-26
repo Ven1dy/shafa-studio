@@ -6,9 +6,10 @@ import { save } from '../export/save.js';
 import { current, projectOf, today } from '../projects/list.js';
 import { snapshot } from './areas.js';
 import { changes, makeFile, makeFull } from './data.js';
-import { cancel, freeName, intoProject, load, loadNew, nameFrom, undoName } from './load.js';
+import { freeName, intoProject, load, loadNew, recordFrom } from './load.js';
 import { readCopy } from './read.js';
-import { records, show } from './view.js';
+import { cancel, undoName } from './undo.js';
+import { mountBackup, records, show } from './view.js';
 
 const BIGGEST = 20e6; // байт
 let loaded = null; // прочитанный файл и код проекта { file, target }, пока открыто окно
@@ -55,7 +56,8 @@ async function openFile(blob) {
   }
   say('');
   loaded = { file, target };
-  $('bk').showModal();
+  $('bk').showModal(); // фокус получает заголовок: окно открывается с начала, а не с кнопок
+  $('bk').scrollTop = 0;
 }
 
 function showUndo() {
@@ -81,8 +83,12 @@ function take() {
 function apply(replace) {
   if (!loaded) return; // окно закрыто, файл не выбран
   const { file, target } = take();
-  if (!ready()) return; // связь прервана, пока окно было открыто
-  const name = file.full ? 'все проекты' : `проект "${nameFrom(file.project, target) || projectOf(target).name}"`,
+  if (ready()) fill(file, target, replace); // связь могла прерваться, пока окно было открыто
+}
+
+/* target - код проекта, для копии всех проектов не нужен */
+function fill(file, target, replace) {
+  const name = file.full ? 'все проекты' : `проект "${(recordFrom(file, target) || projectOf(target)).name}"`,
     count = load(name, now => (file.full ? changes(now, file.data, replace) : intoProject(now, target, file, replace)));
   done(`Загружено из файла: ${name}. Изменено: ${records(count)}.`);
 }
@@ -91,6 +97,8 @@ function applyNew() {
   if (!loaded) return;
   const { file } = take();
   if (!ready()) return;
+  // проект с этим кодом уже создан по ссылке: данные загружаются в него, второй проект не нужен
+  if (recordFrom(file, file.project.id)) return fill(file, file.project.id, false);
   const name = loadNew(file, freeName(file.project.name || 'Проект из файла'));
   done(`Создан проект "${name}". Он есть в списке проектов.`);
 }
@@ -98,17 +106,12 @@ function applyNew() {
 function back() {
   if (!undoName() || !ready()) return; // кнопка скрыта, пока нет загрузки для отмены
   const name = undoName(),
-    kept = cancel();
+    notes = cancel();
   done(
-    `Возвращены данные, которые были до загрузки: ${name}.` +
-      (kept.length ? ` Не удалены проекты с новыми записями: ${kept.map(n => `"${n}"`).join(', ')}.` : ''),
+    notes.length
+      ? `Загрузка отменена не полностью. ${notes.join(' ')}`
+      : `Возвращены данные, которые были до загрузки: ${name}.`,
   );
-}
-
-/* Кнопки копии всех проектов для страницы "Проекты" */
-function mountBackup(box) {
-  box.innerHTML =
-    '<h3>Копия данных</h3><p class="mut">В файл сохраняются все проекты и каталог цен. Копия нужна, если данные браузера будут удалены или портал откроют на другом устройстве.</p><div class="row"><button id="bkAllSave">Сохранить все проекты и цены</button><button id="bkAllLoad">Загрузить из файла</button><button id="bkAllUndo" hidden></button></div><p id="bkAllM" class="mut small" role="status"></p>';
 }
 
 export function initBackup() {

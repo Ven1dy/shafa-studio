@@ -1,28 +1,38 @@
 /* Цена товара: сначала зафиксированная в проекте, затем из общего каталога */
-import { changed, packFix, packRate, readFix, readRate } from '../../../core/catalog/index.js';
+import { carried, changed, packFix, packRate, readFix, readRate } from '../../../core/catalog/index.js';
 import { Store } from '../../../base/store/index.js';
 import { current, projectOf, saveProject, today } from '../projects/list.js';
-import { goodOf, goods } from './goods.js';
+import { goodOf, goods, pastKeys } from './goods.js';
+import { MOVED } from './moved.js';
 
 const FIX = 'fix';
 const RETRY = 3; // попыток записать одни и те же цены
 let memo = { text: null, fix: null };
 let last = { text: '', count: 0 }; // последняя автоматическая фиксация
 
+/* Прежние ключи записи каталога. Ключ, под которым остался другой товар, не входит: запись принадлежит ему */
+const pastRates = key => pastKeys(key).filter(k => !goodOf(k));
+
 /* Запись каталога { p, date, src } или null, если действует цена из прайса в коде */
-export const ownRate = key => readRate(Store.shared.get('cat-' + key));
+export const ownRate = key =>
+  [key, ...pastRates(key)].map(k => readRate(Store.shared.get('cat-' + k))).find(Boolean) || null;
 
 export const catalogPrice = key => ownRate(key)?.p || goodOf(key)?.p || 0;
 
 /* Меняет общий каталог. Цены открытых проектов при этом остаются прежними. p = 0 возвращает цену из прайса в коде */
 export function setRate(key, p, src) {
   Store.shared.set('cat-' + key, p > 0 ? packRate({ p, date: today(), src }) : null);
+  // запись по прежнему ключу заменена новой или отменена вместе с ней
+  for (const k of pastRates(key)) Store.shared.set('cat-' + k, null);
 }
 
 /* Цены проекта { date, rates } или null, если еще не зафиксированы */
 export function fixed() {
   const text = Store.get(FIX);
-  if (memo.text !== text) memo = { text, fix: readFix(text) };
+  if (memo.text !== text) {
+    const fix = readFix(text);
+    memo = { text, fix: fix && { ...fix, rates: carried(fix.rates, MOVED) } };
+  }
   return memo.fix;
 }
 

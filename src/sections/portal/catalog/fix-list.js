@@ -36,7 +36,11 @@ function good(c, lines) {
     q,
     diff: (c.now - c.was) * q,
     fixedBy: [...new Set(lines.map(reason).filter(Boolean))],
-    src: rate ? [rate.date && day(rate.date), rate.src].filter(Boolean).join(', ') : 'прайс Kronas',
+    src: rate
+      ? [rate.date && day(rate.date), rate.src].filter(Boolean).join(', ')
+      : goodOf(c.key)?.listed
+        ? 'прайс Kronas'
+        : 'страница Kronas',
   };
 }
 

@@ -26,6 +26,7 @@ export const about = p => {
 };
 
 let said = ''; // сообщение о ссылке, выводится вместо описания варианта
+let held = false; // ссылка ждет ответа базы: другое сообщение ее текст не заменяет
 
 export function banner() {
   const same = !!state.guest && alike(state.guest, own()),
@@ -42,8 +43,11 @@ export function banner() {
       said || `Открыт другой вариант: ${about(state.guest)}. Ваш проект: ${about(own())}.`;
 }
 
-/* Сообщение до перехода в другой раздел или смены варианта. Пустая строка убирает его */
-export function notice(text) {
+/* Сообщение до перехода в другой раздел или смены варианта. Пустая строка убирает его.
+   hold - сообщение остается, пока его не уберет переход или follow() */
+export function notice(text, hold = false) {
+  if (held && !hold && text) return;
+  held = hold;
   said = text;
   banner();
 }
@@ -51,6 +55,7 @@ export function notice(text) {
 /* Запоминает вариант для вкладки вместе с кодом проекта: в другом проекте он не применяется */
 export function tab(v) {
   said = '';
+  held = false;
   if (!v) $('guest').hidden = true;
   try {
     if (v) sessionStorage.setItem(TAB, JSON.stringify({ ...v, j: Store.project }));

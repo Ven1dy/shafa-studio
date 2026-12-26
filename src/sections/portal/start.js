@@ -18,7 +18,8 @@ import { fromStore, tagsIn } from './sizes.js';
 import { state } from './state.js';
 import { Store } from '../../base/store/index.js';
 
-/* Открытого проекта нет в списке: его удалили в другой вкладке или на другом устройстве. Открывается первый */
+/* Открытого проекта нет в списке: его удалили в другой вкладке или на другом устройстве. Открывается первый.
+   Только что созданный проект в списке есть всегда: хранилище дополняет ответ базы своими записями */
 function replaceLost() {
   if (!Store.ready || projectOf(Store.project)) return;
   openProject(Store.first);

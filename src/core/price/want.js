@@ -3,7 +3,14 @@ import { T } from '../calc/constants.js';
 import { code } from './text.js';
 import { isPlate, traits } from './traits.js';
 
-const JOBS = { 'job-cut': ['cut', 'dsp', T], 'job-cut-H': ['cut', 'hdf', null], 'job-edge': ['band', null, T] };
+/* Работа: вид, материал, толщина, cup - присадка под чашку петли */
+const JOBS = {
+  'job-cut': { kind: 'cut', base: 'dsp', thick: T },
+  'job-cut-H': { kind: 'cut', base: 'hdf', thick: null },
+  'job-edge': { kind: 'band', base: null, thick: T },
+  'job-hole': { kind: 'bore', base: null, thick: null, cup: false },
+  'job-hole-cup': { kind: 'bore', base: null, thick: null, cup: true },
+};
 /* Виды, где чужой размер или код означает другой товар */
 const FASTENER = ['conf', 'dowel', 'screw', 'euro', 'anchor'];
 
@@ -12,8 +19,8 @@ const FASTENER = ['conf', 'dowel', 'screw', 'euro', 'anchor'];
 export function want(x) {
   const known = x.id.startsWith('edge-') ? 'edge' : null,
     t = traits(x.name, x.size, known),
-    [job, base, thick] = JOBS[x.id] || (x.id === 'job-hole' ? ['bore', null, null] : []);
-  if (job) Object.assign(t, { kind: job, base, thick });
+    job = JOBS[x.id];
+  if (job) Object.assign(t, job);
   /* длинный код есть только у одного товара и может стоять в колонке артикула */
   const long = isPlate(t.kind) ? [] : [...t.codes].filter(c => c.length > 6);
   return {

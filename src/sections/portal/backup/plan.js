@@ -3,9 +3,9 @@ import { Store } from '../../../base/store/index.js';
 import { readProject } from '../../../core/project/index.js';
 import { projectOf, projects } from '../projects/list.js';
 import { byArea, idsIn, recordOf, removedBy, SHARED } from './areas.js';
-import { kinds } from './data.js';
+import { kinds, PRICES } from './data.js';
 
-const PRICES = /^(fix$|price-|pfile)/; // записи, от которых зависят цены сметы проекта
+export const SAME = 'без изменений';
 
 const listed = part =>
   kinds(part)
@@ -20,7 +20,7 @@ function fate(id, known, part, record) {
   if (id !== Store.first && record === null) return 'удалится';
   if (!known) return record ? 'добавится' : 'не добавится';
   const text = effect(part, record);
-  return text ? 'изменится: ' + text : 'без изменений';
+  return text ? 'изменится: ' + text : SAME;
 }
 
 /* Строки окна: [{ name, add, all }], add и all - результат кнопок "Добавить" и "Заменить все" */
@@ -39,7 +39,7 @@ export function plan(now, data, add, all) {
     }),
     rates = parts.map(p => {
       const cat = Object.entries(p.get(SHARED) || {}).filter(([k]) => !k.startsWith('pr-'));
-      return cat.length ? 'изменится: ' + listed(Object.fromEntries(cat)) : 'без изменений';
+      return cat.length ? 'изменится: ' + listed(Object.fromEntries(cat)) : SAME;
     });
   return [...rows, { name: 'Каталог цен', add: rates[0], all: rates[1] }];
 }

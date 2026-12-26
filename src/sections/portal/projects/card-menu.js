@@ -4,13 +4,17 @@ import { Store } from '../../../base/store/index.js';
 import { closeProject, reopenProject } from '../catalog/rates.js';
 import { go } from '../links/route.js';
 import { editProject, refusal } from './form.js';
-import { askRemove } from './form-remove.js';
+import { askClose, askRemove } from './form-remove.js';
 import { openProject, projectOf } from './list.js';
 
 let opened = ''; // код проекта, меню которого раскрыто
 export const menuOf = () => opened;
 
-const say = t => ($('pjM').textContent = t);
+/* Сообщение закреплено под шапкой: карточка может стоять далеко от начала страницы. Пустая строка убирает его */
+export function say(t) {
+  $('pjM').querySelector('p').textContent = t;
+  $('pjM').hidden = !t;
+}
 
 /* Меняются только атрибуты: перерисовка списка между нажатием и отпусканием кнопки отменила бы щелчок */
 function toggle(id) {
@@ -42,7 +46,7 @@ const ACTS = {
   },
   rename: id => editProject(id, 'name'),
   note: id => editProject(id, 'note'),
-  close: id => setClosed(id, true),
+  close: id => askClose(id, () => setClosed(id, true)),
   reopen: id => setClosed(id, false),
   remove: id => askRemove(id, name => say(`Проект "${name}" удален.`)),
 };
@@ -62,6 +66,10 @@ function click(e) {
 }
 
 export function initCardMenu() {
+  $('pjM').querySelector('button').onclick = () => {
+    say('');
+    $('pjA').focus();
+  };
   $('pjL').addEventListener('click', click);
   $('pjL').addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !opened) return;

@@ -14,6 +14,22 @@ const parse = text => {
 /* Ключ товара: артикул Kronas, без артикула - id строки. Один артикул в разных строках сметы - один товар */
 export const goodKey = (id, art) => (art ? 'a' + art : id);
 
+/* Прежние ключи товара, начиная с последнего. moved - замены { прежний ключ: новый }, замен подряд бывает несколько */
+export const before = (key, moved, seen = [key]) =>
+  Object.keys(moved)
+    .filter(k => moved[k] === key && !seen.includes(k))
+    .flatMap(k => [k, ...before(k, moved, [...seen, k])]);
+
+/* Цены по новым ключам товаров: если цены по новому ключу нет, берется записанная по прежнему */
+export function carried(rates, moved) {
+  const out = { ...rates };
+  for (const key of Object.values(moved).filter(Boolean)) {
+    const old = before(key, moved).find(k => rates[k]);
+    if (!rates[key] && old) out[key] = rates[old];
+  }
+  return out;
+}
+
 /* Цена в каталоге: { p, date, src }, src - откуда цена: "вписана вручную" или название файла */
 export function readRate(text) {
   const v = parse(text);

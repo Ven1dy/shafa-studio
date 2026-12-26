@@ -12,7 +12,6 @@ import { SEEN } from './prices.js';
 import { Store } from '../../../base/store/index.js';
 import { showFix } from '../catalog/fix-box.js';
 import { flush, pending, typed } from '../catalog/fix-input.js';
-import { since } from '../catalog/fix-list.js';
 import { current } from '../projects/list.js';
 
 let built = ''; // выбор работ и цены проекта, по которым собраны строки
@@ -87,7 +86,7 @@ export function money(all) {
       .map(g => `<div><b>${mon(G[g])}</b>${g.split(',')[0].toLowerCase()}</div>`)
       .join('') +
     (own ? `<div><b>${mon(own)}</b>снято: делаю сам</div>` : '');
-  $('bSince').textContent = since();
+  $('bOwn').hidden = closed;
   showFix();
   compare();
 }
