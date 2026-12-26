@@ -2,7 +2,7 @@
 import { to } from './book/fly.js';
 import { initBookPeek } from './book/peek.js';
 import { initBookPointer } from './book/pointer.js';
-import { drop } from './book/render.js';
+import { closeBook } from './book/render.js';
 import { initBookWheel } from './book/wheel.js';
 import { initDock, stop } from './tools/dock.js';
 import { initInkDraw } from './ink/draw.js';
@@ -21,16 +21,13 @@ export const Album = {
   set(d) {
     state.D = d;
     stop();
-    drop();
+    closeBook();
     flat();
     state.trail = [];
     $('kUndo').disabled = true;
     state.draws = null;
-    clearTimeout(state.idle);
-    state.peek = null;
     state.dirty = { a: true, l: true };
     $('pages').innerHTML = '';
-    state.G = null;
     state.wallFor = null;
     wall.hidden = true;
   },

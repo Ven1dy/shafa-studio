@@ -2,6 +2,7 @@
 import { $, calm } from '../../../base/lib/dom.js';
 import { to } from '../input/camera.js';
 import { draw } from '../render/loop.js';
+import { size } from '../render/resize.js';
 import { apply, mark } from '../input/select.js';
 import { O, C } from '../render/stage.js';
 import { state } from '../state.js';
@@ -40,6 +41,9 @@ export function boomTo(v) {
 
 // разборка одной кнопкой: комната растворяется, детали расходятся по очереди, камера делает круг
 export function burst() {
+  // первый расчет размера ставит общий ракурс: до него в state.from попала бы начальная камера.
+  // Во время снимка размер холста увеличен, менять его нельзя
+  if (!state.hold) size();
   walkOff();
   if (state.edit) tool('shelf', false);
   if (state.load) tool('load', false);
@@ -49,7 +53,9 @@ export function burst() {
     if (state.cut) tool('cut', false);
     mark(null);
     state.onPick(null);
-    state.from = [C.position.clone(), O.target.clone()];
+    // при незавершенном перелете камера возвращается к его цели, а не к промежуточному положению
+    const F = state.fly;
+    state.from = F ? [F.p1.clone(), F.t1.clone()] : [C.position.clone(), O.target.clone()];
     const f = far();
     to(f[0], f[1], false, 2600);
   } else {

@@ -30,6 +30,7 @@ const up = e => {
   if (!dr || e.pointerId !== dr.id) return;
   const d = dr;
   dr = null;
+  if (!state.G) return; // книга снята между нажатием и отпусканием
   if (d.F) {
     if (state.fl === d.F) {
       const v = d.f ? -d.v : d.v;

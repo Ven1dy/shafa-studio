@@ -4,6 +4,7 @@ import { alive } from '../anim/play.js';
 import { leaves, right, cl, last, left, slots, real, at } from './base.js';
 import { layout, place } from './layout.js';
 import { bend, leaf } from './leaf.js';
+import { dropPeek } from './peek.js';
 import { slot } from './slots.js';
 import { state } from '../state.js';
 import { calm } from '../../../base/lib/dom.js';
@@ -12,6 +13,15 @@ export function drop() {
   if (!state.fl) return;
   cancelAnimationFrame(state.fl.raf);
   state.fl = null;
+}
+
+/* Книга снята: перелистывание, поднятый угол и отложенная подготовка листов остановлены. Пока state.G пуст, их
+   таймеры и кадры не должны срабатывать: номера страниц считаются по state.G.one, листы вставляются в state.G.el */
+export function closeBook() {
+  dropPeek();
+  drop();
+  clearTimeout(state.idle);
+  state.G = null;
 }
 
 export function lower() {

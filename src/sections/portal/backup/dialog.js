@@ -65,6 +65,7 @@ async function openFile(file) {
 }
 
 function apply(replace) {
+  if (!loaded) return; // окно закрыто, файл не выбран
   const now = Store.all(),
     change = changes(now, loaded, replace);
   undo = inverse(now, change);
@@ -87,6 +88,7 @@ export function initBackup() {
   $('bkX').onclick = () => $('bk').close();
   $('bk').addEventListener('close', () => (loaded = null));
   $('bkUndo').onclick = () => {
+    if (!undo) return; // кнопка скрыта, пока нет загрузки для отмены
     Store.put(undo);
     undo = null;
     $('bkUndo').hidden = true;

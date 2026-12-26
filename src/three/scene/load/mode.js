@@ -15,6 +15,8 @@ import { bendShelves } from './view.js';
 
 const read = () => ({ kg: +$('ldA').value, on2: +$('ldB').value, rib: $('ldR').checked });
 
+let unframed = false; // режим включен при скрытом окне сцены, ракурс еще не выставлен
+
 export function loadOn(on) {
   if (!on) {
     state.load = null;
@@ -51,11 +53,13 @@ export function loadOn(on) {
 }
 
 /* Полки от нижней до 2100 мм помещаются между верхним краем окна и панелью с ползунками.
-   У скрытой сцены высота и ширина равны 0, расчет дает NaN: камера остается на месте */
+   У скрытого окна сцены размер 0: деление на h дало бы NaN в положении камеры, и камера уже не вернулась бы
+   к числам. Поэтому ракурс откладывается до появления размера */
 function frame() {
   const h = st.clientHeight,
     w = st.clientWidth;
-  if (!h || !w) return;
+  unframed = !h || !w;
+  if (unframed) return;
   const free = Math.max(120, h - $('ldbar').offsetHeight - 100),
     // на широком экране справа стоит колонка инструментов
     wide = Math.max(200, w - (w > 760 ? 330 : 20)),
@@ -78,4 +82,11 @@ export function initLoadMode() {
         draw();
       };
   $('ldX').onclick = () => tool('load', false);
+  // отложенный ракурс выставляется, когда окно сцены получит размер. Первый вызов size() ставит общий ракурс,
+  // поэтому он идет раньше frame() при любом порядке наблюдателей размера
+  new ResizeObserver(() => {
+    if (!state.load || !unframed) return;
+    size();
+    frame();
+  }).observe(st);
 }

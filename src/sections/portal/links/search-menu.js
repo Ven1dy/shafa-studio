@@ -48,10 +48,10 @@ const toolItems = () => [
     g: 'Инструмент',
     t: 'Разобрать на детали',
     d: '3D-модель',
-    f() {
-      go('model');
-      if ($('boom').value === '0') $('bBoom').click();
-    },
+    f: () =>
+      inModel(() => {
+        if ($('boom').value === '0') $('bBoom').click();
+      }),
   },
   toolItem('walk', 'Прогулка по комнате'),
   toolItem('shelf', 'Переставить полки'),

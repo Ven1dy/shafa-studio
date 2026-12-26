@@ -2,7 +2,7 @@
 import { st, small, right, cl, at, last } from './book/base.js';
 import { go } from './book/fly.js';
 import { layout, place } from './book/layout.js';
-import { ahead, render } from './book/render.js';
+import { ahead, closeBook, render } from './book/render.js';
 import { use } from './book/use.js';
 import { done } from './config.js';
 import { inks } from './ink/ink.js';
@@ -20,7 +20,7 @@ export async function show() {
   const my = state.doc,
     fresh = state.dirty[my];
   if (fresh) {
-    state.G = null;
+    closeBook();
     st.innerHTML = `<p class="load">${my === 'a' ? 'Собираю альбом...' : 'Собираю бирки...'}</p>`;
     if (document.fonts) await document.fonts.ready;
     await Mats.ready();
@@ -53,7 +53,10 @@ export function initShow() {
     const z = st.clientWidth + 'x' + (small() ? 0 : st.clientHeight);
     if (state.dirty[state.doc] || $('p-album').hidden || !st.clientWidth || (z === size && state.G)) return;
     size = z;
-    const n = state.G ? right(state.s) : state.want || 1;
+    // layout() прерывает перелистывание: книга строится на развороте, к которому оно шло
+    const F = state.fl,
+      s = F && !F.hold && !F.back ? F.t : state.s,
+      n = state.G ? right(s) : state.want || 1;
     if (state.tl && state.tl < 1) {
       state.tl = popped ? 1 : 0;
       cancelAnimationFrame(popRaf);

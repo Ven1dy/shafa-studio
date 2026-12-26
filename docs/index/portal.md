@@ -8,7 +8,7 @@
 | [accept/card.js](../../src/sections/portal/accept/card.js) | 129 | Приемка: поля фактических размеров в карточке детали | `factCard`, `openFact`, `openNext`, `syncFact`, `initAcceptCard` |
 | [accept/facts.js](../../src/sections/portal/accept/facts.js) | 43 | Приемка: запись фактических размеров каждой детали и подсчет проверенных | `factKey`, `readFact`, `writeFact`, `readAll`, `countFacts`, `partName` |
 | [backup/data.js](../../src/sections/portal/backup/data.js) | 61 | Копия данных: формат файла, проверка при чтении, список изменений | `makeFile`, `readFile`, `changes`, `inverse`, `kinds` |
-| [backup/dialog.js](../../src/sections/portal/backup/dialog.js) | 95 | Копия данных: сохранение в файл, окно загрузки, возврат прежних данных | `initBackup` |
+| [backup/dialog.js](../../src/sections/portal/backup/dialog.js) | 97 | Копия данных: сохранение в файл, окно загрузки, возврат прежних данных | `initBackup` |
 | [base.js](../../src/sections/portal/base.js) | 6 | Общее для разделов: вкладки, список листов | `TABS`, `SH` |
 | [calc.js](../../src/sections/portal/calc.js) | 124 | Пересчет проекта и обновление всех разделов | `calc` |
 | [compare/cases.js](../../src/sections/portal/compare/cases.js) | 57 | Сравнение вариантов: сохраненные размеры и стоимость каждого варианта | `cases`, `keepCase`, `count` |
