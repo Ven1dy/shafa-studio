@@ -22,7 +22,7 @@
 | [book/use.js](../../src/sections/album/book/use.js) | 10 | Выбор готового документа | `use` |
 | [book/wheel.js](../../src/sections/album/book/wheel.js) | 27 | Перелистывание колесом | `initBookWheel` |
 | [config.js](../../src/sections/album/config.js) | 3 | x | `done` |
-| [index.js](../../src/sections/album/index.js) | 60 | Альбом чертежей и бирки | `Album`, `initAlbum` |
+| [index.js](../../src/sections/album/index.js) | 65 | Альбом чертежей и бирки | `Album`, `initAlbum` |
 | [ink/draw.js](../../src/sections/album/ink/draw.js) | 104 | Пометки: рисование и ластик | `inkDown`, `inkMove`, `inkUp`, `pen`, `initInkDraw` |
 | [ink/ink.js](../../src/sections/album/ink/ink.js) | 101 | Пометки: хранение и вывод | `inkKey`, `inkOf`, `inkPut`, `inks`, `inkAt`, `inkSave` |
 | [model3d.js](../../src/sections/album/model3d.js) | 103 | Модель над книгой | `popped`, `popRaf`, `stance`, `scene3`, `pop`, `flat` |
@@ -37,7 +37,7 @@
 | [pages/svg.js](../../src/sections/album/pages/svg.js) | 65 | Чертежи для страниц: проекции, размеры, место детали в шкафу | `dimH`, `dimV`, `elev`, `svg`, `inRoom`, `locDefs`, `loc` |
 | [pages/views-svg.js](../../src/sections/album/pages/views-svg.js) | 109 | Чертежи видов: спереди с фасадами и без них, из комнаты, план | `closedView`, `insideView`, `roomView`, `planView` |
 | [pages/views.js](../../src/sections/album/pages/views.js) | 45 | Страницы: виды и план | `views` |
-| [show.js](../../src/sections/album/show.js) | 72 | Показ раздела и изменение размера окна | `show`, `initShow` |
+| [show.js](../../src/sections/album/show.js) | 73 | Показ раздела и изменение размера окна | `show`, `initShow` |
 | [sound.js](../../src/sections/album/sound.js) | 37 | Звук страниц | `rustle` |
 | [state.js](../../src/sections/album/state.js) | 34 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
 | [tools/dock-bar.js](../../src/sections/album/tools/dock-bar.js) | 52 | Нижняя панель альбома: поле номера страницы и ползунок с уменьшенной страницей | `enterPage`, `selectNumber`, `showPeek`, `seekPage`, `hidePeek` |
