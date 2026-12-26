@@ -19,8 +19,14 @@ export function go(v, now) {
   const a = C.aspect,
     k = v[0] === 'in' ? (a < 1 ? 1.25 : 1) : a < 1.25 ? Math.min(2, 1.3 / a) : 1.02,
     t = new THREE.Vector3(...v[3]),
-    p = new THREE.Vector3(...v[2]);
-  to(t.clone().add(p.sub(t).multiplyScalar(k)), t, now);
+    p = new THREE.Vector3(...v[2]),
+    pos = t.clone().add(p.sub(t).multiplyScalar(k));
+  if (state.from) {
+    // ракурс выбран при разобранном шкафе: сборка возвращает камеру в него, ползунок разборки ее не ведет
+    state.from = [pos.clone(), t.clone()];
+    state.hand = true;
+  }
+  to(pos, t, now);
   if (v[0] === 'in') {
     open.dl = open.dr = true;
     sync();

@@ -6,17 +6,17 @@
 |---|---|---|---|
 | [config.js](../../src/three/scene/config.js) | 32 | Настройки 3D: крепеж, слои, ракурсы | `FAST`, `LAY`, `VIEWS` |
 | [index.js](../../src/three/scene/index.js) | 99 | 3D-модель: команды для остальных разделов портала | `Scene` |
-| [input/camera.js](../../src/three/scene/input/camera.js) | 41 | Перелет камеры и подлет к выбранным деталям | `focus`, `aim`, `to`, `initCamera` |
+| [input/camera.js](../../src/three/scene/input/camera.js) | 53 | Перелет камеры и подлет к выбранным деталям | `focus`, `aim`, `to`, `initCamera` |
 | [input/click.js](../../src/three/scene/input/click.js) | 45 | Щелчок по модели | `initClick` |
 | [input/hover.js](../../src/three/scene/input/hover.js) | 50 | Подсказка под указателем | `tip`, `initHover` |
 | [input/keys.js](../../src/three/scene/input/keys.js) | 32 | Клавиши 3D: Esc закрывает инструмент или снимает выделение, цифры - ракурсы | `key` |
 | [input/pointer.js](../../src/three/scene/input/pointer.js) | 45 | Поиск детали под указателем | `ray`, `cv`, `dn`, `hitAt`, `initPointer` |
 | [input/select.js](../../src/three/scene/input/select.js) | 69 | Видимость и выделение деталей | `apply`, `hl`, `mark` |
-| [input/views.js](../../src/three/scene/input/views.js) | 38 | Готовые ракурсы | `go`, `initViews` |
+| [input/views.js](../../src/three/scene/input/views.js) | 44 | Готовые ракурсы | `go`, `initViews` |
 | [load/mode.js](../../src/three/scene/load/mode.js) | 92 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
 | [load/view.js](../../src/three/scene/load/view.js) | 118 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
 | [make.js](../../src/three/scene/make.js) | 136 | Создание сцены: порядок запуска модулей | `make` |
-| [parts/boom.js](../../src/three/scene/parts/boom.js) | 122 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
+| [parts/boom.js](../../src/three/scene/parts/boom.js) | 121 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
 | [parts/doors.js](../../src/three/scene/parts/doors.js) | 75 | Двери, ящики и кнопки показа | `doorsOpen`, `doorButtons`, `sync`, `initDoors` |
 | [parts/place.js](../../src/three/scene/parts/place.js) | 60 | Положение деталей: двери, ящики, разборка | `place`, `mats`, `wipe` |
 | [parts/rebuild.js](../../src/three/scene/parts/rebuild.js) | 135 | Сборка сцены из расчета | `rebuild`, `fill` |
@@ -37,7 +37,7 @@
 | [shelves/pointer.js](../../src/three/scene/shelves/pointer.js) | 54 | Правка полок: мышь и палец | `initShelvesPointer` |
 | [shelves/view.js](../../src/three/scene/shelves/view.js) | 124 | Правка полок: ручки, проемы, запрещенные зоны | `SV`, `SF`, `shM`, `yAt`, `gapsOf`, `edBuild`, `edPos`, `edBar`, `initShelvesView` |
 | [start.js](../../src/three/scene/start.js) | 19 | Первый запуск сцены | `initStart` |
-| [state.js](../../src/three/scene/state.js) | 54 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
+| [state.js](../../src/three/scene/state.js) | 55 | Общее изменяемое состояние пакета: поля, которые меняют несколько файлов | `state` |
 | [sun/bar.js](../../src/three/scene/sun/bar.js) | 64 | Панель солнца: ползунок времени, сторона окна, время года, показ суток | `showBar`, `initSunBar` |
 | [sun/beam.js](../../src/three/scene/sun/beam.js) | 104 | Прямые лучи солнца через окно: источник света, невидимая стена с проемом, вид окна | `fitWindow`, `aim`, `shakeBeam`, `initBeam` |
 | [sun/mode.js](../../src/three/scene/sun/mode.js) | 108 | Солнце: включение, плавная смена света, показ суток | `sunLight`, `eveTo`, `sunOn`, `playSun`, `stepSun`, `settleSun`, `initSun` |
