@@ -24,7 +24,7 @@ export const tip = (e, q) => {
 
 export function initHover() {
   cv.addEventListener('pointermove', e => {
-    if (state.edit || state.load || e.pointerType !== 'mouse' || e.buttons) return;
+    if (state.edit || state.load || state.where || e.pointerType !== 'mouse' || e.buttons) return;
     hv = e;
     if (!hr)
       hr = requestAnimationFrame(() => {

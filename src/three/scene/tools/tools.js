@@ -12,8 +12,10 @@ import { fill } from '../parts/rebuild.js';
 import { apply } from '../input/select.js';
 import { shelfOn } from '../shelves/mode.js';
 import { st, open } from '../render/stage.js';
+import { sunOn } from '../sun/mode.js';
 import { state } from '../state.js';
 import { go } from '../input/views.js';
+import { whereOn } from '../where/mode.js';
 import { walkOff, walkOn } from './walk.js';
 
 let TOOL;
@@ -21,12 +23,14 @@ let TOOL;
 export const IS = {
   shelf: () => !!state.edit,
   load: () => !!state.load,
+  where: () => !!state.where,
   tape: () => !!state.tape,
   cut: () => !!state.cut,
   xray: () => state.xray,
   things: () => !!(state.stuff && state.stuff.on),
   eve: () => state.eve,
   led: () => state.led,
+  sun: () => !!state.sun,
   walk: () => !!state.walk,
   cmp: () => !!state.split && !state.split.auto,
 };
@@ -41,6 +45,10 @@ export const tool = (k, on) => {
     loadOn(false);
     state.onTool('load');
   }
+  if (state.where && on && !['where', 'things', 'eve', 'led'].includes(k)) {
+    whereOn(false);
+    state.onTool('where');
+  }
   if (on !== IS[k]()) TOOL[k](on);
   state.onTool(k);
   return on;
@@ -50,6 +58,8 @@ export function initTools() {
   TOOL = {
     shelf: shelfOn,
     load: loadOn,
+    where: whereOn,
+    sun: sunOn,
     tape: on => {
       if (on) walkOff();
       state.tape = on ? { p: [], h: null } : null;

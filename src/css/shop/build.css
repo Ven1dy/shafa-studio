@@ -1,0 +1,150 @@
+/* Режим сборки: снимок шага, список деталей и крепежа. Всегда темный, как режим цеха */
+#bs {
+  color-scheme: dark;
+  --good: #2f7a4d; /* темнее общего: на нем белый текст 15 px */
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+}
+#bs[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(340px, 36vw, 540px);
+}
+#bsV[aria-pressed='true'] {
+  background: #ffb765;
+  color: #221a12;
+  border-color: #ffb765;
+}
+#bsI {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--soft);
+}
+#bsImg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+#bsN {
+  font-size: 18px;
+  color: var(--mut);
+}
+#bsW {
+  margin: 4px 0 8px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+#bsL h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+#bsS,
+#bsL p {
+  font-size: 17px;
+  line-height: 1.4;
+}
+#bsL * + h3 {
+  margin-top: 16px;
+}
+#bsL ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#bsL small {
+  display: block;
+  font-size: 15px;
+  color: var(--mut);
+}
+#bsL i {
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bsp li + li {
+  margin-top: 8px;
+}
+.bsp button,
+.bsh li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  font-size: 17px;
+  line-height: 1.3;
+  text-align: left;
+}
+.bsp button {
+  min-height: 64px;
+  padding: 8px 14px;
+  white-space: normal;
+}
+.bsp b {
+  min-width: 2.7em;
+  font-size: 20px;
+}
+.bsp button[aria-pressed='true'] {
+  background: var(--good);
+  color: #fff;
+  border-color: var(--good);
+}
+#bsL .bsp button[aria-pressed='true'] small {
+  color: inherit;
+}
+.bsp button[aria-pressed='true'] i::before {
+  content: '\2713\00a0';
+}
+.bsh li {
+  padding: 9px 2px;
+  border-top: 1px solid var(--line);
+}
+.bsh .dot {
+  margin: 0;
+}
+.bsh .dot:not([style]) {
+  visibility: hidden;
+}
+#bsFilm {
+  flex: none;
+  min-height: 56px;
+  font-size: 17px;
+}
+#bs .shb {
+  position: sticky;
+  bottom: -22px;
+  margin-bottom: -22px;
+  padding: 10px 0 22px;
+  background: var(--bg);
+}
+#bsNext {
+  background: #ffb765;
+  color: #221a12;
+  border-color: #ffb765;
+  font-weight: 600;
+  font-size: 24px;
+}
+#bs :focus-visible {
+  outline-color: #ffb765;
+}
+@media (max-width: 760px) {
+  #bs[open] {
+    grid-template: auto minmax(150px, 34dvh) minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  #bsW {
+    font-size: 22px;
+  }
+  #bs .shb {
+    bottom: -14px;
+    margin-bottom: -14px;
+    padding-bottom: 14px;
+  }
+}

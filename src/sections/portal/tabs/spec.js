@@ -4,7 +4,6 @@ import { WC } from '../../../core/calc/index.js';
 import { col } from '../../../view/draw/colors.js';
 import { $ } from '../../../base/lib/dom.js';
 import { esc, nf, pl, f1 } from '../../../base/lib/format.js';
-import { SH } from '../base.js';
 import { DEC, ASK } from './spec-data.js';
 import { state } from '../state.js';
 
@@ -13,12 +12,14 @@ const li = a => a.map(x => `<li><b>${esc(x[0])}</b> ${esc(x[1])}</li>`).join('')
 const HD = ['№', 'Деталь', 'Готовый, мм', 'Пильный, мм', 'Кол-во', 'Кромка по длине', 'Кромка по ширине', 'Примечание'];
 
 export function spec() {
-  const nS = SH().length,
+  const nS = state.T.cuts.reduce((a, c) => a + c.sheets, 0),
+    nO = state.T.cuts.reduce((a, c) => a + c.own, 0),
     nC = state.T.cuts.reduce((a, c) => a + c.cuts, 0),
     lC = state.T.cuts.reduce((a, c) => a + c.len, 0),
     eM = state.T.edges.reduce((a, e) => a + e.m, 0);
   $('nums').innerHTML = [
     [nS, 'листов'],
+    ...(nO ? [[nO, 'своих обрезков']] : []),
     [state.T.pcs, 'деталей'],
     [nC, `резов, ${nf(lC, 0)} м`],
     [nf(eM, 0), 'метров кромки'],
@@ -28,7 +29,7 @@ export function spec() {
     .map(x => `<div><b>${x[0]}</b>${x[1]}</div>`)
     .join('');
   $('cutsum').textContent =
-    `${pl(nS, 'лист', 'листа', 'листов')}, ${pl(nC, 'рез', 'реза', 'резов')}, пропил 4 мм. Цифра в круге: номер реза.`;
+    `${WC.countText(nS, nO)}, ${pl(nC, 'рез', 'реза', 'резов')}, пропил 4 мм. Цифра в круге: номер реза.`;
   $('holesum').textContent =
     `${pl(state.T.drilled, 'отверстие', 'отверстия', 'отверстий')}${state.T.notches ? ` и ${pl(state.T.notches, 'вырез', 'выреза', 'вырезов')}` : ''} на ${state.T.pcs} деталях.`;
   const tr = a => `<tr>${a.map((x, i) => `<td${i ? ' class="r"' : ''}>${esc(x)}</td>`).join('')}</tr>`;
@@ -37,6 +38,7 @@ export function spec() {
       c =>
         `<div><div class="pic m-${c.k}"></div><b>${esc(WC.MAT[c.k].name)}</b><span class="mut">${WC.MAT[c.k].use}</span><table>${[
           ['Листов ' + WC.MAT[c.k].L + ' x ' + WC.MAT[c.k].W, c.sheets],
+          ...(c.own ? [['Своих обрезков', c.own]] : []),
           ['Площадь деталей', nf(c.area) + ' м²'],
           ['Занято', Math.round(c.used * 100) + ' %'],
           ['Резов', `${c.cuts}, ${nf(c.len)} м`],

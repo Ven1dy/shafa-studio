@@ -1,0 +1,101 @@
+/* Сверление по шагам: телефон */
+@media (max-width: 760px) {
+  #drill[open] {
+    grid-template: auto minmax(130px, 32dvh) minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .drh {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px;
+  }
+  .drh h2 {
+    flex: 1 1 100%;
+    font-size: 17px;
+  }
+  #drSvg {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .drs {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 10px 14px 12px;
+    gap: 8px;
+  }
+  #drI {
+    gap: 8px;
+    font-size: 16px;
+  }
+  .drc:not(.wide) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .drc p {
+    padding: 6px 8px 8px;
+    border-left-width: 6px;
+    gap: 0 6px;
+    align-content: space-between;
+  }
+  .drc strong {
+    font-size: 38px;
+  }
+  .drc b {
+    font-size: 20px;
+  }
+  .drc.wide strong {
+    font-size: 32px;
+  }
+  .drc span {
+    font-size: 14px;
+  }
+  #drill .drd {
+    font-size: 25px;
+  }
+  .drtip {
+    font-size: 19px;
+    padding-block: 12px;
+  }
+  .drb button {
+    min-height: 76px;
+  }
+  #drGo {
+    padding: 0 8px;
+    font-size: 22px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .drb #drAll {
+    min-height: 46px;
+  }
+}
+/* Низкий экран телефона: место отдается координатам */
+@media (max-width: 760px) and (max-height: 700px) {
+  #drill[open] {
+    grid-template-rows: auto minmax(110px, 24dvh) minmax(0, 1fr);
+  }
+  #drI {
+    gap: 5px;
+    font-size: 15px;
+  }
+  #drill .drn {
+    font-size: 16px;
+  }
+  .drc strong {
+    font-size: 34px;
+  }
+  #drill .drd {
+    font-size: 21px;
+  }
+  .drs {
+    padding-block: 8px;
+  }
+  .drb {
+    gap: 6px 8px;
+  }
+  .drb button {
+    min-height: 64px;
+  }
+  .drb #drAll {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}

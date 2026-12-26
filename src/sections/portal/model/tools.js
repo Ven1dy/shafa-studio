@@ -5,6 +5,7 @@ import { save } from '../export/save.js';
 import { card } from './card.js';
 import { groups2 } from './groups.js';
 import { state } from '../state.js';
+import { showWhere } from '../where/panel.js';
 import { Scene } from '../../../three/scene/index.js';
 
 let s3 = 0;
@@ -21,8 +22,10 @@ const HINT = {
   cut: '',
   shelf: '',
   load: '',
+  where: '',
   things: 'Вещи нарисованы для масштаба, размеры примерные.',
   eve: '',
+  sun: '',
   walk: matchMedia('(pointer:coarse)').matches
     ? 'Круг справа: идти. Палец по экрану: смотреть. Нажмите на дверь или ящик, чтобы открыть.'
     : 'W A S D или стрелки: идти, Shift быстрее. Мышь с зажатой кнопкой: смотреть. Нажмите на дверь или ящик, чтобы открыть.',
@@ -31,6 +34,7 @@ const HINT = {
 export const tools = k => {
   say3('');
   document.querySelectorAll('#tools [data-t]').forEach(x => x.setAttribute('aria-pressed', Scene.is(x.dataset.t)));
+  showWhere();
 };
 
 const full = () => {
@@ -95,9 +99,11 @@ export function initModelTools() {
         KeyS: 'cut',
         KeyX: 'xray',
         KeyV: 'things',
+        KeyH: 'where',
         KeyL: 'eve',
         KeyP: 'walk',
         KeyI: 'led',
+        KeyO: 'sun',
         KeyK: 'shelf',
         KeyG: 'load',
       },

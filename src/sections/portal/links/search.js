@@ -1,4 +1,4 @@
-/* Поиск: разделы, детали, листы, инструменты, фурнитура */
+/* Поиск: разделы, детали, листы, инструменты, фурнитура, вещи */
 import { WC } from '../../../core/calc/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { pl, f1 } from '../../../base/lib/format.js';
@@ -7,14 +7,14 @@ import { drawSheet } from '../tabs/cut.js';
 import { share } from './link.js';
 import { kS, progress } from '../marks.js';
 import { show3d } from '../model/groups.js';
-import { go } from './route.js';
+import { go, inModel } from './route.js';
 import { state } from '../state.js';
 import { openSurvey } from '../survey/dialog.js';
 import { Scene } from '../../../three/scene/index.js';
 import { Shop } from '../../shop/index.js';
+import { whereFound } from '../where/found.js';
 
 export function initSearch() {
-  /* поиск: разделы, детали, листы, инструменты, фурнитура */
   Shop.init({
     key: kS,
     list: SH,
@@ -29,10 +29,7 @@ export function initSearch() {
         g: 'Инструмент',
         t,
         d: '3D-модель',
-        f() {
-          go('model');
-          if (!Scene.is(k)) $('tools').querySelector(`[data-t=${k}]`).click();
-        },
+        f: () => inModel(() => Scene.is(k) || $('tools').querySelector(`[data-t=${k}]`).click()),
       });
       return [
         ...[...document.querySelectorAll('#nav a')].map(a => ({
@@ -46,10 +43,7 @@ export function initSearch() {
           g: 'Раздел',
           t: 'Состав шкафа',
           d: 'число ящиков, секции, двери',
-          f() {
-            go('spec');
-            $('cons').scrollIntoView();
-          },
+          f: () => (go('spec'), $('cons').scrollIntoView()),
         },
         {
           g: 'Раздел',
@@ -94,7 +88,9 @@ export function initSearch() {
         },
         tl('led', 'Подсветка'),
         tl('eve', 'Вечерний свет'),
+        tl('sun', 'Солнце: время суток'),
         tl('things', 'Вещи в шкафу'),
+        tl('where', 'Где что лежит'),
         tl('tape', 'Рулетка'),
         tl('cut', 'Разрез'),
         tl('xray', 'Рентген, крепеж'),
@@ -110,7 +106,7 @@ export function initSearch() {
         { g: 'Файл', t: '3D-модель и AR', d: 'USDZ для iPhone, GLB', f: () => $('ar').showModal() },
         ...SH().map((q, i) => ({
           g: 'Лист',
-          t: `Режим цеха: ${WC.MAT[q.k].short}, лист ${q.i + 1}`,
+          t: `Режим цеха: ${WC.sheetName(q)}`,
           d: `${pl(q.s.cuts.length, 'рез', 'реза', 'резов')}, ${pl(q.s.put.length, 'деталь', 'детали', 'деталей')}`,
           f() {
             state.curS = i;
@@ -142,6 +138,7 @@ export function initSearch() {
             }
           },
         })),
+        ...whereFound(),
       ];
     },
   });

@@ -1,0 +1,70 @@
+/* Сверление по шагам: координаты, подсказки */
+.drc {
+  display: grid;
+  gap: 10px;
+}
+.drc p {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 10px;
+  padding: 8px 12px 10px;
+  border-radius: 12px;
+  background: #ffffff12;
+  border-left: 8px solid;
+}
+/* Цвета совпадают с размерными линиями на чертеже */
+.drc .drx {
+  border-color: #f97316;
+}
+.drc .dry {
+  border-color: #5b8cff;
+}
+.drc b {
+  font-size: 22px;
+  font-weight: 600;
+}
+.drc strong {
+  order: 1;
+  grid-column: 1/-1;
+  font-size: clamp(48px, 5.4vw, 76px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.drc i {
+  font-style: normal;
+  font-weight: 400;
+}
+.drc span {
+  font-size: 16px;
+  color: #ddd6ca;
+}
+#drill .drd {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+#drill .drk {
+  color: #cfc8bd;
+  font-size: 16px;
+}
+.drtip {
+  margin: 0;
+  padding: 16px 18px 16px 44px;
+  border-radius: 12px;
+  background: #ffb765;
+  color: #221a12;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.drtip li + li {
+  margin-top: 10px;
+}
+.drtip li:only-child {
+  list-style: none;
+  margin-left: -26px;
+}

@@ -56,9 +56,9 @@ export function own() {
 }
 
 export function fromStore() {
-  const p = state.guest ? Object.assign({}, state.guest) : own(),
-    diff = !alike(p, state.b.p) || recut();
-  banner();
+  const p = state.guest ? Object.assign({}, state.guest) : own();
+  banner(); // вариант, совпавший со своим проектом, перестает быть чужим, и recut учитывает свои обрезки
+  const diff = !alike(p, state.b.p) || recut();
   if (diff && !Object.keys(PF).some(i => document.activeElement === $(i))) {
     for (const i in PF) $(i).value = p[PF[i]];
     calc(p);

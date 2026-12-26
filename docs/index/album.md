@@ -31,7 +31,7 @@
 | [pages/labels.js](../../src/sections/album/pages/labels.js) | 55 | Бирки: 24 на лист, 70 x 37 мм, в порядке раскроя | `labels` |
 | [pages/make.js](../../src/sections/album/pages/make.js) | 41 | Сборка альбома: порядок страниц и содержание | `make` |
 | [pages/part.js](../../src/sections/album/pages/part.js) | 39 | Страницы: деталь с картой отверстий | `partBlock` |
-| [pages/sections.js](../../src/sections/album/pages/sections.js) | 146 | Страницы: обложка, материалы, раскрой, детали | `firstPages`, `materialPages`, `sheetPages`, `partPages` |
+| [pages/sections.js](../../src/sections/album/pages/sections.js) | 150 | Страницы: обложка, материалы, раскрой, детали | `firstPages`, `materialPages`, `sheetPages`, `partPages` |
 | [pages/steps.js](../../src/sections/album/pages/steps.js) | 56 | Страницы: фурнитура, шаги сборки, проверка, содержание | `stepPages`, `checkPages` |
 | [pages/svg.js](../../src/sections/album/pages/svg.js) | 65 | Чертежи для страниц: проекции, размеры, место детали в шкафу | `dimH`, `dimV`, `elev`, `svg`, `inRoom`, `locDefs`, `loc` |
 | [pages/views.js](../../src/sections/album/pages/views.js) | 114 | Страницы: виды и план | `views` |

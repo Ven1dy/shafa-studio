@@ -9,9 +9,9 @@ import { inMv, build, rng, can, segAt } from './timeline.js';
 
 export const Film = {
   STEPS,
-  shot(i, w, h) {
+  shot(i, w, h, mark) {
     if (state.A === null) state.A = make3d() || false;
-    return state.A ? state.A.shot(i, w, h) : '';
+    return state.A ? state.A.shot(i, w, h, mark) : '';
   },
   set(m, s) {
     const f = !state.b,

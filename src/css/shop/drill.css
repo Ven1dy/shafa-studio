@@ -1,0 +1,150 @@
+/* Сверление по шагам */
+#drill {
+  color-scheme: dark;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  background: #1b1c1d;
+  color: #f4efe7;
+  --line: #ffffff30;
+  --bg: #1b1c1d;
+}
+#drill[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(360px, 34vw, 500px);
+}
+#drill :focus-visible {
+  outline-color: #ffb765;
+}
+#drill p {
+  margin: 0;
+}
+.drh {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.drh h2 {
+  font-size: 20px;
+}
+.drh progress {
+  flex: 1;
+  margin: 0;
+  background: #ffffff1c;
+}
+.drh progress::-webkit-progress-bar {
+  background: #ffffff1c;
+}
+.drh progress::-webkit-progress-value {
+  background: #ffb765;
+}
+#drV[aria-pressed='true'] {
+  background: #ffb765;
+  color: #221a12;
+  border-color: #ffb765;
+}
+#drSvg {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  min-height: 0;
+}
+#drSvg > svg {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 0;
+}
+#drSvg > svg:first-child:not(:only-child) {
+  flex: 0 1 34%;
+}
+/* Цвет отверстия показывает состояние, а не вид крепежа: зеленый направляющих не отличить от зеленого готовых */
+#drSvg [data-h] circle {
+  fill: #1b1c1d;
+  stroke: #1b1c1d;
+}
+#drSvg [data-h] path {
+  stroke: #1b1c1d;
+  opacity: 1;
+}
+#drSvg .ok circle {
+  fill: #16803c;
+  stroke: #fff;
+}
+#drSvg .ok path {
+  stroke: #16803c;
+}
+#drSvg .wait {
+  opacity: 0.3;
+}
+#drSvg rect.drwin {
+  fill: none;
+  stroke: #222325;
+}
+#drSvg rect.cutnow {
+  fill: #ffb765;
+  stroke: #e11d1d;
+}
+#drSvg rect.cutok {
+  fill: #16803c;
+  stroke: #fff;
+}
+.drs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px;
+  border-left: 1px solid var(--line);
+  min-height: 0;
+}
+#drI {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+#drill .drn {
+  font-size: 19px;
+  color: #cfc8bd;
+}
+#drill .drw {
+  font-size: 30px;
+  font-weight: 600;
+}
+.drb {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+.drb button {
+  min-height: 84px;
+  font-size: 20px;
+  border-radius: 12px;
+}
+.drb button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.drb #drAll {
+  grid-column: 1/-1;
+  min-height: 52px;
+  font-size: 17px;
+}
+#drGo {
+  background: #ffb765;
+  color: #221a12;
+  border-color: #ffb765;
+  font-weight: 600;
+  font-size: 24px;
+}

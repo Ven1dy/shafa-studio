@@ -29,12 +29,17 @@ import { rememberStage, restoreStage } from './render/shot-keep.js';
 import { photo, poseStage, pickParts } from './render/shot.js';
 import { initStage, tint, hidden, open, vis, C, R, S } from './render/stage.js';
 import { initStart } from './start.js';
+import { initSunBar } from './sun/bar.js';
+import { initSun } from './sun/mode.js';
 import { state } from './state.js';
 import { initTags } from './tools/tags.js';
 import { initTape } from './tools/tape.js';
 import { initTools, tool, IS } from './tools/tools.js';
 import { initViews } from './input/views.js';
 import { initWalkInput } from './tools/walk-input.js';
+import { toPlace } from './where/mode.js';
+import { initWherePick } from './where/pick.js';
+import { initWhereView } from './where/view.js';
 
 /* Создает сцену и возвращает команды для нее. null, если нет WebGL */
 export function make() {
@@ -57,6 +62,8 @@ export function make() {
   initCompare();
   initWalkInput();
   initLight();
+  initSun();
+  initSunBar();
   initShelvesView();
   initShelvesPointer();
   initShelvesKeys();
@@ -64,6 +71,8 @@ export function make() {
   initShelvesMode();
   initLoadView();
   initLoadMode();
+  initWhereView();
+  initWherePick();
   initTools();
   initStart();
   return {
@@ -102,6 +111,7 @@ export function make() {
       return state.acc;
     },
     rebuild,
+    toPlace,
     mark,
     apply,
     draw,

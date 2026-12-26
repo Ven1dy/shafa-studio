@@ -1,6 +1,7 @@
 /* Заказ в цех: окно с проверкой и архив из книги Excel, бланка для печати и DXF */
 import { $ } from '../../../base/lib/dom.js';
 import { esc, nf, pl } from '../../../base/lib/format.js';
+import { WC } from '../../../core/calc/index.js';
 import { Out } from '../../../core/out/index.js';
 import { Verify } from '../../../core/verify/index.js';
 import { saved } from '../survey/points.js';
@@ -51,6 +52,8 @@ function warnings(o) {
   if (!niche) list.push('Обмер ниши не заполнен: ширина взята из проекта.');
   else if (niche !== state.b.p.niche)
     list.push(`По обмеру ширина ниши ${niche} мм, а в проекте ${state.b.p.niche} мм.`);
+  if (state.T.cuts.some(c => c.own))
+    list.push('В раскрое есть ваши обрезки. Привезите их в цех и до заказа спросите, примет ли он чужую плиту.');
   const left = Object.values(o.skip).reduce((a, n) => a + n, 0);
   if (left) list.push(`Без ${pl(left, 'отверстия', 'отверстий', 'отверстий')}: в "Закупке" выбрано "Сам".`);
   if (o.own.length)
@@ -64,10 +67,10 @@ function show() {
   const o = build(),
     stop = Out.orderCheck(state.b),
     ask = ASK(),
-    plates = Object.values(state.sheets).reduce((a, s) => a + s.length, 0);
+    plates = f => state.T.cuts.reduce((a, c) => a + c[f], 0);
   $('odI').innerHTML = [
     ['Ниша', `${state.b.p.niche} мм`],
-    ['Плиты', pl(plates, 'лист', 'листа', 'листов')],
+    ['Плиты', WC.countText(plates('sheets'), plates('own'))],
     ['Детали', `${o.pcs} шт., ${pl(o.lines.length, 'строка', 'строки', 'строк')}`],
     ['Кромка', `${nf(o.edges.reduce((a, e) => a + e.m, 0))} м`],
     ['Отверстия', `${o.drilled} шт.`],

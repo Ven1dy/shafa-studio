@@ -4,6 +4,7 @@ import { initAcceptCard } from './accept/card.js';
 import { initBackup } from './backup/dialog.js';
 import { initCompare } from './compare/view.js';
 import { initFittings } from './fittings/view.js';
+import { initBuildButton } from './tabs/build-steps.js';
 import { initBuy } from './tabs/buy.js';
 import { initCons } from './tabs/cons.js';
 import { initDecors } from './tabs/decor.js';
@@ -18,13 +19,16 @@ import { initModelCardEvents } from './model/card-events.js';
 import { initModelGroups } from './model/groups.js';
 import { initModelTools } from './model/tools.js';
 import { initOrder } from './export/order.js';
+import { initOffcut } from './offcut/view.js';
 import { initPriceLoad } from './tabs/price-load.js';
 import { initPartCard } from './links/part-card.js';
 import { initRoute } from './links/route.js';
 import { initSearch } from './links/search.js';
 import { initSizes } from './sizes.js';
 import { initStart } from './start.js';
+import { initStencils } from './stencil/dialog.js';
 import { initSurvey } from './survey/dialog.js';
+import { initWhere } from './where/panel.js';
 
 export function initPortal() {
   initRoute();
@@ -32,9 +36,11 @@ export function initPortal() {
   initModelCardEvents();
   initModelTools();
   initCut();
+  initOffcut();
   initSearch();
   initHoles();
   initFilm();
+  initBuildButton();
   initBuy();
   initDecors();
   initPriceLoad();
@@ -44,6 +50,7 @@ export function initPortal() {
   initLink();
   initPartCard();
   initSurvey();
+  initStencils();
   initAcceptCard();
   initAcceptBoard();
   initExportExcel();
@@ -52,5 +59,6 @@ export function initPortal() {
   initBackup();
   initCompare();
   initFittings();
+  initWhere();
   initStart();
 }

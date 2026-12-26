@@ -7,7 +7,8 @@ import { compare } from '../compare/view.js';
 import { buyList } from './buy-list.js';
 import { ownKey } from './jobs.js';
 import { initJobs, showJobs } from './jobs-view.js';
-import { MORE, SEEN } from './prices.js';
+import { MORE } from './prices-more.js';
+import { SEEN } from './prices.js';
 import { Store } from '../../../base/store/index.js';
 
 const pend = {};
@@ -109,7 +110,7 @@ export function initBuy() {
   });
   $('bCopy').onclick = async () => {
     let g = '';
-    const t = state.BUY.filter(x => !/^job/.test(x.id) && !Store.has('buy-' + x.id))
+    const t = state.BUY.filter(x => x.q && !/^job/.test(x.id) && !Store.has('buy-' + x.id))
       .map(x => `${x.g !== g ? `\n${(g = x.g)}\n` : ''}- ${x.n}: ${x.q} ${x.u}`)
       .join('\n')
       .trim();

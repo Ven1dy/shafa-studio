@@ -25,7 +25,7 @@
 | [base/tables.css](../../src/css/base/tables.css) | 133 | Таблицы, числа, материалы, параметры |
 | [base/theme.css](../../src/css/base/theme.css) | 47 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
 | [film/film.css](../../src/css/film/film.css) | 107 | Анимация и фильм |
-| [main.css](../../src/css/main.css) | 60 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
+| [main.css](../../src/css/main.css) | 70 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
 | [media/book-narrow.css](../../src/css/media/book-narrow.css) | 39 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
 | [media/book-phone-dock.css](../../src/css/media/book-phone-dock.css) | 86 | Телефон: панель альбома и содержание |
 | [media/book-phone.css](../../src/css/media/book-phone.css) | 60 | Телефон: книга и инструменты |
@@ -35,6 +35,7 @@
 | [media/phone-dialogs.css](../../src/css/media/phone-dialogs.css) | 102 | Телефон: карточка детали, режим цеха, поиск |
 | [media/phone-page.css](../../src/css/media/phone-page.css) | 115 | Телефон: страница, шапка, рабочая область |
 | [media/phone-parts.css](../../src/css/media/phone-parts.css) | 98 | Телефон: полки, фильм, закупка, таблицы |
+| [media/stencil-print.css](../../src/css/media/stencil-print.css) | 75 | Печать шаблонов 1:1: только листы шаблонов. Без класса st10-on печать альбома не меняется |
 | [media/style-print.css](../../src/css/media/style-print.css) | 39 | Печать и меньше движения |
 | [model/boom.css](../../src/css/model/boom.css) | 126 | Разборка: подписи групп, переход к фильму |
 | [model/card.css](../../src/css/model/card.css) | 72 | Карточка детали и поиск по списку |
@@ -44,9 +45,11 @@
 | [model/shelves-bar.css](../../src/css/model/shelves-bar.css) | 54 | Панель перестановки полок |
 | [model/shelves.css](../../src/css/model/shelves.css) | 124 | Перестановка полок |
 | [model/stage.css](../../src/css/model/stage.css) | 95 | Окно 3D-модели и нижняя панель вида |
+| [model/sun.css](../../src/css/model/sun.css) | 150 | Панель "Солнце" |
 | [model/tools.css](../../src/css/model/tools.css) | 145 | Панель инструментов 3D, разрез, подсказки |
 | [model/tryon.css](../../src/css/model/tryon.css) | 66 | Примерка декоров |
 | [model/walk.css](../../src/css/model/walk.css) | 57 | Прогулка |
+| [model/where.css](../../src/css/model/where.css) | 148 | "Где что лежит": боковая панель и строка с выбранным местом на телефоне |
 | [portal/accept.css](../../src/css/portal/accept.css) | 63 | Приемка деталей: карточка и сводка |
 | [portal/buy.css](../../src/css/portal/buy.css) | 123 | Раздел "Закупка", диалоги, флажки |
 | [portal/checks.css](../../src/css/portal/checks.css) | 52 | Копия данных, сравнение вариантов, нагрузка на фурнитуру |
@@ -55,11 +58,18 @@
 | [portal/jobs.css](../../src/css/portal/jobs.css) | 97 | Работы: цех или своими силами |
 | [portal/link.css](../../src/css/portal/link.css) | 130 | Чужой вариант, ссылка, карточка детали |
 | [portal/marks.css](../../src/css/portal/marks.css) | 90 | Отметки и ход выполнения |
+| [portal/offcut.css](../../src/css/portal/offcut.css) | 117 | Мои обрезки |
 | [portal/order.css](../../src/css/portal/order.css) | 30 | Заказ в цех |
 | [portal/price-file.css](../../src/css/portal/price-file.css) | 148 | Загрузка прайса файлом: выбор колонок, таблица сравнения цен |
 | [portal/rest.css](../../src/css/portal/rest.css) | 65 | Остатки листов |
+| [portal/stencil-drawing.css](../../src/css/portal/stencil-drawing.css) | 63 | Шаблоны отверстий 1:1: рисунок на бумаге и образец в списке |
+| [portal/stencil.css](../../src/css/portal/stencil.css) | 107 | Шаблоны отверстий 1:1: окно выбора |
 | [portal/survey-drawing.css](../../src/css/portal/survey-drawing.css) | 75 | Обмер ниши: чертеж с точками |
 | [portal/survey.css](../../src/css/portal/survey.css) | 123 | Обмер ниши: окно, результат, поля |
+| [shop/build.css](../../src/css/shop/build.css) | 150 | Режим сборки: снимок шага, список деталей и крепежа. Всегда темный, как режим цеха |
+| [shop/drill-info.css](../../src/css/shop/drill-info.css) | 70 | Сверление по шагам: координаты, подсказки |
+| [shop/drill-phone.css](../../src/css/shop/drill-phone.css) | 101 | Сверление по шагам: телефон |
+| [shop/drill.css](../../src/css/shop/drill.css) | 150 | Сверление по шагам |
 | [shop/find.css](../../src/css/shop/find.css) | 77 | Поиск и ссылка |
 | [shop/shop-info.css](../../src/css/shop/shop-info.css) | 88 | Режим цеха: деталь, размеры, кнопки |
 | [shop/shop.css](../../src/css/shop/shop.css) | 70 | Режим цеха |

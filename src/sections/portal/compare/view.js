@@ -21,7 +21,13 @@ const ROWS = [
   ['Полки слева, мм от пола', c => c.p.S[0].join(', ')],
   ['Полки справа, мм от пола', c => c.p.S[1].join(', ')],
   ['Состав', c => mixLine(c.p)],
-  ['Листов', c => c.T.cuts.map(x => `${esc(c.short[x.k])}: ${x.sheets}`).join('<br>')],
+  [
+    'Листов',
+    c =>
+      c.T.cuts
+        .map(x => `${esc(c.short[x.k])}: ${x.sheets}${x.own ? ` и свои обрезки, ${x.own} шт.` : ''}`)
+        .join('<br>'),
+  ],
   ['Кромка на деталях, м', c => nf(c.T.edges.reduce((a, e) => a + e.m, 0))],
   ['Отверстий', c => c.T.drilled],
   ['Плиты', c => mon(sum(c.list, 'Плиты'))],

@@ -6,7 +6,7 @@ import { f1 } from '../../base/lib/format.js';
 /* Лист. o.cuts: сколько резов сделано; o.order: показать номера; o.under: контуры под деталями и резами */
 export function sheet(s, k, o) {
   o = o || {};
-  const m = WC.MAT[k],
+  const m = WC.size(s, k),
     n = o.cuts === undefined ? 1e9 : o.cuts;
   let h = `<rect class="raw" width="${m.L}" height="${m.W}" fill="${o.cuts === undefined ? 'var(--wall)' : fill(k)}"/>${o.under || ''}`;
   s.put.forEach((q, i) => {
@@ -25,8 +25,10 @@ export function sheet(s, k, o) {
       const x2 = c.x + (c.v ? 0 : c.len),
         y2 = c.y + (c.v ? c.len : 0),
         p = 26 + ((i * 37) % 60),
-        bx = c.v ? c.x : c.x + Math.min(c.len / 2, p + 30),
-        by = c.v ? c.y + Math.min(c.len / 2, p + 30) : c.y;
+        // без обрезки края рез проходит у края обрезка, номер сдвигается внутрь чертежа
+        inner = (v, max) => (s.piece ? Math.max(24, Math.min(max - 24, v)) : v),
+        bx = inner(c.v ? c.x : c.x + Math.min(c.len / 2, p + 30), m.L),
+        by = inner(c.v ? c.y + Math.min(c.len / 2, p + 30) : c.y, m.W);
       h += `<path d="M${c.x} ${c.y}L${x2} ${y2}" stroke="var(--red)" stroke-width="5" pointer-events="none"/><circle cx="${bx}" cy="${by}" r="26" fill="var(--bg)" stroke="var(--red)" stroke-width="4" pointer-events="none"/><text x="${bx}" y="${by}" font-size="30" fill="var(--ink)" text-anchor="middle" dominant-baseline="central" pointer-events="none">${i + 1}</text>`;
     });
   return h;

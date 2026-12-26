@@ -70,11 +70,11 @@ function dividers(f, rows) {
   return null;
 }
 
-/* Остатки материала k от крупного к мелкому и варианты применения uses. Одна запасная деталь каждого вида */
+/* Остатки материала k от крупного к мелкому (part - доля покупного листа, у остатка своего обрезка 0) и варианты применения uses. Одна запасная деталь каждого вида */
 export function spares(rows, sheets, k) {
   const m = MAT[k],
     rects = sheets
-      .flatMap((s, i) => s.rest.map((f, j) => ({ k, i, j, f, part: (f.w * f.h) / (m.L * m.W) })))
+      .flatMap((s, i) => s.rest.map((f, j) => ({ k, i, j, f, s, part: s.piece ? 0 : (f.w * f.h) / (m.L * m.W) })))
       .sort((a, b) => b.part - a.part);
   let want = SPARE.map(c => rows.find(r => r.mat === k && r.code === c))
     .filter(Boolean)

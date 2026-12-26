@@ -21,8 +21,19 @@ export const Scene = {
   shelves(f) {
     state.onShelf = f;
   },
+  onPlace(f) {
+    state.onPlace = f;
+  },
+  // выбранное место хранения и подлет к месту
+  get place() {
+    return state.where && state.where.place ? state.where.place.id : null;
+  },
+  toPlace(id) {
+    if (state.A) state.A.toPlace(id, true);
+  },
   pick(n) {
     if (!state.A) return;
+    if (state.where) state.A.tool('where', false);
     if (state.load) state.A.tool('load', false);
     const l = state.A.items.filter(m => m.userData.q.n === n);
     if (l.length && !state.A.vis[l[0].userData.q.layer]) {

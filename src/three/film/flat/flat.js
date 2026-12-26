@@ -28,7 +28,7 @@ const teeth = r => {
 
 export function cutFrame(g, u) {
   const s = g.s,
-    m = WC.MAT[g.k],
+    m = WC.size(s, g.k),
     id = 'c' + g.k + g.i;
   if (state.key !== id) {
     state.key = id;
@@ -70,16 +70,17 @@ export function cutFrame(g, u) {
 
 export function cutText(g) {
   const s = g.s,
-    m = WC.MAT[g.k],
+    m = WC.size(s, g.k),
+    [what, whose] = s.piece ? ['обрезок', 'обрезка'] : ['лист', 'листа'],
     n = Math.max(0, Math.min(g.c, s.cuts.length)),
     c = s.cuts[g.c],
     ready = s.put.filter(q => q.done <= n).length;
   cap(
-    `${m.short}, лист ${g.i + 1}: ${c ? `рез ${n + 1} из ${s.cuts.length}` : n ? 'лист раскроен' : `лист ${m.L} x ${m.W}`}`,
+    `${WC.sheetName(g)}: ${c ? `рез ${n + 1} из ${s.cuts.length}` : n ? what + ' раскроен' : `${what} ${m.L} x ${m.W}`}`,
     c
       ? `${c.trim ? 'Обрезка края' : c.v ? 'Поперек листа' : 'Вдоль листа'}, ${Math.round(c.len)} мм. Готово деталей: ${ready} из ${s.put.length}`
       : n
-        ? `Деталей ${s.put.length}, занято ${Math.round(s.used * 100)} % листа`
-        : `Пропил ${WC.KERF} мм, обрезка края ${WC.TRIM} мм`,
+        ? `Деталей ${s.put.length}, занято ${Math.round(s.used * 100)} % ${whose}`
+        : `Пропил ${WC.KERF} мм, ${WC.trims(s) ? `обрезка края ${WC.TRIM} мм` : 'край не обрезается'}`,
   );
 }

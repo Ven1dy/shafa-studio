@@ -17,7 +17,7 @@ export function book() {
       XLSX.utils.book_append_sheet(wb, s, n);
     },
     L = SH(),
-    nm = q => `${WC.MAT[q.k].short}, лист ${q.i + 1}`;
+    nm = q => WC.sheetName(q) + (q.s.piece ? ` (${q.s.piece.L} x ${q.s.piece.W})` : '');
   ad('Детали', table(), [4, 46, 38, 14, 14, 8, 30, 30, 30, 30, 14, 14, 22, 60]);
   ad(
     'Отверстия',
@@ -71,6 +71,7 @@ export function book() {
     [
       ['Материал', 'Листов', 'Детали, м2', 'Резов', 'Длина резов, м', 'Вес, кг'],
       ...state.T.cuts.map(c => [WC.MAT[c.k].name, c.sheets, WC.r1(c.area), c.cuts, WC.r1(c.len), Math.round(c.kg)]),
+      ...state.T.cuts.filter(c => c.own).map(c => [`Свои обрезки: ${WC.MAT[c.k].short}`, c.own]),
       [],
       ['Кромка', 'На детали, м', 'С запасом 10 %, м'],
       ...state.T.edges.map(e => [e.name, e.m, e.buy]),

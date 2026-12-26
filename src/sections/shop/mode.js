@@ -3,6 +3,7 @@ import { WC } from '../../core/calc/index.js';
 import { fill, ink } from '../../view/draw/colors.js';
 import { $ } from '../../base/lib/dom.js';
 import { f1, esc } from '../../base/lib/format.js';
+import { speak } from './session.js';
 import { state } from './state.js';
 import { Store } from '../../base/store/index.js';
 
@@ -20,21 +21,17 @@ export const save = () => {
 const word = c => (c.trim ? 'Обрезка края' : c.v ? 'Поперек листа' : 'Вдоль листа');
 
 export function tell() {
-  if (!state.voice || !window.speechSynthesis) return;
+  if (!state.voice) return;
   const c = state.L[state.cur].s.cuts[state.n],
     p = state.P[state.n];
-  speechSynthesis.cancel();
   const f = state.n ? state.P[state.n - 1].free.map(q => q.n) : [],
-    t = `${f.length ? 'Отложить номер ' + f.join(', ') + '. ' : ''}${c ? `Рез ${state.n + 1}. ${word(c)}. ${c.trim ? 'Снять' : 'Упор'} ${f1(p.size)} миллиметров.` : 'Лист раскроен.'}`,
-    u = new SpeechSynthesisUtterance(t);
-  u.lang = 'ru-RU';
-  u.rate = 0.95;
-  speechSynthesis.speak(u);
+    t = `${f.length ? 'Отложить номер ' + f.join(', ') + '. ' : ''}${c ? `Рез ${state.n + 1}. ${word(c)}. ${c.trim ? 'Снять' : 'Упор'} ${f1(p.size)} миллиметров.` : 'Лист раскроен.'}`;
+  speak(t);
 }
 
 export function draw() {
   const { k, i, s } = state.L[state.cur],
-    m = WC.MAT[k],
+    m = WC.size(s, k),
     c = s.cuts[state.n],
     p = state.P[state.n],
     all = s.cuts.length,
@@ -75,7 +72,8 @@ export function draw() {
   }
   $('shSvg').innerHTML =
     `<svg viewBox="-20 -20 ${m.L + 40} ${m.W + 40}" role="img" aria-label="Лист и текущий рез">${h}</svg>`;
-  $('shT').textContent = `${m.short}, лист ${i + 1} из ${state.L.filter(q => q.k === k).length}`;
+  $('shT').textContent =
+    `${WC.sheetName({ k, i, s })} из ${state.L.filter(q => q.k === k && !q.s.piece === !s.piece).length}${s.piece ? `, ${m.L} x ${m.W} мм` : ''}`;
   $('shP').max = all;
   $('shP').value = state.n;
   $('shN').textContent = c ? `Рез ${state.n + 1} из ${all}` : 'Лист раскроен';

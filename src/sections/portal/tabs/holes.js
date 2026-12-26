@@ -5,9 +5,10 @@ import { Draw } from '../../../view/draw/index.js';
 import { Film } from '../../../three/film/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { esc, f1, pl } from '../../../base/lib/format.js';
-import { kV, press } from '../marks.js';
+import { kV, press, progress } from '../marks.js';
 import { show3d } from '../model/groups.js';
 import { go } from '../links/route.js';
+import { Shop } from '../../shop/index.js';
 import { state } from '../state.js';
 import { Store } from '../../../base/store/index.js';
 
@@ -32,38 +33,13 @@ export function drawParts() {
     ).join('') || '<p class="mut">Ничего не найдено.</p>';
 }
 
-const SIDE = v => ({
-  u0: ['левый торец', 0],
-  u1: ['правый торец', 1],
-  v0: ['нижний торец', 2],
-  v1: ['верхний торец', 3],
-});
-
-export const where = (v, h) =>
-  h.f
-    ? h.thru
-      ? 'насквозь'
-      : h.f === 1
-        ? 'лицо'
-        : 'оборот'
-    : (s => s[0] + (v.lab[s[1]] ? ` (${v.lab[s[1]]})` : ''))(SIDE(v)[h.side]);
-
-export const xy = (v, h) => [h.f === 2 ? WC.r1(v.L - h.u) : h.u, h.v];
-
-export function groups(v) {
-  const g = {};
-  v.holes.forEach(h => {
-    const k = h.kind + (h.f || h.side);
-    (g[k] = g[k] || { h, l: [] }).l.push(xy(v, h));
-  });
-  return Object.values(g).sort((a, c) => (a.h.f || 9) - (c.h.f || 9));
-}
+export const { xy, where, groups } = WC;
 
 export function drawPart() {
   const v = state.b.variants[state.curV],
     r = v.row,
     two = v.holes.some(h => h.f === 2);
-  $('kDr').hidden = !v.holes.length && !v.cut.length;
+  $('kDr').hidden = $('bDrill').hidden = !v.holes.length && !v.cut.length;
   press('kDr', kV(v), 'Отметить: просверлено', 'Просверлено');
   $('partT').textContent = `№${v.key} ${v.name}${v.tag ? ', ' + v.tag : ''}`;
   $('partI').textContent =
@@ -83,6 +59,18 @@ export function drawPart() {
     .join('');
 }
 
+/* Данные и обработчики для пошагового сверления в пакете shop */
+const drillHands = {
+  list: () => state.b.variants,
+  key: kV,
+  done(i) {
+    state.curV = i;
+    drawParts();
+    drawPart();
+    progress();
+  },
+};
+
 export function initHoles() {
   $('bFilm').onclick = () => {
     go('film');
@@ -97,6 +85,7 @@ export function initHoles() {
     show3d(state.b.variants[state.curV].n);
     go('model');
   };
+  $('bDrill').onclick = () => Shop.openDrill(state.curV, drillHands);
   $('kDr').onclick = () => {
     const k = kV(state.b.variants[state.curV]);
     Store.set(k, !Store.has(k));

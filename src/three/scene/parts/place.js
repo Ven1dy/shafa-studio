@@ -2,6 +2,7 @@
 import { FX } from '../../../base/fx/index.js';
 import { M, DS } from '../render/materials.js';
 import { state } from '../state.js';
+import { showPlace } from '../where/view.js';
 
 export function place() {
   for (const m of state.stuff && state.stuff.on ? state.items.concat(state.stuff) : state.items) {
@@ -38,6 +39,7 @@ export function place() {
     m.position.set(x, y, z);
     m.rotation.set(w * 0.5, a, w);
   }
+  showPlace();
 }
 
 export const mats = q => {

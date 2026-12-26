@@ -1,0 +1,75 @@
+/* Печать шаблонов 1:1: только листы шаблонов. Без класса st10-on печать альбома не меняется */
+@page st10 {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  .st10-on body > #pages {
+    display: none !important;
+  }
+  .st10-on body > #st10P {
+    display: block !important;
+    color-scheme: light;
+    color: #000;
+  }
+  .st10-pg {
+    page: st10;
+    position: relative;
+    width: 210mm;
+    height: 296mm;
+    padding: 10mm;
+    overflow: hidden;
+    break-after: page;
+    break-inside: avoid;
+    font:
+      2.8mm/3.7mm 'Golos Text',
+      sans-serif;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .st10-pg:last-child {
+    break-after: auto;
+  }
+  .st10-pg > .st10-s {
+    position: absolute;
+    left: 10mm;
+    top: 10mm;
+  }
+  .st10-c {
+    position: absolute;
+    right: 20mm;
+    top: 10mm;
+  }
+  .st10-pg h1 {
+    font-size: 4.6mm;
+    line-height: 5.6mm;
+    margin-bottom: 1.5mm;
+  }
+  .st10-pg h2 {
+    font-size: 3.4mm;
+    line-height: 4.4mm;
+    margin: 2mm 0 1mm;
+  }
+  .st10-pg p {
+    margin: 0 0 1.5mm;
+    max-width: none;
+    break-inside: avoid;
+  }
+  .st10-pg b,
+  .st10-pg .b {
+    font-weight: 600;
+  }
+  .st10-pg ol {
+    margin: 0 0 1.5mm;
+    padding-left: 4mm;
+  }
+  /* контрольные отрезки в правом нижнем углу печатного поля */
+  .st10-pg > .st10-rh {
+    left: 96mm;
+    top: 279mm;
+  }
+  .st10-pg > .st10-rv {
+    left: 192.5mm;
+    top: 172mm;
+  }
+}

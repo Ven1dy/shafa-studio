@@ -16,6 +16,7 @@ import { apply } from '../input/select.js';
 import { shM, edBuild } from '../shelves/view.js';
 import { hidden, S } from '../render/stage.js';
 import { state } from '../state.js';
+import { renewPlace } from '../where/mode.js';
 
 export function rebuild() {
   const old = state.edit && [0, 1].map(s => shM(s).map(m => m.userData.c[1] + (m.userData.dy || 0)));
@@ -76,6 +77,7 @@ export function rebuild() {
   apply();
   if (state.edit) edBuild();
   if (state.load) bendShelves();
+  renewPlace();
   draw();
 }
 

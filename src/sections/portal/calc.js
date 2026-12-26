@@ -28,7 +28,9 @@ import { hardware } from './tabs/hardware.js';
 import { DEC, ASK } from './tabs/spec-data.js';
 import { spec } from './tabs/spec.js';
 import { state } from './state.js';
+import { showStencils } from './stencil/dialog.js';
 import { showSurvey } from './survey/dialog.js';
+import { showWhere } from './where/panel.js';
 import { Scene } from '../../three/scene/index.js';
 
 /* ---------- вместимость ---------- */
@@ -58,6 +60,14 @@ function room() {
     `Вешалки посчитаны по 40 мм на вещь. ${box ? `Внутри ящика ${box.box[5]} x ${box.box[3]} мм, высота ${deep} мм. ` : ''}Чтобы увидеть вещи внутри, нажмите "Вещи" в 3D.`;
 }
 
+/* Номер исполнения old в новом расчете: при другом составе номера деталей сдвигаются, код и буква остаются */
+function reopen(old) {
+  const letter = v => v.key.slice(String(v.n).length),
+    like = state.b.variants.filter(v => old && v.row.code === old.row.code),
+    v = like.find(x => letter(x) === letter(old)) || like[0];
+  return Math.max(0, state.b.variants.indexOf(v));
+}
+
 /* ---------- расчет ---------- */
 export function calc(p, first) {
   // чего нет в p, остается прежним: поля размеров не меняют полки, состав и плиты
@@ -66,8 +76,10 @@ export function calc(p, first) {
     state.b && { S: state.b.p.S, M: state.b.p.M, ...mixOf(state.b.p) },
     p,
   );
+  const opened = state.b?.variants[state.curV];
   useDecors(p.M);
   state.b = WC.build(p);
+  state.curV = reopen(opened);
   state.sheets = {};
   for (const k of MK) state.sheets[k] = nest(k);
   state.T = WC.totals(state.b, state.sheets);
@@ -85,12 +97,14 @@ export function calc(p, first) {
   spec();
   room();
   fittings();
+  showWhere();
   buy();
   decors();
   cons();
   board();
   syncFact();
   showSurvey();
+  showStencils();
   steps();
   progress();
   Album.set({

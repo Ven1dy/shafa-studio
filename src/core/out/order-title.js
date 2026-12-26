@@ -1,5 +1,6 @@
 /* Титул заказа: правила чтения размеров, схема сторон, плиты, кромка, состав работ, вопросы */
 import { WC } from '../calc/index.js';
+import { thick } from './cnc.js';
 
 export const edge = k => (k ? WC.EDGE[k].s : 'нет');
 const sum = (list, f) => list.reduce((a, x) => a + f(x), 0);
@@ -44,6 +45,20 @@ function rules(o) {
 const holesLeft = o =>
   Object.entries(o.skip).map(([k, n]) => [WC.KIND[k].n, `${n} шт., сверлит заказчик, в файлах нет`]);
 
+/* Обрезки заказчика, которые заняты в раскрое */
+const ownPlates = o =>
+  WC.MK.flatMap(k =>
+    WC.ownOnes(o.sheets[k]).map(({ piece: p, put }) => [
+      '',
+      `${WC.MAT[k].short}, обрезок ${p.no}: плита заказчика, в число листов не входит`,
+      '',
+      `${p.L} x ${p.W}`,
+      thick(k),
+      0,
+      `вырезается ${put.length}`,
+    ]),
+  );
+
 /* info: ask вопросы, art(id) позиция поставщика { no, as }, date */
 export function title(o, { ask, art, date }) {
   const plates = WC.MK.map(k => ({ k, m: WC.MAT[k], l: o.lines.filter(x => x.mat === k) })).filter(x => x.l.length);
@@ -68,10 +83,11 @@ export function title(o, { ask, art, date }) {
       art('mat-' + k).no,
       `${m.L} x ${m.W}`,
       l[0].th,
-      o.sheets[k].length,
+      WC.bought(o.sheets[k]).length,
       sum(l, x => x.qty),
       WC.r1(sum(l, x => (x.L * x.W * x.qty) / 1e6)),
     ]),
+    ...ownPlates(o),
     [],
     [
       'КРОМКА',

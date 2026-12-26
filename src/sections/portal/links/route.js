@@ -38,13 +38,21 @@ export const go = t => {
   scrollTo(0, 0);
 };
 
+/* Открывает 3D-модель и вызывает run. При первом показе раздела сцена получает размер в конце кадра и ставит свой ракурс,
+   поэтому run выполняется после этого */
+export function inModel(run) {
+  const wait = () => requestAnimationFrame($('p-model').hidden ? wait : () => requestAnimationFrame(run));
+  go('model');
+  wait();
+}
+
 const PAINT = { F: '#ecddc8', B: '#707070', H: '#7a7a7a' };
 export const sw = k => `background:${k === 'D' ? `url(${TEX.D}) center/cover` : PAINT[k]}`;
 
 export function initRoute() {
   document.head.insertAdjacentHTML('beforeend', `<style>${MK.map(k => `.m-${k}{${sw(k)}}`).join('')}</style>`);
   addEventListener('hashchange', () => {
-    if ($('pc').open) $('pc').close();
+    for (const id of ['pc', 'bs', 'drill', 'st10']) if ($(id).open) $(id).close();
     route();
   });
 }

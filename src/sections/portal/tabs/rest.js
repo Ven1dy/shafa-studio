@@ -38,7 +38,8 @@ function count() {
   list = MK.flatMap(k => WC.spares(state.b.rows, state.sheets[k], k))
     .map(x => ({ ...x, uses: [...x.uses, KEEP] }))
     .sort((a, b) => b.f.w * b.f.h - a.f.w * a.f.h);
-  less = WC.fewer(state.b.rows, state.sheets).filter(x => x.n > 1);
+  const buy = WC.boughtOnly(state.b.rows, state.sheets);
+  less = WC.fewer(buy.rows, buy.sheets).filter(x => x.n > 1);
   sel = null;
   uses = new Map();
   said = '';
@@ -46,8 +47,9 @@ function count() {
 
 function totals() {
   const all = SH(),
-    area = all.reduce((a, q) => a + WC.MAT[q.k].L * WC.MAT[q.k].W, 0),
-    used = all.reduce((a, q) => a + WC.MAT[q.k].L * WC.MAT[q.k].W * q.s.used, 0),
+    square = q => WC.size(q.s, q.k).L * WC.size(q.s, q.k).W,
+    area = all.reduce((a, q) => a + square(q), 0),
+    used = all.reduce((a, q) => a + square(q) * q.s.used, 0),
     left = list.reduce((a, x) => a + x.f.w * x.f.h, 0),
     cost = list.reduce((a, x) => a + x.part * sheetPrice(x.k), 0);
   return numbers([
@@ -66,7 +68,7 @@ function notes() {
       ? `<p class="rnote">${esc(kept.join(', '))}: показан прежний раскрой, потому что по нему уже отмечен распиленный лист. Новый раскрой появится, если снять отметку и обновить страницу.</p>`
       : '') +
     (lost.length
-      ? `<div class="rnote"><p>Распиленными отмечены листы другой раскладки: ${esc(lost.map(x => `${WC.MAT[x.k].short}, лист ${x.i + 1}`).join('; '))}. Показанный раскрой к ним не подходит. Если листы действительно распилены, верните прежние размеры и плиты.</p><button data-old="1">Удалить эти отметки</button></div>`
+      ? `<div class="rnote"><p>Распиленными отмечены листы другой раскладки: ${esc(lost.map(x => `${WC.MAT[x.k].short}, ${x.name}`).join('; '))}. Показанный раскрой к ним не подходит. Если листы действительно распилены, верните прежние размеры, плиты и список своих обрезков.</p><button data-old="1">Удалить эти отметки</button></div>`
       : '')
   );
 }
@@ -80,7 +82,7 @@ export function rest() {
       ? `<p class="mut small">Прямоугольники, у которых обе стороны больше 250 мм. Нажмите на остаток, чтобы увидеть, что из него вырезать.</p><div class="list">${list
           .map(
             (x, n) =>
-              row(x, n, x === sel, sheetPrice(x.k) ? mon(x.part * sheetPrice(x.k)) : '') +
+              row(x, n, x === sel, x.part * sheetPrice(x.k) ? mon(x.part * sheetPrice(x.k)) : '') +
               (x === sel ? detail(x, useOf(x)) : ''),
           )
           .join('')}</div>`
@@ -89,7 +91,7 @@ export function rest() {
       ? `<div class="row"><button data-copy="1">Скопировать список "Вырежьте дополнительно"</button><span role="status" class="mut">${said}</span></div><p class="mut small">В список входит выбранное применение каждого остатка. Детали проекта и их номера не меняются.</p>`
       : '') +
     (less.length
-      ? `<h3>Можно ли купить меньше листов</h3>${less.map(x => why(x, state.b.rows, state.sheets, sheetPrice(x.k))).join('')}`
+      ? `<h3>Можно ли купить меньше листов</h3>${state.T.cuts.some(c => c.own) ? '<p class="mut small">Детали, которые вырезаются из ваших обрезков, в этот расчет не входят.</p>' : ''}${less.map(x => why(x, state.b.rows, state.sheets, sheetPrice(x.k))).join('')}`
       : '');
 }
 

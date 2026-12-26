@@ -9,6 +9,7 @@ import { stopAcc, startAcc } from './quality.js';
 import { tone, render1 } from './render.js';
 import { apply } from '../input/select.js';
 import { C, O, st, open } from './stage.js';
+import { eveTo, stepSun } from '../sun/mode.js';
 import { state } from '../state.js';
 import { stride } from '../tools/walk.js';
 
@@ -54,12 +55,13 @@ function stepEffects(now, more, dt, dw) {
     if (state.ringT === 1) state.ringT = 0;
     more = true;
   }
-  if (state.ev !== +state.eve) {
+  const night = eveTo();
+  if (state.ev !== night) {
     state.ev = calm.matches
-      ? +state.eve
-      : state.eve
-        ? Math.min(1, state.ev + dw / 0.9)
-        : Math.max(0, state.ev - dw / 0.9);
+      ? night
+      : state.ev < night
+        ? Math.min(night, state.ev + dw / 0.9)
+        : Math.max(night, state.ev - dw / 0.9);
     setEve(state.ev);
     more = true;
   }
@@ -69,7 +71,7 @@ function stepEffects(now, more, dt, dw) {
     cmpUI();
     more = true;
   }
-  return more;
+  return stepSun(dw) || more;
 }
 
 /* Угол обзора, перелет, прогулка, круг камеры */

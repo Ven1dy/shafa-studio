@@ -9,7 +9,7 @@ import { snap } from '../tools/tape.js';
 
 export function initClick() {
   cv.addEventListener('pointerup', e => {
-    if (state.edit || state.load) return;
+    if (state.edit || state.load || state.where) return;
     if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 8 || e.timeStamp - dn[2] > 600) return;
     if (state.tape) {
       const p = snap(e);

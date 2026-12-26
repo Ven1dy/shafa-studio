@@ -72,7 +72,7 @@ export function card(k, id, x) {
       `<p class="warn">Не помещается на лист: ${l.map(r => `№${r.n} ${esc(r.name)}`).join(', ')}. ${t}</p>`;
   return `<div class="dv"><label for="dv-${k}"><i class="sw m-${k}"></i>${TITLE[k]}</label><select id="dv-${k}">${options(k, id)}</select>${big.length && m.decor ? warn(big, 'Замените плиту: раскрой проекта неверен.') : ''}${
     !x
-      ? `<p class="mut small">Сейчас ${esc(m.short)}: ${pl(state.sheets[k].length, 'лист', 'листа', 'листов')}, ${price(row) ? mon(price(row)) + ' за лист' : NONE}.</p>`
+      ? `<p class="mut small">Сейчас ${esc(m.short)}: ${pl(WC.bought(state.sheets[k]).length, 'лист', 'листа', 'листов')}, ${price(row) ? mon(price(row)) + ' за лист' : NONE}.</p>`
       : x.big.length
         ? warn(x.big, 'Выберите плиту с большим листом.')
         : table(x) + notes(x)
@@ -87,5 +87,5 @@ export function total(list) {
       .filter(x => x.now)
       .map(x => x.now.m.id)
       .filter(Boolean);
-  return `<div class="dvt"><p class="big${tone(s)}">Итоговая разница: ${money(s)}${gaps.length ? `<small>без статей, у которых нет цены: ${gaps.join(', ')}</small>` : ''}</p>${new Set(ids).size < ids.length ? '<p class="small">Одинаковая плита выбрана для разных деталей: листы посчитаны отдельно, вместе их может понадобиться меньше.</p>' : ''}<div class="row"><button data-v="try">Примерить в 3D</button><button data-v="take" class="go"${ok.length < list.length ? ' disabled' : ''}>Взять в проект</button></div><p class="mut small">Цены взяты из сохраненных копий страниц Kronas, найденных в поиске ${SEEN}: перед заказом проверьте их по ссылке. Цвет и рисунок на экране приближенные, выбирайте по образцу. В смете длина резов округляется до метра, поэтому ее итог может отличаться от этой разницы на цену одного метра${gaps.length ? ' и на статьи без цены' : ''}.</p></div>`;
+  return `<div class="dvt"><p class="big${tone(s)}">Итоговая разница: ${money(s)}${gaps.length ? `<small>без статей, у которых нет цены: ${gaps.join(', ')}</small>` : ''}</p>${new Set(ids).size < ids.length ? '<p class="small">Одинаковая плита выбрана для разных деталей: листы посчитаны отдельно, вместе их может понадобиться меньше.</p>' : ''}<div class="row"><button data-v="try">Примерить в 3D</button><button data-v="take" class="go"${ok.length < list.length ? ' disabled' : ''}>Взять в проект</button></div><p class="mut small">Цены взяты из прайса Kronas от ${SEEN}, у плит не из прайса есть пометка: перед заказом проверьте цены по ссылке. Цвет и рисунок на экране приближенные, выбирайте по образцу. В смете длина резов округляется до метра, поэтому ее итог может отличаться от этой разницы на цену одного метра${gaps.length ? ' и на статьи без цены' : ''}.</p></div>`;
 }

@@ -8,7 +8,7 @@ import { YB, mix, PI } from '../timeline.js';
 
 /* лист на столе: плита, вынутые детали, линии реза, пила */
 export function board(k, s, to, cx, cz) {
-  const m = WC.MAT[k],
+  const m = WC.size(s, k),
     t = thk(k),
     g = new THREE.Group(),
     sm = M[k].clone(),
