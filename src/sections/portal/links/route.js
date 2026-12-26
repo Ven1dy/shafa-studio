@@ -44,6 +44,14 @@ export const go = t => {
   scrollTo(0, 0);
 };
 
+/* Переход в раздел t и действие f в нем. Раздел становится видимым в обработчике hashchange, до этого
+   у его элементов нет размера: scrollIntoView и focus не выполняются */
+export const goThen = (t, f) => {
+  go(t);
+  if ($('p-' + t).hidden) addEventListener('hashchange', f, { once: true });
+  else f();
+};
+
 /* Открывает 3D-модель и вызывает run. При первом показе раздела сцена получает размер в конце кадра и ставит свой ракурс,
    поэтому run выполняется после этого */
 export function inModel(run) {

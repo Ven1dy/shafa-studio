@@ -25,13 +25,14 @@ export async function show() {
     if (document.fonts) await document.fonts.ready;
     await Mats.ready();
     await new Promise(r => setTimeout(r, 30));
+    // за время ожидания выбран другой документ: сборка заменила бы его страницы в state.pages
+    if (my !== state.doc) return;
     if (state.dirty[my]) {
       state.name = state.D.name(); // записи проектов прочитаны, пока загружались шрифты
       my === 'a' ? make() : labels();
       state.dirty[my] = false;
       state.reel = my === 'a' ? {} : state.reel;
     }
-    if (my !== state.doc) return;
   }
   use();
   stamps();

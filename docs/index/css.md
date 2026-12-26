@@ -25,7 +25,7 @@
 | [base/tables.css](../../src/css/base/tables.css) | 133 | Таблицы, числа, материалы, параметры |
 | [base/theme.css](../../src/css/base/theme.css) | 101 | Шрифты и цвета темы. Пути к шрифтам указаны от dist/app.css |
 | [film/film.css](../../src/css/film/film.css) | 107 | Анимация и фильм |
-| [main.css](../../src/css/main.css) | 73 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
+| [main.css](../../src/css/main.css) | 76 | Порядок важен: при равной силе селекторов действует правило из файла ниже |
 | [media/book-narrow.css](../../src/css/media/book-narrow.css) | 39 | Кнопка скрытой боковой панели на экранах от 761 пикселя, книга на экранах до 960 пикселей |
 | [media/book-phone-dock.css](../../src/css/media/book-phone-dock.css) | 86 | Телефон: панель альбома и содержание |
 | [media/book-phone.css](../../src/css/media/book-phone.css) | 60 | Телефон: книга и инструменты |
@@ -52,18 +52,21 @@
 | [model/where.css](../../src/css/model/where.css) | 148 | "Где что лежит": боковая панель и строка с выбранным местом на телефоне |
 | [portal/accept.css](../../src/css/portal/accept.css) | 63 | Приемка деталей: карточка и сводка |
 | [portal/buy.css](../../src/css/portal/buy.css) | 123 | Раздел "Закупка", диалоги, флажки |
-| [portal/catalog.css](../../src/css/portal/catalog.css) | 1 | Страница "Каталог цен" |
-| [portal/checks.css](../../src/css/portal/checks.css) | 52 | Копия данных, сравнение вариантов, нагрузка на фурнитуру |
+| [portal/catalog.css](../../src/css/portal/catalog.css) | 129 | Страница "Каталог цен": поиск, строки товаров, поле цены |
+| [portal/checks.css](../../src/css/portal/checks.css) | 59 | Копия данных, сравнение вариантов, нагрузка на фурнитуру |
 | [portal/constructor.css](../../src/css/portal/constructor.css) | 38 | Состав шкафа: число ящиков, секций и дверей |
 | [portal/decors.css](../../src/css/portal/decors.css) | 89 | Сравнение материалов |
-| [portal/fix-box.css](../../src/css/portal/fix-box.css) | 1 | Блок цен проекта в разделе "Закупка" |
+| [portal/fix-box.css](../../src/css/portal/fix-box.css) | 101 | Блок цен проекта в разделе "Закупка" |
 | [portal/jobs.css](../../src/css/portal/jobs.css) | 97 | Работы: цех или своими силами |
 | [portal/link.css](../../src/css/portal/link.css) | 130 | Чужой вариант, ссылка, карточка детали |
 | [portal/marks.css](../../src/css/portal/marks.css) | 90 | Отметки и ход выполнения |
 | [portal/offcut.css](../../src/css/portal/offcut.css) | 117 | Мои обрезки |
 | [portal/order.css](../../src/css/portal/order.css) | 30 | Заказ в цех |
-| [portal/price-file.css](../../src/css/portal/price-file.css) | 148 | Загрузка прайса файлом: выбор колонок, таблица сравнения цен |
-| [portal/projects.css](../../src/css/portal/projects.css) | 1 | Страница "Проекты" и название проекта в шапке |
+| [portal/price-file.css](../../src/css/portal/price-file.css) | 150 | Загрузка прайса файлом: выбор колонок, таблица сравнения цен. #bPrice - цены из файла в закупке |
+| [portal/project-card.css](../../src/css/portal/project-card.css) | 105 | Карточка проекта в списке |
+| [portal/project-form.css](../../src/css/portal/project-form.css) | 43 | Диалоги проекта: создание, название и заметка, удаление |
+| [portal/project-menu.css](../../src/css/portal/project-menu.css) | 49 | Меню карточки проекта |
+| [portal/projects.css](../../src/css/portal/projects.css) | 111 | Страница "Проекты" и название проекта в шапке |
 | [portal/rest.css](../../src/css/portal/rest.css) | 65 | Остатки листов |
 | [portal/stencil-drawing.css](../../src/css/portal/stencil-drawing.css) | 63 | Шаблоны отверстий 1:1: рисунок на бумаге и образец в списке |
 | [portal/stencil.css](../../src/css/portal/stencil.css) | 107 | Шаблоны отверстий 1:1: окно выбора |

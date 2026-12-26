@@ -6,7 +6,7 @@ import { save } from '../export/save.js';
 import { current, projectOf, today } from '../projects/list.js';
 import { snapshot } from './areas.js';
 import { changes, makeFile, makeFull } from './data.js';
-import { cancel, freeName, intoProject, load, loadNew, undoName } from './load.js';
+import { cancel, freeName, intoProject, load, loadNew, nameFrom, undoName } from './load.js';
 import { readCopy } from './read.js';
 import { records, show } from './view.js';
 
@@ -82,10 +82,8 @@ function apply(replace) {
   if (!loaded) return; // окно закрыто, файл не выбран
   const { file, target } = take();
   if (!ready()) return; // связь прервана, пока окно было открыто
-  const name = file.full ? 'все проекты' : `проект "${projectOf(target).name}"`,
-    count = load(name, now =>
-      file.full ? changes(now, file.data, replace) : intoProject(now, target, file.data, replace),
-    );
+  const name = file.full ? 'все проекты' : `проект "${nameFrom(file.project, target) || projectOf(target).name}"`,
+    count = load(name, now => (file.full ? changes(now, file.data, replace) : intoProject(now, target, file, replace)));
   done(`Загружено из файла: ${name}. Изменено: ${records(count)}.`);
 }
 

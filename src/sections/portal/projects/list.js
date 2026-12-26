@@ -9,6 +9,10 @@ const COPY = /^(dim-|(shelves|mix|decors)$)/; // размеры, полки, с�
 /* Первый проект есть всегда: на него ведут ссылки и QR-коды без кода проекта */
 const DEFAULT = { name: 'Гардероб в нишу', model: 'wardrobe', made: '', closed: '', note: '' };
 
+/* Временное название: проект создан по ссылке, настоящее название придет с копией данных. К нему бывает добавлен номер */
+export const LINKED = 'Проект из ссылки';
+export const isLinked = name => name.startsWith(LINKED) && /^( \d+)?$/.test(name.slice(LINKED.length));
+
 export const today = () => {
   const d = new Date();
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');

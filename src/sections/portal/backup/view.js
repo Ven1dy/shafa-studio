@@ -4,7 +4,7 @@ import { esc, pl } from '../../../base/lib/format.js';
 import { projectOf } from '../projects/list.js';
 import { byArea, snapshot } from './areas.js';
 import { changes, kinds } from './data.js';
-import { intoProject } from './load.js';
+import { intoProject, nameFrom } from './load.js';
 import { plan, warnings } from './plan.js';
 
 export const records = n => pl(n, 'запись', 'записи', 'записей');
@@ -26,9 +26,9 @@ const warn = list => ($('bkW').innerHTML = list.map(t => `<b>${esc(t)}</b>`).joi
 /* Название проекта, из которого сохранен файл. Прежние файлы названия не содержат */
 const origin = p => (p.name ? `проект "${p.name}"` : 'проект без названия, до появления списка проектов');
 
-/* Файл из другого проекта: другой код или другое название */
+/* Файл из другого проекта. Сравниваются коды: название пользователь может изменить */
 const foreign = (project, target) =>
-  project.id !== target.id || (project.name && project.name !== target.name)
+  project.id !== target.id
     ? [`Файл из другого проекта. Его размеры, отметки и цены попадут в проект "${target.name}".`]
     : [];
 
@@ -47,15 +47,19 @@ function showFull({ data, saved }) {
   return { add, all };
 }
 
-function showOne({ data, saved, project }, target) {
+function showOne(file, target) {
+  const { data, saved, project } = file;
   const now = snapshot(),
     mine = target ? byArea(now).get(target.id) || {} : {},
-    add = target ? intoProject(now, target.id, data, false) : {},
-    all = target ? intoProject(now, target.id, data, true) : {},
+    add = target ? intoProject(now, target.id, file, false) : {},
+    all = target ? intoProject(now, target.id, file, true) : {},
+    name = target ? nameFrom(project, target.id) : '',
     count = [data, mine].map(x => Object.fromEntries(kinds(x)));
   $('bkT').textContent =
     `Файл: ${origin(project)}, ${savedAt(saved)}. ` +
-    (target ? `Загружается в проект "${target.name}".` : 'Этого проекта в портале нет: он будет создан.');
+    (target
+      ? `Загружается в проект "${target.name}"${name && `, он получит название "${name}"`}.`
+      : 'Этого проекта в портале нет: он будет создан.');
   warn(target ? [...foreign(project, target), ...warnings(add, all)] : []);
   table(
     ['Записи', 'В файле', ...(target ? ['В проекте'] : [])],

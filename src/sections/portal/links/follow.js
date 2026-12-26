@@ -10,7 +10,7 @@ import { good, tab, notice } from './guest.js';
 import { drawParts, drawPart } from '../tabs/holes.js';
 import { TRY, trio } from '../model/tryon.js';
 import { freeName } from '../backup/load.js';
-import { createProject, openProject, projectOf } from '../projects/list.js';
+import { createProject, LINKED, openProject, projectOf } from '../projects/list.js';
 import { sheetOf } from './part-card.js';
 import { route } from './route.js';
 import { DEF, fromStore, recordsOf } from '../sizes.js';
@@ -33,7 +33,7 @@ function toProject(p, id = Store.first) {
   const found = !!projectOf(id),
     make = !found && Store.ready;
   if (make) {
-    createProject({ name: freeName('Проект из ссылки'), code: id });
+    createProject({ name: freeName(LINKED), code: id });
     Store.of(id).put(recordsOf(p));
   }
   const to = found || make ? id : Store.first;
@@ -80,7 +80,7 @@ function toPlace(k, v) {
   if (t === 'film' && k.n && Film.chaps[k.n - 1]) Film.chap(k.n - 1);
   history.replaceState(null, '', '#' + t);
   route();
-  if (t === 'album' && k.n) Album.to(k.n);
+  if (t === 'album' && k.n) Album.page(k.n);
 }
 
 export function follow(k) {

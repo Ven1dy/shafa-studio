@@ -1,7 +1,7 @@
 /* Копия данных: загрузка в портал и возврат прежних данных */
 import { Store } from '../../../base/store/index.js';
-import { nameWrong } from '../../../core/project/index.js';
-import { createProject, openProject, projectOf, projects, saveProject } from '../projects/list.js';
+import { nameWrong, packProject } from '../../../core/project/index.js';
+import { createProject, isLinked, openProject, projectOf, projects, saveProject } from '../projects/list.js';
 import { byArea, idsIn, recordOf, removedBy, SHARED, snapshot, split, withArea, write } from './areas.js';
 import { changes } from './data.js';
 
@@ -22,11 +22,23 @@ function track(name, run) {
   undo = { change: changes(after, before, true), after, name, reopen: Store.project === open ? '' : open };
 }
 
+/* Название из файла для проекта, созданного по ссылке, или пустая строка. Код в файле должен совпадать с кодом проекта */
+export function nameFrom(project, id) {
+  const fits = project?.id === id && project.name && !isLinked(project.name);
+  return fits && isLinked(projectOf(id)?.name || '') ? freeName(project.name) : '';
+}
+
 /* Изменения для записей проекта id. Цены проекта сохраняются, если в файле их нет: он записан до появления каталога */
-export function intoProject(now, id, data, replace) {
+export function intoProject(now, id, { data, project }, replace) {
   const mine = byArea(now).get(id) || {},
     keep = !data.fix && mine.fix ? { fix: mine.fix } : {};
-  return withArea(id, changes(mine, { ...data, ...keep }, replace));
+  const change = withArea(id, changes(mine, { ...data, ...keep }, replace)),
+    name = nameFrom(project, id);
+  if (name) {
+    const { id: _, ...record } = projectOf(id);
+    change[recordOf(id)] = packProject({ ...record, name });
+  }
+  return change;
 }
 
 /* build(записи портала) - изменения. Возвращает количество измененных записей */

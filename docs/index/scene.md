@@ -5,8 +5,8 @@
 | Файл | Строк | Назначение | Экспорт |
 |---|---|---|---|
 | [config.js](../../src/three/scene/config.js) | 32 | Настройки 3D: крепеж, слои, ракурсы | `FAST`, `LAY`, `VIEWS` |
-| [index.js](../../src/three/scene/index.js) | 97 | 3D-модель: команды для остальных разделов портала | `Scene` |
-| [input/camera.js](../../src/three/scene/input/camera.js) | 37 | Перелет камеры и подлет к выбранным деталям | `focus`, `to`, `initCamera` |
+| [index.js](../../src/three/scene/index.js) | 99 | 3D-модель: команды для остальных разделов портала | `Scene` |
+| [input/camera.js](../../src/three/scene/input/camera.js) | 41 | Перелет камеры и подлет к выбранным деталям | `focus`, `aim`, `to`, `initCamera` |
 | [input/click.js](../../src/three/scene/input/click.js) | 45 | Щелчок по модели | `initClick` |
 | [input/hover.js](../../src/three/scene/input/hover.js) | 50 | Подсказка под указателем | `tip`, `initHover` |
 | [input/keys.js](../../src/three/scene/input/keys.js) | 32 | Клавиши 3D: Esc закрывает инструмент или снимает выделение, цифры - ракурсы | `key` |
@@ -15,7 +15,7 @@
 | [input/views.js](../../src/three/scene/input/views.js) | 38 | Готовые ракурсы | `go`, `initViews` |
 | [load/mode.js](../../src/three/scene/load/mode.js) | 92 | Нагрузка на полки: вход, выход, камера, ползунки | `loadOn`, `initLoadMode` |
 | [load/view.js](../../src/three/scene/load/view.js) | 118 | Нагрузка: изогнутые полки, цвет показывает отношение прогиба к пределу | `bent`, `bendShelves`, `initLoadView` |
-| [make.js](../../src/three/scene/make.js) | 134 | Создание сцены: порядок запуска модулей | `make` |
+| [make.js](../../src/three/scene/make.js) | 136 | Создание сцены: порядок запуска модулей | `make` |
 | [parts/boom.js](../../src/three/scene/parts/boom.js) | 115 | Разборка на детали | `boomTo`, `burst`, `initBoom` |
 | [parts/doors.js](../../src/three/scene/parts/doors.js) | 75 | Двери, ящики и кнопки показа | `doorsOpen`, `doorButtons`, `sync`, `initDoors` |
 | [parts/place.js](../../src/three/scene/parts/place.js) | 60 | Положение деталей: двери, ящики, разборка | `place`, `mats`, `wipe` |
@@ -32,7 +32,7 @@
 | [render/stage.js](../../src/three/scene/render/stage.js) | 34 | Рендер, сцена, камера и управление мышью | `st`, `R`, `S`, `C`, `O`, `vis`, `open`, `hidden`, `tint`, `initStage` |
 | [shelves/buttons.js](../../src/three/scene/shelves/buttons.js) | 67 | Правка полок: кнопки панели | `initShelvesButtons` |
 | [shelves/edit.js](../../src/three/scene/shelves/edit.js) | 80 | Правка полок: перемещение и сохранение | `copyS`, `mirror`, `edMove`, `edSave`, `grab`, `drop` |
-| [shelves/keys.js](../../src/three/scene/shelves/keys.js) | 59 | Правка полок: клавиатура | `kSave`, `initShelvesKeys` |
+| [shelves/keys.js](../../src/three/scene/shelves/keys.js) | 67 | Правка полок: клавиатура | `kSave`, `takeShelves`, `initShelvesKeys` |
 | [shelves/mode.js](../../src/three/scene/shelves/mode.js) | 86 | Правка полок: вход, выход, камера | `shelfOn`, `initShelvesMode` |
 | [shelves/pointer.js](../../src/three/scene/shelves/pointer.js) | 54 | Правка полок: мышь и палец | `initShelvesPointer` |
 | [shelves/view.js](../../src/three/scene/shelves/view.js) | 124 | Правка полок: ручки, проемы, запрещенные зоны | `SV`, `SF`, `shM`, `yAt`, `gapsOf`, `edBuild`, `edPos`, `edBar`, `initShelvesView` |
@@ -47,6 +47,7 @@
 | [tools/cut.js](../../src/three/scene/tools/cut.js) | 67 | Разрез плоскостью | `setPlane`, `setCut`, `lookCut`, `initCut` |
 | [tools/dims.js](../../src/three/scene/tools/dims.js) | 76 | Размерные линии | `mkDims` |
 | [tools/paint.js](../../src/three/scene/tools/paint.js) | 65 | Примерка декора: только в 3D | `look`, `base`, `paint`, `wear`, `rebase`, `initPaint` |
+| [tools/reset.js](../../src/three/scene/tools/reset.js) | 42 | Сцена после смены проекта: инструменты, примерка, выделение и разборка выключены, ракурс начальный | `reset` |
 | [tools/tags.js](../../src/three/scene/tools/tags.js) | 64 | Подписи групп в разобранном виде | `tags`, `initTags` |
 | [tools/tape.js](../../src/three/scene/tools/tape.js) | 130 | Рулетка: две точки с прилипанием | `TG`, `px`, `snap`, `tapeUI`, `initTape` |
 | [tools/tools.js](../../src/three/scene/tools/tools.js) | 143 | Переключение инструментов 3D | `IS`, `tool`, `initTools` |

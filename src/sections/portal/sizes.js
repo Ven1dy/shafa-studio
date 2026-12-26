@@ -15,7 +15,7 @@ import { keep, banner } from './links/guest.js';
 import { drawParts } from './tabs/holes.js';
 import { mixRecord, packMix, readMix } from './mix.js';
 import { press, kV, progress } from './marks.js';
-import { go } from './links/route.js';
+import { inModel } from './links/route.js';
 import { recut } from './keep.js';
 import { state } from './state.js';
 import { showSurvey } from './survey/dialog.js';
@@ -113,10 +113,7 @@ export function initSizes() {
     Store.set('shelves', shelvesOf(S));
     calc(Object.assign({}, state.b.p, { S }));
   });
-  $('pShelf').onclick = () => {
-    go('model');
-    if (!Scene.is('shelf')) $('tools').querySelector('[data-t=shelf]').click();
-  };
+  $('pShelf').onclick = () => inModel(() => Scene.is('shelf') || $('tools').querySelector('[data-t=shelf]').click());
   $('bTags').onchange = e => Store.set('view-tags', e.target.checked);
   Store.on(storeChanged);
 }
