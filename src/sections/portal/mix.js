@@ -27,7 +27,9 @@ export const readMix = niche => {
   return m && !Verify.mixWhy({ niche, ...m }) ? m : mixOf({});
 };
 
-export const saveMix = p => Store.set('mix', packMix(p) === packMix({}) ? null : packMix(p));
+/* Запись состава для Store, null - состав исходный */
+export const mixRecord = p => (packMix(p) === packMix({}) ? null : packMix(p));
+export const saveMix = p => Store.set('mix', mixRecord(p));
 
 const base = new Map(); // расчеты для двух наборов полок: исходного и текущего
 

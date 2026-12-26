@@ -2,6 +2,7 @@
 import { WC } from '../../../core/calc/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { SH } from '../base.js';
+import { fileName, ownName } from './file-name.js';
 import { say, save } from './save.js';
 import { table, loadExcel } from './table.js';
 import { where, xy } from '../tabs/holes.js';
@@ -65,6 +66,14 @@ const materialRows = () => [
   ...state.T.holes.map(h => [h.n, h.d, h.t || 'насквозь', h.qty]),
 ];
 
+// строки листа "Проект": к какому проекту относится книга
+const projectRows = name => [
+  ['Проект', name],
+  ['Ниша, мм', state.b.p.niche],
+  ['Верх фальшпанели, мм', state.b.p.H],
+  ['Дата файла', new Date().toLocaleDateString('ru-RU')],
+];
+
 export function book() {
   const wb = XLSX.utils.book_new(),
     ad = (n, a, w) => {
@@ -72,7 +81,9 @@ export function book() {
       s['!cols'] = w.map(x => ({ wch: x }));
       XLSX.utils.book_append_sheet(wb, s, n);
     },
-    L = SH();
+    L = SH(),
+    name = ownName();
+  if (name) ad('Проект', projectRows(name), [24, 62]);
   ad('Детали', table(), [4, 46, 38, 14, 14, 8, 30, 30, 30, 30, 14, 14, 22, 60]);
   ad('Отверстия', holeRows(), [7, 38, 18, 9, 26, 9, 10, 30, 9, 9]);
   ad('Раскрой', layoutRows(L), [22, 5, 38, 9, 9, 16, 16]);
@@ -95,6 +106,9 @@ export function initExportExcel() {
       say('Не загрузилась библиотека Excel. Скачайте CSV.');
       return;
     }
-    await save('garderob-detalizaciya.xlsx', new Blob([XLSX.write(book(), { type: 'array', bookType: 'xlsx' })]));
+    await save(
+      fileName('garderob-detalizaciya.xlsx'),
+      new Blob([XLSX.write(book(), { type: 'array', bookType: 'xlsx' })]),
+    );
   };
 }

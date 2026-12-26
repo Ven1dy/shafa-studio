@@ -4,6 +4,7 @@ import { Film } from '../../three/film/index.js';
 import { $ } from '../../base/lib/dom.js';
 import { countFacts } from './accept/facts.js';
 import { SH } from './base.js';
+import { billLines } from './catalog/bill.js';
 import { usual } from './mix.js';
 import { state } from './state.js';
 import { Store } from '../../base/store/index.js';
@@ -37,7 +38,9 @@ const marks = () => ({
   cut: SH().map(kS),
   drill: state.b.variants.filter(v => v.holes.length || v.cut.length).map(kV),
   step: Film.STEPS.map((_, i) => kA(i)),
-  buy: state.BUY.filter(x => !/^job/.test(x.id)).map(x => 'buy-' + x.id),
+  buy: billLines()
+    .filter(x => !/^job/.test(x.id))
+    .map(x => 'buy-' + x.id),
 });
 
 export const press = (id, k, a, z) => {

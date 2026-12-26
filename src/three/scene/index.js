@@ -18,6 +18,8 @@ export const Scene = {
     state.b = m;
     if (state.A) state.A.rebuild();
   },
+  /* Перед расчетом другого проекта. Возвращает незаписанные высоты полок или null */
+  reset: () => (state.A ? state.A.reset() : null),
   shelves(f) {
     state.onShelf = f;
   },

@@ -9,19 +9,19 @@ const K = 'https://kronas.com.ua/',
   RAIL = 'ua/furnitura-270/mehanizmy-vydvizheniya-325/',
   JOB = 'ua/uslugi/';
 
-/* p - цена, url - страница, as - чем позиция Kronas отличается от проекта, also - другие цены позиции,
-   art - артикул Kronas, по нему цена обновляется из базы: npm run price -- code <артикул> */
-const at = (p, url, note, also, art) => ({
-  p,
-  url: K + url,
-  as: [note, art && `артикул ${art}`].filter(Boolean).join(', '),
-  also,
-  art,
-});
+const join = (...parts) => parts.filter(Boolean).join(', ');
+
+/* p - цена, url - страница, also - другие цены позиции, art - артикул Kronas, по нему цена обновляется из базы:
+   npm run price -- code <артикул>. about - описание товара: чем позиция Kronas отличается от проекта, и артикул.
+   note - примечание к цене p, к другой цене того же товара оно не относится. as - все пояснение к цене p */
+const at = (p, url, what, also, art, note) => {
+  const about = join(what, art && `артикул ${art}`);
+  return { p, url: K + url, as: join(note, about), about, note, also, art };
+};
 
 /* Ключ - id строки закупки или начало названия фурнитуры */
 const PRICE = {
-  'mat-F': at(1919, LDSP + 'kronospan/ldsp-kronospan-1301-pe-vanil-2800x2070x18', 'распродажа', '', '137867'),
+  'mat-F': at(1919, LDSP + 'kronospan/ldsp-kronospan-1301-pe-vanil-2800x2070x18', '', '', '137867', 'распродажа'),
   'mat-B': at(
     1449,
     LDSP + 'ldsp-swisspan-by-sorbes-79/odnotonnye-1290/ldsp-swisspan-antratsit-pe-2750x1830x18',
@@ -86,11 +86,17 @@ const PRICE = {
     '',
     '07733',
   ),
-  'Эксцентриковая стяжка': at(
-    4.14,
-    FIX + 'styazhki-392/stjazhki-ekstsentrikovye',
-    'GIFF: эксцентрик для плиты 18 мм 2,70, артикул 07906, и болт 34 мм 1,44, артикул 142526',
-  ),
+  'Эксцентриковая стяжка': {
+    ...at(
+      4.14,
+      FIX + 'styazhki-392/stjazhki-ekstsentrikovye',
+      'GIFF: эксцентрик для плиты 18 мм, артикул 07906, и болт 34 мм, артикул 142526',
+      undefined,
+      undefined,
+      'эксцентрик 2,70 и болт 1,44',
+    ),
+    as: 'GIFF: эксцентрик для плиты 18 мм 2,70, артикул 07906, и болт 34 мм 1,44, артикул 142526',
+  },
   'Шкант 8x30': at(
     0.55,
     'furnitura-270/krepyozhnaya-furnitura-365/styazhki-392/shkanty-471/shkant-8h30-7618',

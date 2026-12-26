@@ -56,6 +56,13 @@ export function offcuts() {
   $('ocL').innerHTML = list.map(row).join('');
 }
 
+/* Открыт другой проект: список на подтверждении и введенные размеры относились к прежнему */
+export function forgetOffcut() {
+  wait = null;
+  $('ocF').reset();
+  say('');
+}
+
 const say = t => ($('ocE').textContent = t);
 
 /* Изменение применяется сразу, если не затрагивает распиленные и начатые листы */

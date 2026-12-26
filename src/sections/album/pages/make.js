@@ -9,6 +9,9 @@ import { locDefs } from './svg.js';
 import { MK } from '../../../core/calc/constants.js';
 import { esc } from '../../../base/lib/format.js';
 
+/* Подпись внизу страницы */
+const foot = niche => (state.name ? `${esc(state.name)}, ниша ${niche} мм` : `Гардероб в нишу ${niche} мм`);
+
 export function make() {
   state.pages = [];
   const { b, sheets, T } = state.D,
@@ -34,7 +37,7 @@ export function make() {
       .map((p, i) =>
         p.cover
           ? `<article class="pg cover">${p.html}</article>`
-          : `<article class="pg${i % 2 ? '' : ' odd'}"><div class="ph">${p.sec && !p.title.startsWith(p.sec) ? p.sec + ': ' : ''}${esc(p.title)}</div>${p.sec ? `<div class="tab">${p.sec}</div>` : ''}${p.html}<div class="pf"><span>${i + 1}</span><span>Гардероб в нишу ${b.p.niche} мм</span></div></article>`,
+          : `<article class="pg${i % 2 ? '' : ' odd'}"><div class="ph">${p.sec && !p.title.startsWith(p.sec) ? p.sec + ': ' : ''}${esc(p.title)}</div>${p.sec ? `<div class="tab">${p.sec}</div>` : ''}${p.html}<div class="pf"><span>${i + 1}</span><span>${foot(b.p.niche)}</span></div></article>`,
       )
       .join(''),
   };

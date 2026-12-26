@@ -24,6 +24,9 @@ export function initBridge() {
     get b() {
       return state.b;
     },
+    get name() {
+      return state.name();
+    },
     get sheets() {
       return state.sheets;
     },

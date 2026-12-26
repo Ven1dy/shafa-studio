@@ -8,6 +8,7 @@ import { nf, pl } from '../../base/lib/format.js';
 import { Link } from '../../base/link/index.js';
 import { board } from './accept/board.js';
 import { syncFact } from './accept/card.js';
+import { ownName } from './export/file-name.js';
 import { nest } from './keep.js';
 import { fittings } from './fittings/view.js';
 import { buy } from './tabs/buy.js';
@@ -32,6 +33,7 @@ import { showStencils } from './stencil/dialog.js';
 import { showSurvey } from './survey/dialog.js';
 import { showWhere } from './where/panel.js';
 import { Scene } from '../../three/scene/index.js';
+import { Store } from '../../base/store/index.js';
 
 /* ---------- вместимость ---------- */
 function room() {
@@ -86,7 +88,7 @@ export function calc(p, first) {
   state.HARD = hardware(state.T);
   state.BUY = buyList(state.T, state.HARD);
   // шаги сборки зависят от состава, на них ссылаются карточка детали и ход работ
-  Film.set(state.b, state.sheets);
+  Film.set(state.b, state.sheets, ownName);
   if (first) Scene.init(state.b, picked, groups2, tools);
   else Scene.set(state.b);
   card(null);
@@ -108,6 +110,7 @@ export function calc(p, first) {
   steps();
   progress();
   Album.set({
+    name: ownName,
     b: state.b,
     sheets: state.sheets,
     T: state.T,
@@ -117,7 +120,7 @@ export function calc(p, first) {
     groups,
     where,
     xy,
-    link: k => Link.url({ part: k, p: state.b.p, d: DEF }),
+    link: k => Link.url({ j: Store.project, part: k, p: state.b.p, d: DEF }),
     key: { cut: kS, drill: kV, step: kA },
   });
   if (!first && !$('p-album').hidden) Album.show();

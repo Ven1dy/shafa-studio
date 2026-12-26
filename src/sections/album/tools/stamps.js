@@ -72,7 +72,8 @@ function thud() {
 
 export function initStamps() {
   Store.on(why => {
-    if (why === 'mode') return;
+    // страницы прежнего проекта удалены, штампы и пометки ставит show()
+    if (why === 'mode' || why === 'open') return;
     stamps();
     inks();
   });

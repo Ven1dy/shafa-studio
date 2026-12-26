@@ -6,7 +6,7 @@ import { drawSheet } from '../tabs/cut.js';
 import { kS, progress } from '../marks.js';
 import { show3d } from '../model/groups.js';
 import { go, goThen } from './route.js';
-import { menuItems } from './search-menu.js';
+import { lobbyItems, menuItems } from './search-menu.js';
 import { state } from '../state.js';
 import { Shop } from '../../shop/index.js';
 import { whereFound } from '../where/found.js';
@@ -52,6 +52,10 @@ const hardwareItems = () =>
       }),
   }));
 
+// на страницах вне проекта его разделы и детали не показываются
+const inLobby = () => document.body.classList.contains('lobby');
+const projectItems = () => [...menuItems(), ...sheetItems(), ...partItems(), ...hardwareItems(), ...whereFound()];
+
 export function initSearch() {
   /* поиск: разделы, детали, листы, инструменты, фурнитура */
   Shop.init({
@@ -63,6 +67,6 @@ export function initSearch() {
       drawSheet();
       progress();
     },
-    search: () => [...menuItems(), ...sheetItems(), ...partItems(), ...hardwareItems(), ...whereFound()],
+    search: () => (inLobby() ? lobbyItems() : [...projectItems(), ...lobbyItems()]),
   });
 }

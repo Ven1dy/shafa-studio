@@ -8,9 +8,20 @@ import { pop, popped } from '../model3d.js';
 import { state } from '../state.js';
 import { shutWall } from '../wall/open.js';
 import { $, calm } from '../../../base/lib/dom.js';
+import { Store } from '../../../base/store/index.js';
 
 /* ---------- лента-закладка ---------- */
 export let rib = 0;
+
+/* У каждого проекта своя закладка, у первого прежний ключ */
+const key = () => 'garderob-ribbon' + (Store.project === Store.first ? '' : '-' + Store.project);
+
+export function readRibbon() {
+  rib = 0;
+  try {
+    rib = +localStorage.getItem(key()) || 0;
+  } catch (e) {}
+}
 
 export function ribbon(sw) {
   const e = state.G.el.querySelector('.rb'),
@@ -43,7 +54,7 @@ function lay() {
   const n = here().slice(-1)[0];
   rib = rib && at(rib) === state.s ? 0 : n;
   try {
-    rib ? localStorage.setItem('garderob-ribbon', rib) : localStorage.removeItem('garderob-ribbon');
+    rib ? localStorage.setItem(key(), rib) : localStorage.removeItem(key());
   } catch (e) {}
   ribbon();
   const e = state.G.el.querySelector('.rb');
@@ -69,9 +80,7 @@ export function say(t) {
 }
 
 export function initRibbon() {
-  try {
-    rib = +localStorage.getItem('garderob-ribbon') || 0;
-  } catch (e) {}
+  readRibbon();
   $('tPop').onclick = () => {
     stop();
     pop(!popped);

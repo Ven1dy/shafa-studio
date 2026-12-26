@@ -50,6 +50,12 @@
 @import './portal/survey-drawing.css';
 @import './portal/accept.css';
 @import './portal/checks.css';
+@import './portal/projects.css';
+@import './portal/project-card.css';
+@import './portal/project-menu.css';
+@import './portal/project-form.css';
+@import './portal/catalog.css';
+@import './portal/fix-box.css';
 @import './media/phone-check.css';
 @import './album/scene.css';
 @import './album/tome.css';

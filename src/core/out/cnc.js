@@ -92,7 +92,8 @@ export const partFile = (v, f) =>
 
 const HOME_FILE = { F: 'vanil', B: 'antracit', D: 'dub', H: 'hdf' };
 
-export function cnc(b, sheets) {
+/* name - название проекта для prochti.txt. В чертежи оно не выводится: в DXF R12 нет кодировки для кириллицы */
+export function cnc(b, sheets, name) {
   const F = [],
     T = [];
   for (const v of b.variants) {
@@ -121,6 +122,7 @@ export function cnc(b, sheets) {
     'prochti.txt',
     '\ufeff' +
       [
+        ...(name ? ['Проект: ' + name] : []),
         `Гардероб, ниша ${b.p.niche} мм. DXF R12, все размеры в миллиметрах, масштаб 1:1.`,
         '',
         'ДЕТАЛИ, папка detali',

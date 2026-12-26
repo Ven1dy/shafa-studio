@@ -4,26 +4,38 @@ import { esc, pl } from '../../../base/lib/format.js';
 import { xls } from '../export/excel.js';
 import { state } from '../state.js';
 import { compare } from '../compare/view.js';
+import { BILL, billLines } from '../catalog/bill.js';
 import { buyList } from './buy-list.js';
 import { ownKey } from './jobs.js';
 import { initJobs, showJobs } from './jobs-view.js';
 import { MORE } from './prices-more.js';
 import { SEEN } from './prices.js';
 import { Store } from '../../../base/store/index.js';
+import { showFix } from '../catalog/fix-box.js';
+import { flush, pending, typed } from '../catalog/fix-input.js';
+import { current } from '../projects/list.js';
 
-const pend = {};
-let built = ''; // выбор работ, по которому собраны строки
-export const price = x => (x.id in pend ? pend[x.id] || 0 : Store.num('price-' + x.id, x.from ? x.from.p : 0));
+let built = ''; // выбор работ, цены и сохраненная смета, по которым собраны строки
+const version = () => [ownKey(), Store.get('fix'), current().closed, Store.get(BILL), !!state.guest].join('|');
+/* Действующая цена строки. В сохраненной смете она записана в самой строке */
+export const price = x => {
+  if (x.saved) return x.p;
+  const v = pending(x.id);
+  return v === undefined ? Store.num('price-' + x.id, x.from ? x.from.p : 0) : v || 0;
+};
 export const mon = v => Math.round(v).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' грн';
 
 const num = v => String(v).replace('.', ',');
 const shop = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
+/* Ссылка на Kronas есть только у цены из прайса в коде */
 export const source = f =>
   f?.file
     ? `. ${num(f.p)} грн ${esc(f.as)}`
-    : f
-      ? `. ${shop(f.url, 'Kronas')}: ${num(f.p)} грн, ${esc(f.as)}${f.also ? `. В поиске есть и ${esc(f.also)}` : ''}`
-      : '';
+    : f && !f.url
+      ? `. ${[`${num(f.p)} грн`, esc(f.as || '')].filter(Boolean).join(', ')}`
+      : f
+        ? `. ${shop(f.url, 'Kronas')}: ${num(f.p)} грн, ${esc(f.as || '')}${f.also ? `. В поиске есть и ${esc(f.also)}` : ''}`
+        : '';
 
 /* Прайс для справки под сметой */
 function more() {
@@ -37,22 +49,26 @@ function more() {
 
 export function buy() {
   let g = '';
-  built = ownKey();
+  built = version();
   state.BUY = buyList(state.T, state.HARD);
-  $('blist').innerHTML = state.BUY.map(
-    x =>
-      `${x.g !== g ? `<h3>${(g = x.g)}</h3>` : ''}<div class="by" data-id="${x.id}">${/^job/.test(x.id) ? '<span></span>' : `<button class="ck" data-b="${x.id}" aria-label="${esc(x.n)}: куплено"></button>`}<div class="bn"><span>${esc(x.n)}</span><small>${esc(x.w)}${source(x.from)}</small></div><b class="bq">${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : x.q + ' ' + x.u}</b><label>Цена за ${{ шт: 'штуку', компл: 'комплект', упак: 'упаковку', туб: 'тубу', м: 'метр', отв: 'отверстие', лист: 'лист' }[x.u.replace('.', '')]}<input data-pr="${x.id}" inputmode="decimal" autocomplete="off" placeholder="0"></label><span class="bs"></span></div>`,
-  ).join('');
+  $('blist').innerHTML = billLines()
+    .map(
+      x =>
+        `${x.g !== g ? `<h3>${esc((g = x.g))}</h3>` : ''}<div class="by" data-id="${x.id}">${/^job/.test(x.id) ? '<span></span>' : `<button class="ck" data-b="${x.id}" aria-label="${esc(x.n)}: куплено"></button>`}<div class="bn"><span>${esc(x.n)}</span><small>${esc(x.w)}${source(x.from)}</small></div><b class="bq">${x.u === 'лист' ? pl(x.q, 'лист', 'листа', 'листов') : x.q + ' ' + esc(x.u)}</b><label>Цена за ${{ шт: 'штуку', компл: 'комплект', упак: 'упаковку', туб: 'тубу', м: 'метр', отв: 'отверстие', лист: 'лист' }[x.u.replace('.', '')] || 'единицу'}<input data-pr="${x.id}" inputmode="decimal" autocomplete="off" placeholder="0"></label><span class="bs"></span></div>`,
+    )
+    .join('');
   money(true);
 }
 
 export function money(all) {
-  if (built !== ownKey()) return buy();
+  if (built !== version()) return buy();
+  const closed = !!current().closed,
+    lines = billLines();
   let sum = 0,
     no = 0,
     got = 0;
   const G = {};
-  for (const x of state.BUY) {
+  for (const x of lines) {
     const p = price(x),
       r = $('blist').querySelector(`[data-id="${x.id}"]`),
       i = r.querySelector('input'),
@@ -64,21 +80,28 @@ export function money(all) {
     } else no++;
     if (on) got++;
     if (all || document.activeElement !== i) i.value = p ? num(p) : '';
+    i.readOnly = closed;
     r.querySelector('.bs').textContent = p ? mon(p * x.q) : '';
     if (c) c.setAttribute('aria-pressed', on);
     r.classList.toggle('got', on);
   }
   const own = showJobs(price, mon);
   $('bnums').innerHTML =
-    `<div><b>${mon(sum)}</b>${no ? `пока без ${pl(no, 'позиции', 'позиций', 'позиций')}` : 'всего'}</div><div><b>${got}</b>из ${state.BUY.filter(x => !/^job/.test(x.id)).length} куплено</div>` +
+    `<div><b>${mon(sum)}</b>${no ? `пока без ${pl(no, 'позиции', 'позиций', 'позиций')}` : 'всего'}</div><div><b>${got}</b>из ${lines.filter(x => !/^job/.test(x.id)).length} куплено</div>` +
     Object.keys(G)
-      .map(g => `<div><b>${mon(G[g])}</b>${g.split(',')[0].toLowerCase()}</div>`)
+      .map(g => `<div><b>${mon(G[g])}</b>${esc(g.split(',')[0].toLowerCase())}</div>`)
       .join('') +
     (own ? `<div><b>${mon(own)}</b>снято: делаю сам</div>` : '');
+  $('bOwn').hidden = closed;
+  showFix();
   compare();
 }
 
-let prT = {};
+/* Строки собираются заново до остальных разделов: сравнение плит берет из них цену распила */
+function changed(why) {
+  if (why === 'open') flush();
+  else if (why !== 'mode' && built !== version()) buy();
+}
 
 const say2 = t => {
   $('msg2').textContent = t;
@@ -87,30 +110,16 @@ const say2 = t => {
 export function initBuy() {
   more();
   initJobs();
-  $('blist').addEventListener('input', e => {
-    const id = e.target.dataset.pr;
-    if (!id) return;
-    const v = parseFloat(e.target.value.replace(/\s/g, '').replace(',', '.')),
-      ok = e.target.value.trim() === '' || (v >= 0 && v < 1e6);
-    e.target.setAttribute('aria-invalid', !ok);
-    if (!ok) return;
-    clearTimeout(prT[id]);
-    // пустое поле у позиции с ценой по умолчанию хранится как 0, иначе она вернулась бы в сумму
-    pend[id] = e.target.value.trim() === '' ? (state.BUY.find(x => x.id === id).from ? 0 : null) : v;
-    prT[id] = setTimeout(() => {
-      const p = pend[id];
-      delete pend[id];
-      Store.set('price-' + id, p);
-      money();
-    }, 400);
-  });
+  Store.on(changed);
+  $('blist').addEventListener('input', e => typed(e, money));
   $('blist').addEventListener('click', e => {
     const k = e.target.dataset.b;
     if (k) Store.set('buy-' + k, !Store.has('buy-' + k));
   });
   $('bCopy').onclick = async () => {
     let g = '';
-    const t = state.BUY.filter(x => x.q && !/^job/.test(x.id) && !Store.has('buy-' + x.id))
+    const t = billLines()
+      .filter(x => x.q && !/^job/.test(x.id) && !Store.has('buy-' + x.id))
       .map(x => `${x.g !== g ? `\n${(g = x.g)}\n` : ''}- ${x.n}: ${x.q} ${x.u}`)
       .join('\n')
       .trim();

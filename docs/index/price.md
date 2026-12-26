@@ -8,11 +8,11 @@
 | [columns.js](../../src/core/price/columns.js) | 80 | Поиск шапки прайса и колонок: артикул, название, единица, цены | `detect` |
 | [csv.js](../../src/core/price/csv.js) | 72 | Чтение CSV: кодировка UTF-8, UTF-16 или windows-1251, разделитель, кавычки | `decode`, `csv` |
 | [index.js](../../src/core/price/index.js) | 10 | Прайс поставщика из файла: разбор таблиц и сопоставление со сметой. Цены в гривнах | `Price` |
-| [judge.js](../../src/core/price/judge.js) | 128 | Сравнение позиции сметы со строкой прайса: расхождения, оценка, цена в единице сметы | `judge` |
-| [kinds.js](../../src/core/price/kinds.js) | 63 | Вид товара и производитель по словам названия. Шаблоны записаны для текста после norm() | `kind`, `base`, `brand` |
-| [match.js](../../src/core/price/match.js) | 57 | Подбор строк прайса для сметы, поиск по прайсу, цены плит и кромки по артикулу | `best`, `find`, `byArticle` |
+| [judge.js](../../src/core/price/judge.js) | 131 | Сравнение позиции сметы со строкой прайса: расхождения, оценка, цена в единице сметы | `judge` |
+| [kinds.js](../../src/core/price/kinds.js) | 70 | Вид товара и производитель по словам названия. Шаблоны записаны для текста после norm() | `kind`, `base`, `brand` |
+| [match.js](../../src/core/price/match.js) | 61 | Подбор строк прайса для сметы, поиск по прайсу, цены плит и кромки по артикулу | `best`, `find`, `byArticle` |
 | [rows.js](../../src/core/price/rows.js) | 69 | Строки прайса: артикул, название, цена, единица и признаки с учетом строк разделов | `items` |
-| [text.js](../../src/core/price/text.js) | 80 | Приведение названий к общему виду: украинские и русские буквы, размеры, коды декоров, слова | `norm`, `fold`, `code`, `SIZE`, `codes`, `sameCode`, `words`, `surface` |
+| [text.js](../../src/core/price/text.js) | 81 | Приведение названий к общему виду: украинские и русские буквы, размеры, коды декоров, слова | `norm`, `fold`, `code`, `SIZE`, `codes`, `sameCode`, `words`, `surface` |
 | [traits.js](../../src/core/price/traits.js) | 68 | Признаки товара из названия: вид, толщина, лист, сечение кромки, размеры, производитель, коды | `isPlate`, `traits`, `inherit` |
 | [unit.js](../../src/core/price/unit.js) | 82 | Единицы измерения и числа прайса, пересчет цены в единицу сметы | `unitOf`, `unitIn`, `foreign`, `money`, `convert` |
-| [want.js](../../src/core/price/want.js) | 35 | Что искать в прайсе для позиции сметы | `want` |
+| [want.js](../../src/core/price/want.js) | 42 | Что искать в прайсе для позиции сметы | `want` |

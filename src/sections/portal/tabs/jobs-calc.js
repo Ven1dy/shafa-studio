@@ -17,6 +17,9 @@ const LINES = {
   },
 };
 
+/* Строки сметы для каталога цен: { id, name, unit } */
+export const JOB_ROWS = Object.entries(LINES).map(([id, x]) => ({ id, name: x.n, unit: x.u }));
+
 function names(list) {
   return list.map(x => x.name.toLowerCase()).join(', ');
 }

@@ -4,6 +4,7 @@ import { WC } from '../../../core/calc/index.js';
 import { $ } from '../../../base/lib/dom.js';
 import { f1 } from '../../../base/lib/format.js';
 import { Out } from '../../../core/out/index.js';
+import { fileName, ownName } from './file-name.js';
 import { save, say } from './save.js';
 import { table } from './table.js';
 import { state } from '../state.js';
@@ -31,15 +32,15 @@ export const model3 = async all => {
     if (q && q.color) t[k] = q.color;
   }
   return [
-    ['garderob.usdz', Out.usdz(state.b, j, { all, tint: t })],
-    ['garderob.glb', Out.glb(state.b, j, { all, tint: t })],
+    [fileName('garderob.usdz'), Out.usdz(state.b, j, { all, tint: t })],
+    [fileName('garderob.glb'), Out.glb(state.b, j, { all, tint: t })],
   ];
 };
 
 export function initExportFiles() {
   $('csv').onclick = () =>
     save(
-      'garderob-detali.csv',
+      fileName('garderob-detali.csv'),
       '\ufeff' +
         table()
           .map(r => r.map(c => '"' + (typeof c === 'number' ? f1(c) : String(c).replace(/"/g, '""')) + '"').join(';'))
@@ -47,11 +48,14 @@ export function initExportFiles() {
     );
   $('mj').onclick = () => {
     const J = WC.json(state.b);
-    save('model.json', '{"units":"mm","parts":[\n' + J.parts.map(q => JSON.stringify(q)).join(',\n') + '\n]}\n');
+    save(
+      fileName('model.json'),
+      '{"units":"mm","parts":[\n' + J.parts.map(q => JSON.stringify(q)).join(',\n') + '\n]}\n',
+    );
   };
   $('cnc').onclick = async () => {
     say('Готовлю DXF...');
-    await save('garderob-dxf.zip', new Blob([Out.zip(Out.cnc(state.b, state.sheets))]));
+    await save(fileName('garderob-dxf.zip'), new Blob([Out.zip(Out.cnc(state.b, state.sheets, ownName()))]));
   };
   $('m3d').onclick = () => $('ar').showModal();
   $('arX').onclick = () => $('ar').close();
@@ -61,7 +65,7 @@ export function initExportFiles() {
   $('arGo').onclick = async () => {
     $('arM').textContent = 'Готовлю модель...';
     try {
-      await save('garderob-3d.zip', new Blob([Out.zip(await model3($('arAll').checked))]));
+      await save(fileName('garderob-3d.zip'), new Blob([Out.zip(await model3($('arAll').checked))]));
       $('arM').textContent = $('msg').textContent.replace(' Нажмите "Скопировать список".', '');
     } catch (e) {
       $('arM').textContent = 'Модель не собралась. Обновите страницу и попробуйте еще раз.';

@@ -13,12 +13,21 @@ export const Film = {
     if (state.A === null) state.A = make3d() || false;
     return state.A ? state.A.shot(i, w, h, mark) : '';
   },
-  set(m, s) {
+  /* Перед расчетом другого проекта: следующий set() ставит первый кадр фильма, как при запуске страницы */
+  reset() {
+    play(false);
+    state.b = undefined;
+    state.user = false;
+    state.rel = null;
+  },
+  /* m - расчет, s - листы раскроя, name() - название проекта */
+  set(m, s, name) {
     const f = !state.b,
       mv = f || inMv(),
       k = f ? 0 : state.time - (mv ? state.det : 0);
     state.b = m;
     state.sheets = s;
+    state.name = name;
     setSteps(m);
     build();
     state.key = '';

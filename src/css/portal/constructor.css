@@ -20,6 +20,7 @@
   max-width: 100%;
 }
 .mix button:disabled,
+#bJobs button:disabled,
 #mixB:disabled {
   opacity: 0.45;
   cursor: default;

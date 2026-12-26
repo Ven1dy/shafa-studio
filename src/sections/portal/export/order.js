@@ -9,6 +9,7 @@ import { state } from '../state.js';
 import { inShop, ownWorks } from '../tabs/jobs.js';
 import { supplier } from '../tabs/decor-row.js';
 import { ASK } from '../tabs/spec-data.js';
+import { fileName, ownName } from './file-name.js';
 import { orderPage } from './order-print.js';
 import { save } from './save.js';
 import { loadExcel } from './table.js';
@@ -36,11 +37,13 @@ function book(sheets) {
 
 function files() {
   const o = build(),
-    sheets = Out.orderSheets(o, { art: supplier, ask: ASK(), date: new Date().toLocaleDateString('ru-RU') });
+    name = ownName(),
+    date = new Date().toLocaleDateString('ru-RU'),
+    sheets = Out.orderSheets(o, { art: supplier, ask: ASK(), date, name });
   return [
     ['zakaz.xlsx', book(sheets)],
-    ['zakaz-pechat.html', orderPage(o, sheets)],
-    ...Out.cnc(o.b, o.sheets).map(([name, body]) => ['dxf/' + name, body]),
+    ['zakaz-pechat.html', orderPage(o, sheets, name)],
+    ...Out.cnc(o.b, o.sheets, name).map(([name, body]) => ['dxf/' + name, body]),
   ];
 }
 
@@ -67,8 +70,10 @@ function show() {
   const o = build(),
     stop = Out.orderCheck(state.b),
     ask = ASK(),
+    name = ownName(),
     plates = f => state.T.cuts.reduce((a, c) => a + c[f], 0);
   $('odI').innerHTML = [
+    ...(name ? [['Проект', esc(name)]] : []),
     ['Ниша', `${state.b.p.niche} мм`],
     ['Плиты', WC.countText(plates('sheets'), plates('own'))],
     ['Детали', `${o.pcs} шт., ${pl(o.lines.length, 'строка', 'строки', 'строк')}`],
@@ -92,7 +97,7 @@ async function download() {
   $('odM').textContent = 'Готовлю заказ...';
   try {
     await loadExcel();
-    await save('garderob-zakaz.zip', new Blob([Out.zip(files())]));
+    await save(fileName('garderob-zakaz.zip'), new Blob([Out.zip(files())]));
     $('odM').textContent = $('msg').textContent.replace(' Нажмите "Скопировать список".', '');
   } catch (e) {
     $('odM').textContent = 'Файл не собрался. Обновите страницу и попробуйте еще раз.';

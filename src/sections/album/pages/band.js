@@ -1,6 +1,7 @@
-/* Полосы материалов на обложке альбома */
+/* Обложка альбома: заголовок и полосы материалов */
 import { WC } from '../../../core/calc/index.js';
 import { ink } from '../../../view/draw/colors.js';
+import { state } from '../state.js';
 import { esc } from '../../../base/lib/format.js';
 
 const home = () => [
@@ -17,3 +18,9 @@ export const band = () =>
         : `<div style="${s}">${t}</div>`,
     )
     .join('');
+
+/* Заголовок обложки. Длинное название набирается мельче, чтобы не закрыть полосы материалов */
+export const heading = () =>
+  state.name
+    ? `<h2 style="overflow-wrap:anywhere${state.name.length > 40 ? ';font-size:34px' : ''}">${esc(state.name)}</h2>`
+    : '<h2>Гардероб в нишу</h2>';

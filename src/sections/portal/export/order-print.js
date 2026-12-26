@@ -61,10 +61,10 @@ const map = ({ v, key, name, tag, qty, files }) =>
     })
     .join('');
 
-/* sheets - листы книги от Out.orderSheets, координаты отверстий вместо таблицы показаны на картах */
-export function orderPage(o, sheets) {
+/* sheets - листы книги от Out.orderSheets, координаты отверстий вместо таблицы показаны на картах. name - название проекта */
+export function orderPage(o, sheets, name) {
   const maps = o.lines.filter(l => l.holes.length || l.cuts.length);
-  return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Заказ в цех</title><style>${STYLE}</style></head><body>${sheets
+  return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Заказ в цех${name ? ': ' + esc(name) : ''}</title><style>${STYLE}</style></head><body>${sheets
     .map(([name, rows]) =>
       name === 'Титул'
         ? title(rows)
