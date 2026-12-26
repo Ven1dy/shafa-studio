@@ -17,6 +17,14 @@ export const kSave = () => {
   }
 };
 
+/* Отменяет отложенную запись. Возвращает высоты полок, которые не записаны, или null */
+export function takeShelves() {
+  clearTimeout(kt);
+  const S = kw && state.edit ? copyS() : null;
+  kw = null;
+  return S;
+}
+
 export function initShelvesKeys() {
   SV.addEventListener('keydown', e => {
     const g = e.target.closest('.grip');

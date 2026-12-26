@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "format": "prettier --write src tools tests --log-level warn",
-    "test": "node tests/calc.js && node tests/files.js && node tests/order.js && node tests/verify.js && node tests/jobs.js && node tests/decors.js && node tests/price.js && node tests/price-rules.js && node tests/nest.js && node tests/nest-rest.js && node tests/data.js && node tests/mix.js && node tests/build-steps.js && node tests/drill-steps.js && node tests/places.js && node tests/stencil.js && node tests/sun.js && node tests/offcut.js && node tests/offcut-list.js && node tests/price-base.js",
+    "test": "node tests/calc.js && node tests/files.js && node tests/order.js && node tests/verify.js && node tests/jobs.js && node tests/decors.js && node tests/price.js && node tests/price-rules.js && node tests/nest.js && node tests/nest-rest.js && node tests/data.js && node tests/mix.js && node tests/build-steps.js && node tests/drill-steps.js && node tests/places.js && node tests/stencil.js && node tests/sun.js && node tests/offcut.js && node tests/offcut-list.js && node tests/price-base.js && node tests/store.js && node tests/store-base.js && node tests/store-old.js && node tests/projects.js && node tests/catalog.js && node tests/catalog-load.js && node tests/file-name.js && node tests/links.js && node tests/data-all.js && node tests/catalog-jobs.js && node tests/catalog-keys.js && node tests/data-undo.js && node tests/store-fail.js && node tests/bill.js",
     "check": "node tools/check.mjs && npm test",
     "price": "node tools/price.mjs",
     "start": "python -m http.server 8000"

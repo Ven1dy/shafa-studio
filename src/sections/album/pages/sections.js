@@ -1,6 +1,6 @@
 /* Страницы: обложка, материалы, раскрой, детали */
 import { add, bk, tb, mkb, seal, tbn, measure } from './blocks.js';
-import { band } from './band.js';
+import { band, heading } from './band.js';
 import { partBlock } from './part.js';
 import { state } from '../state.js';
 import { svg } from './svg.js';
@@ -18,7 +18,7 @@ export function firstPages(b, T, S, im) {
   add(
     '',
     'Обложка',
-    `<img src="${Scene.shot('room', 794, 760, { furn: 1, cam: [3700, 1750, 4900], at: [980, 1230, 500] })}" alt=""><div class="ct"><h2>Гардероб в нишу</h2><p>Альбом чертежей: ${pl(T.pcs, 'деталь', 'детали', 'деталей')}, ${WC.countText(...plates(S))}, ${pl(T.drilled, 'отверстие', 'отверстия', 'отверстий')}. Ниша ${b.p.niche} мм.</p></div><div class="bandm">${band()}</div>`,
+    `<img src="${Scene.shot('room', 794, 760, { furn: 1, cam: [3700, 1750, 4900], at: [980, 1230, 500] })}" alt=""><div class="ct">${heading()}<p>Альбом чертежей: ${pl(T.pcs, 'деталь', 'детали', 'деталей')}, ${WC.countText(...plates(S))}, ${pl(T.drilled, 'отверстие', 'отверстия', 'отверстий')}. Ниша ${b.p.niche} мм.</p></div><div class="bandm">${band()}</div>`,
     { cover: 1 },
   );
   add('', 'Содержание', '');

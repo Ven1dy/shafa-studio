@@ -28,6 +28,7 @@ export async function show() {
     // за время ожидания выбран другой документ: сборка заменила бы его страницы в state.pages
     if (my !== state.doc) return;
     if (state.dirty[my]) {
+      state.name = state.D.name(); // записи проектов прочитаны, пока загружались шрифты
       my === 'a' ? make() : labels();
       state.dirty[my] = false;
       state.reel = my === 'a' ? {} : state.reel;

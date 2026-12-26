@@ -140,5 +140,8 @@ export function initDrill() {
     if (!document.hidden && D().open) awake(true);
   });
   // расчет с новыми размерами идет в другом подписчике, поэтому проверка после всех
-  Store.on(why => why !== 'mode' && setTimeout(refresh));
+  Store.on(why => {
+    if (why === 'open' && D().open) D().close();
+    if (why !== 'mode') setTimeout(refresh);
+  });
 }

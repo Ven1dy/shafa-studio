@@ -118,10 +118,11 @@ const works = o => [
   ...o.own.map(([name, size]) => [name, size + ', делает заказчик']),
 ];
 
-/* info: ask вопросы, art(id) позиция поставщика { no, as }, date */
-export function title(o, { ask, art, date }) {
+/* info: ask вопросы, art(id) позиция поставщика { no, as }, date, name название проекта: без него строки "Проект" нет */
+export function title(o, { ask, art, date, name }) {
   return [
     ['ЗАКАЗ В ЦЕХ: раскрой, кромка, присадка'],
+    ...(name ? [['Проект', name]] : []),
     ['Изделие', `Встроенный гардероб, ниша ${o.b.p.niche} мм, верх фальшпанели ${o.b.p.H} мм`],
     ['Дата файла', date],
     ['Заказчик', ''],

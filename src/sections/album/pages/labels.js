@@ -27,6 +27,10 @@ export function labels() {
           out.push(Object.assign({ on: WC.sheetName({ k, i, s }), of: l.length, no: l.k }, x));
         });
     });
+  // название занимает не больше двух строк: высота бирки 37 мм
+  const project = state.name
+    ? `<span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-weight:600">${esc(state.name)}</span>`
+    : '';
   const code = {},
     one = ({ v, i, on, of, no }) => {
       const w = 58,
@@ -35,7 +39,7 @@ export function labels() {
         E = v.E,
         ln = (e, a) => (e ? `<path d="${a}" stroke="#111" stroke-width="${WC.EDGE[e].t >= 2 ? 4.5 : 1.8}"/>` : ''),
         ed = [...new Set(E.filter(Boolean))].map(e => WC.EDGE[e].s).join(', ');
-      return `<div class="lb"><div class="ln">${v.key}</div><div class="lt"><b>${esc((/^(верх|низ|перед|зад)$/.test(v.tag) ? J[i].name.replace(/верх и низ( \d+)?|перед и зад/, v.tag) : J[i].name).replace(/ \([^)]*\)/, ''))}</b><span class="lz">${f1(v.L)} x ${f1(v.W)}</span></div><div class="lq"><svg viewBox="-4 -4 ${w + 8} 48" width="66" height="48"><rect y="${(40 - h) / 2}" width="${w}" height="${h}" fill="#fff" stroke="#999" stroke-width=".7"/>${ln(E[0], `M0 ${(40 + h) / 2}h${w}`)}${ln(E[1], `M0 ${(40 - h) / 2}h${w}`)}${ln(E[2], `M0 ${(40 - h) / 2}v${h}`)}${ln(E[3], `M${w} ${(40 - h) / 2}v${h}`)}</svg><div class="lf"><span>${esc(on)}</span><span>${ed ? 'кромка ' + esc(ed) : 'без кромки'}</span><span>${v.holes.length ? 'отверстий ' + v.holes.length : 'без сверления'}</span><span>${no} из ${of} шт.</span></div>${Q}</div></div>`;
+      return `<div class="lb"><div class="ln">${v.key}</div><div class="lt"><b>${esc((/^(верх|низ|перед|зад)$/.test(v.tag) ? J[i].name.replace(/верх и низ( \d+)?|перед и зад/, v.tag) : J[i].name).replace(/ \([^)]*\)/, ''))}</b><span class="lz">${f1(v.L)} x ${f1(v.W)}</span></div><div class="lq"><svg viewBox="-4 -4 ${w + 8} 48" width="66" height="48"><rect y="${(40 - h) / 2}" width="${w}" height="${h}" fill="#fff" stroke="#999" stroke-width=".7"/>${ln(E[0], `M0 ${(40 + h) / 2}h${w}`)}${ln(E[1], `M0 ${(40 - h) / 2}h${w}`)}${ln(E[2], `M0 ${(40 - h) / 2}v${h}`)}${ln(E[3], `M${w} ${(40 - h) / 2}v${h}`)}</svg><div class="lf"><span>${esc(on)}</span><span>${ed ? 'кромка ' + esc(ed) : 'без кромки'}</span><span>${v.holes.length ? 'отверстий ' + v.holes.length : 'без сверления'}</span><span>${no} из ${of} шт.</span>${project}</div>${Q}</div></div>`;
     };
   state.pages = [];
   for (let i = 0; i < out.length; i += 24)

@@ -91,6 +91,13 @@ export function syncFact() {
   else factCard(v);
 }
 
+/* Открыт другой проект: выбранная деталь относилась к прежнему */
+export function forgetFact() {
+  cur = null;
+  at = 0;
+  seen = '';
+}
+
 function typed() {
   const values = FIELDS.map(([id]) => parseNum($(id).value)),
     ok = values.map((x, i) => x === null || (Math.abs(x) <= FIELDS[i][2] && (x > 0 || FIELDS[i][1] === 'D')));

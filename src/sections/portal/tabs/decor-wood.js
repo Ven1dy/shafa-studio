@@ -1,4 +1,5 @@
 /* Плиты на замену: древесные декоры, цены Kronas из прайса, дата - SEEN в prices.js */
+import { NO } from './decor-solid.js';
 
 const K = 'https://kronas.com.ua/',
   PLATE = 'plitnye-materialy-i-uslugi-77/ldsp-78/',
@@ -69,6 +70,6 @@ export const WOOD = [
     1359,
     SWISS_UA + 'swisspan-natur-1505/dub-arkanzas-temniy-22479',
     '#5c483a',
-    { note: 'нет в прайсе, цена из поиска', also: '2095' },
+    { note: NO, also: '2095' },
   ],
 ];

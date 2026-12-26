@@ -4,6 +4,10 @@ import { judge } from './judge.js';
 import { fold } from './text.js';
 import { convert } from './unit.js';
 
+/* Оценка 0 допускается только у работы того же вида, цена которой переводится в единицу сметы: в прайсе услуг часто
+   нет колонки единиц, и предупреждение об этом уменьшает оценку */
+const weak = (w, r) => r.score < 0 || (r.score === 0 && !(w.job && r.p > 0 && r.item.t.kind === w.t.kind));
+
 /* Лучшая строка или null. Несколько равных строк с разной ценой требуют выбора пользователя */
 export function best(w, list) {
   let top = null;
@@ -14,7 +18,7 @@ export function best(w, list) {
       const r = judge(v, it);
       /* строка с нашим артикулом и другим размером показывается с предупреждением */
       if (r.no.length && r.by !== 'артикул') continue;
-      if (r.score <= 0 && r.by !== 'артикул') continue;
+      if (weak(v, r) && r.by !== 'артикул') continue;
       close.push(r);
       if (!top || r.score > top.score) top = r;
     }

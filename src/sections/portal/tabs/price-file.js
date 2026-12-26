@@ -1,15 +1,15 @@
-/* Цены из загруженного файла прайса: хранение, источник цены для строки сметы, поиск по артикулу */
+/* Цены из файла, загруженного в проект до появления каталога: чтение, источник цены строки сметы, удаление */
 import { Price } from '../../../core/price/index.js';
 import { Store } from '../../../base/store/index.js';
 
-/* pfile: { files: [[имя, дата]], lines: { название позиции: { p, f, t } }, own: { id строки сметы: цена } }, где
+/* Новых записей нет: прайс из файла пополняет каталог, catalog/load.js. Прежние записи действуют в своих проектах.
+   pfile: { files: [[имя, дата]], lines: { название позиции: { p, f, t } }, own: { id строки сметы: цена } }, где
    p - цена, f - номер файла, t - строка прайса, own - цены пользователя, которые заменила цена из файла.
    Ключ строки - название: по нему цену находит и замена плит. Ключ own - id: у двух строк сметы бывает одно
    название, а у одной строки оно меняется вместе с декором. В записях первой версии own - число в строке lines.
    pfile-arts: { артикул: цена } */
 const LINES = 'pfile',
-  ARTS = 'pfile-arts',
-  LIMIT = 4000; // артикулов, около 60 КБ
+  ARTS = 'pfile-arts';
 const memo = {};
 
 const plain = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
@@ -59,31 +59,6 @@ export function loaded() {
 }
 
 export const stamp = () => (Store.get(LINES) || '') + (Store.get(ARTS) || '');
-
-/* picks - [{ id, name, p, text }]. Позиции, которых нет в picks, сохраняют прежнюю цену */
-export function savePrices(file, picks, arts) {
-  const old = read(LINES),
-    date = new Date().toLocaleDateString('ru-RU'),
-    lines = { ...old?.lines },
-    files = [...(old?.files || []), [file.slice(0, 80), date]],
-    own = { ...old?.own };
-  for (const x of picks) {
-    /* цена, вписанная после прежней загрузки, заменяет сохраненную; число из записи первой версии переносится */
-    const now = Store.num('price-' + x.id, null) ?? own[x.id] ?? lines[x.name]?.own;
-    if (mine(now)) own[x.id] = now;
-    lines[x.name] = { p: x.p, f: files.length - 1, t: x.text.slice(0, 300) };
-  }
-  /* файлы, на которые больше не ссылается ни одна цена, удаляются из списка */
-  const used = [...new Set(Object.values(lines).map(l => l.f))].sort((a, b) => a - b);
-  for (const l of Object.values(lines)) l.f = used.indexOf(l.f);
-  /* новый прайс идет первым: при превышении предела отбрасываются артикулы прежних файлов.
-     Списки соединяются массивом: объект выдает числовые ключи по возрастанию, а не по порядку записи */
-  const past = Object.entries(read(ARTS) || {}).filter(([k]) => !(k in arts)),
-    all = [...Object.entries(arts), ...past].slice(0, LIMIT);
-  Store.set(LINES, JSON.stringify({ files: used.map(i => files[i]), lines, own }));
-  Store.set(ARTS, all.length ? JSON.stringify(Object.fromEntries(all)) : null);
-  for (const x of picks) Store.set('price-' + x.id, null);
-}
 
 /* Удаление цен файла. Цена пользователя, которую заменил файл, возвращается, если он не вписал новую.
    Цены хранятся по id строки: позиции может не быть в текущей смете при другом составе или плитах.

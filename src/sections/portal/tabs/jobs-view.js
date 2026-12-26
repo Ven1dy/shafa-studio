@@ -6,16 +6,19 @@ import { PRESETS } from './jobs-calc.js';
 import { jobSums, pickOwn, setOwn } from './jobs.js';
 import { shopText } from './jobs-text.js';
 import { TOOLS } from './jobs-tools.js';
+import { current } from '../projects/list.js';
 import { Store } from '../../../base/store/index.js';
 
 let list = []; // работы последнего вывода
+// в закрытом проекте смета сохранена, выбор работ ее уже не меняет
+const lock = () => (current().closed ? ' disabled' : '');
 
 const ownIds = () => list.filter(j => j.own).map(j => j.id);
 
 function row(j, money) {
   const side = (own, t) =>
-    `<button data-job="${j.id}" data-own="${+own}" aria-pressed="${j.own === own}" aria-label="${esc(j.name)}: ${t.toLowerCase()}">${t}</button>`;
-  return `<div class="jb${j.own ? ' own' : ''}"><div class="jn"><b>${esc(j.name)}</b> <span class="jl ${j.level}">${LEVEL[j.level]}</span><small>${esc(j.how)}</small><small>Инструмент: ${esc(j.tools.map(t => TOOLS[t][0].replace(/^./, c => c.toLowerCase())).join(', '))}.</small></div><b class="jq">${j.q} ${j.u}</b><div class="seg">${side(false, 'Цех')}${side(true, 'Сам')}</div><span class="js">${j.p ? money(j.sum) : 'нет цены'}</span></div>`;
+    `<button data-job="${j.id}" data-own="${+own}" aria-pressed="${j.own === own}" aria-label="${esc(j.name)}: ${t.toLowerCase()}"${lock()}>${t}</button>`;
+  return `<div class="jb${j.own ? ' own' : ''}"><div class="jn"><b>${esc(j.name)}</b> <span class="jl ${j.level}">${LEVEL[j.level]}</span><small>${esc(j.how)}</small>${j.tools.length ? `<small>Инструмент: ${esc(j.tools.map(t => TOOLS[t][0].replace(/^./, c => c.toLowerCase())).join(', '))}.</small>` : ''}</div><b class="jq">${j.q} ${esc(j.u)}</b><div class="seg">${side(false, 'Цех')}${side(true, 'Сам')}</div><span class="js">${j.p ? money(j.sum) : 'нет цены'}</span></div>`;
 }
 
 /* Порядок работ, который меняется из-за выбора */
@@ -49,7 +52,7 @@ function tools() {
 const presets = () =>
   PRESETS.map(
     p =>
-      `<button data-set="${p.id}" aria-pressed="${list.every(j => j.own === p.own.includes(j.id))}">${p.name}</button>`,
+      `<button data-set="${p.id}" aria-pressed="${list.every(j => j.own === p.own.includes(j.id))}"${lock()}>${p.name}</button>`,
   ).join('');
 
 /* price - цена строки сметы, money - запись суммы. Возвращает снятую сумму */

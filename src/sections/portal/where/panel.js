@@ -117,7 +117,8 @@ export function initWhere() {
     picked = true;
     showWhere();
   });
-  Store.on(() => showWhere());
+  // при смене проекта панель обновляет calc()
+  Store.on(why => why === 'open' || showWhere());
   $('whX').onclick = () => Scene.tool('where', false);
   $('whW').onclick = () => {
     picked = true;

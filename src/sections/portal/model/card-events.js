@@ -13,6 +13,7 @@ import { say3 } from './tools.js';
 import { trio, wear, SETS, setOn, tn } from './tryon.js';
 import { go } from '../links/route.js';
 import { state } from '../state.js';
+import { Store } from '../../../base/store/index.js';
 import { Scene } from '../../../three/scene/index.js';
 
 /* Кнопки примерки декора. Возвращает false, если кнопка не относится к примерке */
@@ -24,8 +25,10 @@ function fitClick(d) {
     if (f) f.focus();
   } else if (d.c) wear({ color: d.c, name: d.nm });
   else if (d.dec) {
-    const k = state.tryK;
+    const k = state.tryK,
+      id = Store.project;
     decorTint(decor(d.dec)).then(v => {
+      if (Store.project !== id) return; // пока рисунок загружался, открыт другой проект
       Scene.wear({ [k]: v });
       trio();
     });
@@ -87,10 +90,11 @@ function colorInput(e) {
 function cardChange(e) {
   if (e.target.id === 'tC') trio();
   if (e.target.id === 'tF' && e.target.files[0]) {
-    const r = new FileReader();
+    const r = new FileReader(),
+      id = Store.project;
     r.onload = () => {
       const i = new Image();
-      i.onload = () => wear({ img: i, name: 'ваше фото' });
+      i.onload = () => Store.project === id && wear({ img: i, name: 'ваше фото' });
       i.onerror = () => say3('Этот файл не открывается как картинка.');
       i.src = r.result;
     };

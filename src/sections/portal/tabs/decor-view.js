@@ -5,7 +5,8 @@ import { state } from '../state.js';
 import { mon, price, source } from './buy.js';
 import { DECORS } from './decor-list.js';
 import { decorRow } from './decor-row.js';
-import { SEEN } from './prices.js';
+import { since } from '../catalog/fix-list.js';
+import { current } from '../projects/list.js';
 
 const TITLE = { F: 'Фасады', B: 'Корпус, полки, ящики', D: 'Стеновая панель и тумба' };
 const PART = { plates: 'плиты', edge: 'кромка', cut: 'распил' };
@@ -39,8 +40,9 @@ function notes({ was, now, diff }) {
       [now, 'для замены'],
     ]
       .filter(([v]) => v.edge === null)
-      .map(([, t]) => t);
-  return `${lost.length ? `<p class="small">Кромка в разницу не вошла: ${lost.join(' и ')} ее цена неизвестна.${lost[0] === 'сейчас' ? ' Впишите цену в смете ниже.' : ''}</p>` : ''}${diff.gaps.includes('plates') ? '<p class="small">Нет цены плиты: впишите ее в смете ниже.</p>' : ''}<details class="small"><summary>Откуда цены замены</summary><ul>${from.join('')}</ul></details>`;
+      .map(([, t]) => t),
+    may = !current().closed; // в закрытом проекте цена не вписывается
+  return `${lost.length ? `<p class="small">Кромка в разницу не вошла: ${lost.join(' и ')} ее цена неизвестна.${may && lost[0] === 'сейчас' ? ' Впишите цену в смете ниже.' : ''}</p>` : ''}${diff.gaps.includes('plates') ? `<p class="small">Нет цены плиты${may ? ': впишите ее в смете ниже' : ''}.</p>` : ''}<details class="small"><summary>Откуда цены замены</summary><ul>${from.join('')}</ul></details>`;
 }
 
 function table(x) {
@@ -87,5 +89,5 @@ export function total(list) {
       .filter(x => x.now)
       .map(x => x.now.m.id)
       .filter(Boolean);
-  return `<div class="dvt"><p class="big${tone(s)}">Итоговая разница: ${money(s)}${gaps.length ? `<small>без статей, у которых нет цены: ${gaps.join(', ')}</small>` : ''}</p>${new Set(ids).size < ids.length ? '<p class="small">Одинаковая плита выбрана для разных деталей: листы посчитаны отдельно, вместе их может понадобиться меньше.</p>' : ''}<div class="row"><button data-v="try">Примерить в 3D</button><button data-v="take" class="go"${ok.length < list.length ? ' disabled' : ''}>Взять в проект</button></div><p class="mut small">Цены взяты из прайса Kronas от ${SEEN}, у плит не из прайса есть пометка: перед заказом проверьте цены по ссылке. Цвет и рисунок на экране приближенные, выбирайте по образцу. В смете длина резов округляется до метра, поэтому ее итог может отличаться от этой разницы на цену одного метра${gaps.length ? ' и на статьи без цены' : ''}.</p></div>`;
+  return `<div class="dvt"><p class="big${tone(s)}">Итоговая разница: ${money(s)}${gaps.length ? `<small>без статей, у которых нет цены: ${gaps.join(', ')}</small>` : ''}</p>${new Set(ids).size < ids.length ? '<p class="small">Одинаковая плита выбрана для разных деталей: листы посчитаны отдельно, вместе их может понадобиться меньше.</p>' : ''}<div class="row"><button data-v="try">Примерить в 3D</button><button data-v="take" class="go"${ok.length < list.length ? ' disabled' : ''}>Взять в проект</button></div><p class="mut small">${since()} У плит не из прайса Kronas есть пометка. Где указана ссылка, перед заказом сверьте цену с ней. Цвет и рисунок на экране приближенные, выбирайте по образцу. В смете длина резов округляется до метра, поэтому ее итог может отличаться от этой разницы на цену одного метра${gaps.length ? ' и на статьи без цены' : ''}.</p></div>`;
 }

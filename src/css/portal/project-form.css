@@ -1,0 +1,43 @@
+/* Диалоги проекта: создание, название и заметка, удаление */
+#pn {
+  width: 480px;
+}
+#pn .find {
+  margin-top: 14px;
+}
+#pn textarea,
+#pn select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+#pnN[aria-invalid='true'] {
+  border-color: var(--red);
+}
+#pnE:empty {
+  display: none;
+}
+#pnE {
+  color: var(--red);
+  margin: 6px 0 0;
+}
+#pn .row,
+#pd .row {
+  margin-top: 20px;
+}
+#pd h2 {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+#pdOk.red {
+  border-color: var(--red);
+  color: var(--red);
+}
